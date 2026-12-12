@@ -3,7 +3,7 @@ week: 5
 semester: 1
 topic: Adversarial Search, Pruning (minimax, alpha-beta)
 coverage: covered
-sources: ["Orion: Artificial Intelligence Ch03 Minimax", "Lecture slides: AI_Search_III.pdf (B Durgahee 2025, 'Week 4 & 5: AI Search: Adversarial Search', 45 pp)", "Lab: LabMiniMax-TicTacToe.pdf (UoM DICT 'Labsheet 5: Tic Tac Toe - Minimax and Alpha-beta pruning', 5 pp)"]
+sources: ["Orion: Artificial Intelligence Ch03 Minimax", "Lecture slides: AI_Search_III.pdf (B Durgahee 2025, 'Week 4 & 5: AI Search: Adversarial Search', 45 pp)", "Lab: LabMiniMax-TicTacToe.pdf (UoM DICT 'Labsheet 5: Tic Tac Toe - Minimax and Alpha-beta pruning', 5 pp)", "Tutorial: Tutorial1.pdf ('TUTORIAL 1: Search Problem Formulation, SEARCH STRATEGIES', 4 pp), Q4.7-8", "Tutorial: Tutorial3.pdf ('TUTORIAL 3: Expectimax', 2 pp, dice game)"]
 readings: ["AIMA Ch 5.1-5.3"]
 last_reviewed: 2026-12-12
 ---
@@ -173,7 +173,44 @@ heuristic evaluation function for a cut-off search, and Connect-4.
      Max, beta = the best for Min), then modify play() to use them;
    - "Do we have any changes in terms of time taken for finding optimal solutions?"
 
+**Tutorial3.pdf, "TUTORIAL 3: Expectimax"** (the Berkeley CS188 dice problem):
+- Roll 3 four-sided dice (1-4). The player may reroll one die or none.
+- Scores: two-of-a-kind 10, three-of-a-kind 15, a series (1-2-3 or 2-3-4) 7. Otherwise,
+  or if the sum is higher than the special reward, the score is the sum. So the score is
+  max(special reward, sum).
+- The drawn tree: a MAX root (blue triangle) with four children. Three are chance nodes
+  (green), each with 4 leaves; the fourth child is a terminal leaf.
+- (a)(i) The MAX node is the player's **decision after the first roll**: which die to
+  reroll, or none.
+- (a)(ii) The chance nodes are the **random reroll** of the chosen die: 4 equally likely
+  outcomes, each with probability 1/4.
+- (b) The initial roll is (1, 2, 4). The tree's values are given under Verified facts.
+
+**Tutorial1.pdf Q4.7-4.8** (short answers):
+- Minimax: MAX and MIN alternate. Leaves carry utilities; MAX nodes take the maximum of
+  their children and MIN nodes the minimum. Values are backed up to the root, and MAX
+  plays the move with the best backed-up value, assuming an optimal opponent.
+- Alpha-beta prunes branches that cannot affect the root decision. It returns the same
+  value with fewer nodes: about b^(d/2) with perfect ordering, against b^d.
+
 ## Verified facts (recomputed by tools/verify_sources.py)
+
+**Tutorial 3** (section "TUTORIAL 3"), initial roll (1, 2, 4):
+
+| Root child | Leaves (rerolled die = 1, 2, 3, 4) | Value |
+|---|---|---|
+| reroll die 1 (the 1) | (1,2,4) 7, (2,2,4) 10, (3,2,4) 9, (4,2,4) 10 | **9** |
+| reroll die 2 (the 2) | (1,1,4) 10, (1,2,4) 7, (1,3,4) 8, (1,4,4) 10 | **8.75** |
+| reroll die 3 (the 4) | (1,2,1) 10, (1,2,2) 10, (1,2,3) 7, (1,2,4) 7 | **8.5** |
+| no reroll (terminal) | (1,2,4): no special, sum 7 | **7** |
+
+- (b)(i) The terminal node at depth 2 holds **7**.
+- (b)(ii) The chance nodes hold **9, 8.75 and 8.5**, assuming the drawing's left-to-right
+  order is die 1, 2, 3.
+- (b)(iii) The root value is 9: **reroll the die showing 1**.
+- Two subtleties:
+  - (3,2,4) is a series (7), but its sum 9 is higher, so it scores 9.
+  - (4,2,4) is a pair (10) with sum 10: either way it scores 10.
 
 **Labsheet 5** (`lab5_tictactoe_alphabeta.py test`, also called from the "LAB 5" section of
 verify_sources.py). A node is one call to max()/min():
@@ -293,7 +330,8 @@ ends with the bound "≥ 9", and its true value is 9 in the lecture tree and 20 
 - The "best case" of alpha-beta (about b^(m/2), i.e. doubling the searchable depth) is
   asked on the slide but not answered.
 - A worked expectiminimax example with min nodes. The slides give only the backgammon
-  schematic and a pure expectimax tree.
+  schematic and a pure expectimax tree. Tutorial 3 adds a second pure expectimax example
+  (dice), still without MIN nodes.
 
 ## Exam conventions and pitfalls
 
@@ -321,3 +359,7 @@ practice bank. Use the lecture tree's numbers exactly. Add a code section built 
   notice" questions.
 
 Keep the lab's conventions: X = MIN = human, moves first; O = MAX = AI. Cite AIMA 5.1-5.3.
+
+Use Tutorial 3 as the main expectimax worked example: draw the tree with all 13 leaf
+values filled in, then the chance averages 9 / 8.75 / 8.5, the terminal 7, and the
+decision.

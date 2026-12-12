@@ -3,7 +3,7 @@ week: 6
 semester: 1
 topic: Distance measures and heuristics, Edit Distance in NLP
 coverage: partial
-sources: ["Lecture slides: AI_Dist_measures.pdf (B Durgahee 2025, titled 'Week 5: Distance Measures', 40 pp)"]
+sources: ["Lecture slides: AI_Dist_measures.pdf (B Durgahee 2025, titled 'Week 5: Distance Measures', 40 pp)", "Tutorial: Tutorial2.pdf ('TUTORIAL 2: Distance Measures and Dynamic Programming', 2 pp)"]
 readings: ["AIMA Ch 22.1, 22.2", "SLP Ch 2.5"]
 last_reviewed: 2026-12-12
 ---
@@ -101,7 +101,50 @@ mentioned, and N-grams are not covered.
    - Exercise: "Compute Levenshtein D(STALL, TABLE) and give the backtrace", with an empty
      grid.
 
+**Tutorial2.pdf, "TUTORIAL 2: Distance Measures and Dynamic Programming".** Despite the
+title, every question is about distance measures; there is no DP or edit-distance
+question. The text follows Phillips, *Mathematical Foundations for Data Analysis*
+(documents to sets).
+- Q1(a): the Jaccard similarity of A = {0,1,2,5,6} and B = {0,2,3,5,7,9}.
+- Background: bag of words vs k-grams (k-shingles), word level and character level.
+  - Documents: D1 "I am Sam.", D2 "Sam I am.", D3 "I do not like green eggs and ham.",
+    D4 "I do not like them, Sam I am."
+  - The sheet lists the 2-grams and the character 3-grams of D1∪D2.
+- Q1(b): JS for every pair of D1-D4, using each document's own 2-grams.
+- The CBOW idea: for each occurrence of a word, count every other word within distance
+  r. Corpus: "I am Sam Sam I am I do not like green eggs and ham I do not like them Sam I
+  am", r = 2, coordinates (I, am, Sam, do, not, like, green, eggs, and, ham, them).
+  - v1(like) = (0,0,0,1,1,0,1,1,0,0,0): do, not, green, eggs.
+  - v2(like) = (0,0,1,1,1,0,0,0,0,0,1): do, not, them, Sam.
+- Q1(c): the cosine distance between v1 and v2.
+
 ## Verified facts (tools/verify_sources.py, section "LECTURE: Distance measures")
+
+**Tutorial 2** (section "TUTORIAL 2"):
+- Q1(a): A∩B = {0, 2, 5}, A∪B = {0,1,2,3,5,6,7,9}. **JS = 3/8 = 0.375** (Jaccard
+  distance 0.625).
+- Q1(b), per-document 2-gram sets:
+  - D1 {I am, am Sam}; D2 {Sam I, I am};
+  - D3 {I do, do not, not like, like green, green eggs, eggs and, and ham} (7);
+  - D4 {I do, do not, not like, like them, them Sam, Sam I, I am} (7).
+
+| Pair | JS |
+|---|---|
+| D1, D2 | 1/3 ≈ 0.333 |
+| D1, D3 | 0 |
+| D1, D4 | 1/8 = 0.125 |
+| D2, D3 | 0 |
+| D2, D4 | 2/7 ≈ 0.286 |
+| D3, D4 | 3/11 ≈ 0.273 |
+
+- The character 3-grams of D1∪D2 ({iam, ams, msa, sam, ami, mia}, 6 of them) match the
+  sheet.
+- Q1(c): both CBOW vectors were rebuilt from the corpus and match the sheet.
+  - v1·v2 = 2, ‖v1‖ = ‖v2‖ = 2, so **cos θ = 0.5**.
+  - **Cosine distance 1 − cos θ = 0.5**. The angle is θ = 60° = π/3 rad (the angular
+    distance).
+  - This is the lecture's own cosine example ("θ is 60 degrees"), so the same mixing of
+    definitions applies (see Errors). State both numbers.
 
 | Item | Value |
 |---|---|
@@ -124,6 +167,19 @@ The final row of the STALL → TABLE table with substitution cost 2 is L: 5 4 3 
 code prints the whole table, so it can be used to check a hand-filled grid.
 
 ## Errors and inconsistencies in the source (do NOT copy)
+
+**Tutorial 2:**
+- **The 2-gram list for D1∪D2∪D3∪D4 is not the union of the documents' 2-grams.**
+  - It contains [Sam Sam] and [am I], which only appear if the four documents are glued
+    into one corpus.
+  - Glued that way, the corpus has 15 distinct 2-grams; the sheet's list of 14 omits
+    [ham I].
+  - The true union of the per-document sets has 12. Use the per-document sets for Q1(b).
+- A stray footnote marker: "D1∪D2∪D3∪D4 1".
+- The title promises dynamic programming, but there is no DP question. The edit-distance
+  practice is in the lecture deck.
+- "Cosine distance" is not defined on the sheet; see the lecture's mixed definitions
+  below.
 
 - **ded(cart, score) = 4 is wrong.** With insertions and deletions only, the LCS is "cr"
   (length 2), so ded = 4 + 5 − 2·2 = 5. With Levenshtein cost-1 substitutions it is 3.
@@ -171,3 +227,6 @@ DP. Use the lecture's examples, with the corrected values above. Work both exerc
 (abcdef/bdaefc and STALL/TABLE) in full, with the table and the backtrace, because the
 slides leave them blank. Mention that week 4 (heuristics) relies on Manhattan and
 Chebyshev distance.
+
+Use Tutorial 2 as the Jaccard and cosine practice set (answers above). Show the per-
+document 2-gram sets explicitly, because the sheet's union list is misleading.

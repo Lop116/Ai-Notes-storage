@@ -3,7 +3,7 @@ week: 7
 semester: 1
 topic: Propositional logic and Predicate logic
 coverage: covered
-sources: ["Handout: Essential_Translation_FOL.pdf (4 pp, 'Translation Practice and cues')", "Orion: Logic Ch01 What Formal Logic Is", "Orion: Logic Ch02 English to Formal", "Lecture slides: AI_logic.pdf (B Durgahee 2025, 'Week 6: Propositional Logic and Logic Agents', 63 pp)", "Lecture slides: AI_logic_II_m.pdf (B Durgahee 2025, 'Week 7: First Order Logic', 30 pp)", "Image: AIMA Figure 7.11 'Standard logical equivalences' (user-supplied screenshot)"]
+sources: ["Handout: Essential_Translation_FOL.pdf (4 pp, 'Translation Practice and cues')", "Orion: Logic Ch01 What Formal Logic Is", "Orion: Logic Ch02 English to Formal", "Lecture slides: AI_logic.pdf (B Durgahee 2025, 'Week 6: Propositional Logic and Logic Agents', 63 pp)", "Lecture slides: AI_logic_II_m.pdf (B Durgahee 2025, 'Week 7: First Order Logic', 30 pp)", "Image: AIMA Figure 7.11 'Standard logical equivalences' (user-supplied screenshot)", "Tutorial: Tutorial4.pdf ('Tutorial 4: Propositional Logic', 3 pp), Q1-Q4", "Tutorial: Tutorial5.pdf ('Tutorial 5: First Order Logic (FOL)', 2 pp), translations"]
 readings: ["AIMA Ch 7.1-7.5"]
 last_reviewed: 2026-12-12
 ---
@@ -199,7 +199,78 @@ These are exactly the laws the CNF conversion uses (week 8):
 Orion's list has the same laws plus absorption, idempotence, negation, identity and
 domination, which Fig 7.11 does not include.
 
+**Tutorial4.pdf, "Tutorial 4: Propositional Logic", Q1-Q4** (model answers):
+- **Q1, translation** (Keanu Reeves, Kirsten Dunst, Spider-Man 2):
+  - (i) "starred together": a single atom T. "Together" is a relation between the two,
+    so K ∧ D ("Keanu starred" ∧ "Kirsten starred") loses it. Mention both and prefer T.
+  - (ii) H → (¬S ∧ ¬A), with H = Keanu is Kirsten's husband, S = Kirsten is single, A =
+    Keanu is an actress.
+  - (iii) ¬(K ∨ D) ≡ ¬K ∧ ¬D, with K and D = "Spider-Man 2 starred Keanu / Kirsten".
+  - (iv) W → (¬C ∧ ¬M), with W = Keanu is a woman, C = Keanu is an actor, M = Keanu is
+    married to Kirsten.
+- **Q2, model counts over the 4 symbols A-D** (AIMA Ex 7.5-style). Symbols that do not
+  appear double the count:
+  - (a) (A∧B)∨(B∧C): **6**;
+  - (b) A∨B: **12**;
+  - (c) A⇔B⇔C: **8**. ⇔ is associative, so both bracketings give 8.
+- **Q3.1**: four equivalences to show by truth table. All valid:
+  - p∨(p∧q) ≡ p (absorption);
+  - ¬(p∨(¬p∧q)) ≡ ¬p∧¬q;
+  - (p∧q)→r ≡ p→(q→r) (exportation);
+  - ¬(p→q) ≡ p∧¬q.
+- **Q4, validity** (AIMA Ex 7.10). Valid: a, d, e, f, g. Neither: b, c, h. None is
+  unsatisfiable.
+  - (b) Smoke ⇒ Fire is false when Smoke = T and Fire = F.
+  - (c) is the "inverse" fallacy: Smoke = F, Fire = T makes it false.
+  - (e) holds because (S∧H)⇒F ≡ ¬S∨¬H∨F ≡ (S⇒F)∨(H⇒F).
+  - (g) Big ∨ Dumb ∨ ¬Big∨Dumb contains Big∨¬Big.
+  - (h) is false when Big = F and Dumb = T.
+
+**Tutorial5.pdf: FOL translations** (the resolution parts are in week 8):
+- Q1(a): Father(Tom, Jane), Father(Bob, Anne), ∀x∀y Father(x,y) → Parent(x,y). Query
+  ∃z Parent(z, Jane).
+- Q1(b), the Hoofers Club (predicates as given: S, M, L):
+  - Member(Tony) ∧ Member(ShiKuo) ∧ Member(Ellen);
+  - ∀x Member(x) → S(x) ∨ M(x);
+  - ∀x M(x) → ¬L(x, Rain);
+  - ∀x S(x) → L(x, Snow);
+  - ∀y L(Ellen, y) → ¬L(Tony, y);
+  - ∀y ¬L(Tony, y) → L(Ellen, y);
+  - L(Tony, Rain) ∧ L(Tony, Snow).
+  - Query: ∃x Member(x) ∧ M(x) ∧ ¬S(x).
+- Q2:
+  - ∀x Food(x) → Likes(Ravi, x);
+  - Food(Apple) ∧ Food(Chicken);
+  - ∀x∀y Eats(x,y) ∧ ¬Killed(x) → Food(y);
+  - Eats(Ajay, Peanuts) ∧ Alive(Ajay);
+  - ∀x Eats(Ajay, x) → Eats(Rita, x);
+  - plus the implied ∀x Alive(x) → ¬Killed(x).
+- Q3:
+  - Mother(Lulu, Fifi), Alive(Lulu);
+  - ∀x∀y Mother(x,y) → Parent(x,y);
+  - ∀x∀y Parent(x,y) ∧ Alive(x) → Older(x,y) (see Errors for the reading).
+- Q4, Marcus:
+  - Person(Marcus), Pompeian(Marcus);
+  - ∀x Pompeian(x) → Roman(x);
+  - Ruler(Caesar);
+  - ∀x Roman(x) → Loyalto(x, Caesar) ∨ Hate(x, Caesar);
+  - ∀x∃y Loyalto(x, y);
+  - ∀x∀y Person(x) ∧ Ruler(y) ∧ Tryassassinate(x,y) → ¬Loyalto(x,y);
+  - Tryassassinate(Marcus, Caesar).
+- Second "Q4", horses (Rich & Knight-style):
+  - ∀x∀y Horse(x) ∧ Dog(y) → Faster(x,y);
+  - ∃y Greyhound(y) ∧ ∀z (Rabbit(z) → Faster(y,z));
+  - ∀y Greyhound(y) → Dog(y);
+  - ∀x∀y∀z Faster(x,y) ∧ Faster(y,z) → Faster(x,z);
+  - Horse(Harry), Rabbit(Ralph).
+
 ## Verified facts
+
+**Tutorial 4 Q2-Q4** (section "TUTORIAL 4"):
+- Model counts 6 / 12 / 8.
+- All four Q3.1 equivalences are valid.
+- Q4 verdicts: a valid, b neither, c neither, d valid, e valid, f valid, g valid,
+  h neither.
 
 From the FOL handout (tools/verify_sources.py, section "HANDOUT: Essential translation to
 FOL", by finite-model checking):
@@ -237,6 +308,17 @@ The 8 rewrite chains (absorption, De Morgan, contrapositive, P∧(Q∨¬Q), and 
 standard identities and are correct.
 
 ## Errors and inconsistencies in the source
+
+**Tutorial 4:**
+- Q3.1(4) "¬(p → q) ≡ p ∧ (¬(q)" has an unbalanced parenthesis. It means p ∧ ¬q.
+- Q1(ii) "Keanu Reeves is not an actress" and Q1(iv) "he isn't an actor" are deliberate
+  traps: use distinct symbols for "actor" and "actress".
+- Q4 refers to "the equivalence rules uploaded on the module classroom". That is most
+  likely AIMA Fig 7.11, already transcribed in this file.
+
+**Tutorial 5:**
+- Two questions are numbered "Question 4" (Marcus, then horses). Call the second one Q5
+  in notes.
 
 - **FOL handout notation is mixed**: & and ∧, | and ∨, ~ and ¬, != and ≠, => and ⇒, and
   an upper-case X in "∀X (A(x) ⇒ B(x))". In notes, use ¬ ∧ ∨ ⇒ ⇔ ≠ consistently, with
@@ -310,3 +392,7 @@ Treat the Ch01 history as a short background section; it was also proposed as su
 week 1.
 
 Inference (model checking, rules, resolution, chaining, unification) goes in week 8.
+
+Use Tutorial 4 Q1-Q4 as the propositional practice set (translation, model counting,
+equivalence by truth table, validity). Use the Tutorial 5 translations as the FOL
+translation practice, and point to week 8 for the resolution proofs.

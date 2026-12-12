@@ -3,7 +3,7 @@ week: 3
 semester: 1
 topic: Search problem formulation, Uninformed Search
 coverage: covered
-sources: ["Lecture slides: AI_Search_I.pdf, slides 15-36 (B Durgahee 2026, 'Week 2 & 3')"]
+sources: ["Lecture slides: AI_Search_I.pdf, slides 15-36 (B Durgahee 2026, 'Week 2 & 3')", "Tutorial: Tutorial1.pdf ('TUTORIAL 1: Search Problem Formulation, SEARCH STRATEGIES', 4 pp), Q4.1, Q4.4-6, Q4.9, Q4.10 (DFS, BFS, UCS)"]
 readings: ["AIMA Ch 3.1-3.3", "IAI Ch 1"]
 last_reviewed: 2026-12-12
 ---
@@ -69,7 +69,45 @@ formal complexity in d and C*.
    - Issues: UCS explores increasing cost contours. It is complete and optimal, but
      explores in every direction with no information about where the goal is.
 
+**Tutorial1.pdf, Q4 (search concepts and a worked graph).** The graph used in Q4.10:
+- arcs S→A 3, S→B 1, S→C 8, A→D 3, A→E 7, A→G 15, B→G 20, C→G 5;
+- h: S 8, A 8, B 4, C 3, D ∞, E ∞, G 0;
+- for every expanded node, show the node, g(n), h(n), f(n) and h*(n) (the true cost to G).
+
+Model answers to the uninformed parts:
+- 4.1: uninformed search uses only the problem definition (g and the goal test);
+  informed search also uses a heuristic h(n), an estimate of the cost to the goal.
+- 4.4: BFS expands the shallowest unexpanded node (FIFO queue). DFS expands the deepest
+  (LIFO stack).
+- 4.5:
+  - BFS is complete if b is finite. It is optimal when every step costs the same, because
+    it finds the shallowest goal first.
+  - DFS can follow an infinite or very deep branch forever, so it is not complete. It
+    returns the first goal it reaches, not the cheapest, so it is not optimal.
+- 4.6: depth-limited search keeps DFS's small memory but cuts off infinite paths at depth
+  ℓ. Repeating it with ℓ = 0, 1, 2, … gives iterative deepening (DFID).
+- 4.9: problems for bidirectional search, any three of:
+  - the goal is implicit or there are many goals (e.g. "any checkmate");
+  - predecessors are hard to compute (actions not reversible);
+  - the backward branching factor is high;
+  - checking whether the frontiers meet needs memory, since one frontier is kept in
+    full.
+
 ## Verified facts (tools/verify_sources.py, section "LECTURE: Search I")
+
+**Tutorial 1 Q4.10** (section "TUTORIAL 1 Q4.10"). Lecturer's convention: alphabetical
+children, goal tested on pop.
+- h*: S 13, A 15, B 20, C 5, D ∞, E ∞, G 0.
+- **DFS**: pops S, A, D, E, G. Path S-A-G, cost **18**.
+- **BFS**: pops S, A, B, C, D, E, G. Path S-A-G, cost **18**.
+- **UCS**: pops S(0), B(1), A(3), D(6), C(8), E(10), G(13). Path S-C-G, cost **13**
+  (optimal).
+- BFS and DFS ignore cost, so both return the 18 path. UCS finds the optimum 13 because
+  it expands by g.
+- With goal-test-on-generation (AIMA's BFS), BFS would stop when A generates G, giving the
+  same path.
+- f(n) is not defined for DFS, BFS or UCS (UCS uses g as its priority). Still fill in the
+  g and h columns as the sheet asks.
 
 All traces use alphabetical child order (left to right) and test for the goal when a node
 is popped.
@@ -86,6 +124,9 @@ is popped.
 | UCS exercise | pop order S0, p1, d3, b4, e5, a6, r7, f9, G11; path **START-d-e-r-f-GOAL, cost 11** |
 
 ## Errors and inconsistencies in the source
+
+**Tutorial 1:** Q4.10 asks for f(n) at every step for DFS and BFS as well, where it
+has no role. Show f only for A* and greedy (week 4), or note "not used".
 
 - The deck title says "Informed Search"; the content is uninformed search.
 - "The hard part about DLS is picking a good limit" refers to depth-limited search, which
@@ -123,3 +164,6 @@ Use the lecturer's S-graph for BFS, DFS and UCS so the results can be compared: 
 S-d-e-r-f-G, BFS finds S-e-r-f-G, and UCS finds the cost-11 path. Draw each search tree.
 Put the properties into a table. Link back to week 2 for formulation and forward to week 4
 for informed search.
+
+Use Tutorial 1 Q4.10 as the comparison exercise across DFS, BFS and UCS, then continue
+the same graph with A* and greedy in week 4.

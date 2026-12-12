@@ -3,7 +3,7 @@ week: 2
 semester: 1
 topic: AI Problem formulation and representation
 coverage: partial
-sources: ["Lecture slides: AI_Search_I.pdf, slides 1-14 (B Durgahee 2026, 'Week 2 & 3: AI Problem Formulation and Informed Search', 36 pp)"]
+sources: ["Lecture slides: AI_Search_I.pdf, slides 1-14 (B Durgahee 2026, 'Week 2 & 3: AI Problem Formulation and Informed Search', 36 pp)", "Tutorial: Tutorial1.pdf ('TUTORIAL 1: Search Problem Formulation, SEARCH STRATEGIES', 4 pp), Q1-Q3"]
 readings: ["AIMA Ch 2", "IAI Ch 1"]
 last_reviewed: 2026-12-12
 ---
@@ -79,7 +79,70 @@ verified. N-queens, named in the catalogue, is not in the deck.
 9. **State-space graph vs search tree**: S→a, S→b, a↔b, a→G, b→G gives an infinite search
    tree. "Lots of repeated structure."
 
+**Tutorial1.pdf, Q1-Q3 (problem formulation).** The sheet opens with a summary:
+- goal formulation, then problem formulation with five components: initial state,
+  actions, transition model, goal test, path cost;
+- state space = everything reachable from the initial state; a solution = an action
+  sequence to a goal; the optimal solution has the lowest path cost.
+
+**Q1. Two friends on the Romania map** (AIMA Ex 3.10). Each turn both friends move to a
+neighbouring city at the same time; the turn lasts as long as the slower move; they want
+to meet as soon as possible.
+- Model answer, formulation:
+  - state: the pair of cities (i, j);
+  - initial state: (home1, home2);
+  - actions: move to (i', j') with i' adjacent to i and j' adjacent to j;
+  - transition: (i, j) → (i', j');
+  - goal test: i = j;
+  - step cost: max(d(i, i'), d(j, j')).
+- Q1.2, which heuristics are admissible (D = straight-line distance):
+  - D(i, j)/2: **admissible**. In one turn of cost c each friend travels at most c, so
+    their straight-line gap shrinks by at most 2c.
+  - D(i, j) and 2·D(i, j): **not admissible**. Example: three cities X-M-Y on a
+    straight line, each road d/2 long, friends at X and Y. Both move to M in one turn of
+    cost d/2, but D(X, Y) = d and 2D = 2d, which overestimate.
+- Q1.3, can a completely connected map have no solution? **Yes.** Two cities joined by
+  one road, one friend in each: every turn they swap cities and never meet. Checked by
+  code.
+- Q1.4, must some solution make a friend revisit a city? **Yes.** Smallest example (found
+  by exhaustive search; none exists with 5 or fewer cities): a triangle A-B-C with a tail
+  A-D-E-F, friends at A and F.
+  - Their distance is odd, and each turn changes the gap's parity only via the triangle's
+    odd cycle.
+  - The fastest meeting takes 3 turns: A→B→C→A while F→E→D→A. The first friend is back at
+    A, a repeated city.
+  - No solution exists without a repeated city.
+
+**Q2. Missionaries and cannibals** (3 M, 3 C, boat holds 1-2 people). Model answer:
+- state: (M_left, C_left, boat side);
+- initial state: (3, 3, L); goal: (0, 0, R);
+- actions: carry {M}, {C}, {M,M}, {C,C} or {M,C} across;
+- a state is legal if, on each bank, missionaries are 0 or not outnumbered;
+- cost 1 per crossing.
+
+**Q3. Robot in a maze** (starts in the centre facing north; it can turn N/E/S/W and move
+forward until it stops before a wall). Model answers:
+1. State = (x, y, heading). With n reachable positions the space has 4n states.
+2. Turning only matters at junctions, so the state becomes (junction, heading), with
+   heading kept only where it matters: about 4k states for k junctions (plus the start).
+3. With the action "go in direction d until the next turning point", orientation is no
+   longer needed. State = the turning point: k states.
+4. Simplifications already made, any three of:
+   - the robot's position is discretised;
+   - turning is instantaneous and only to 4 headings;
+   - moves never fail and sensing is perfect;
+   - battery, time and speed are ignored;
+   - there are no other agents or moving obstacles.
+
 ## Verified facts (tools/verify_sources.py, section "LECTURE: Search I")
+
+**Tutorial 1** (section "TUTORIAL 1 Q2" and "Q1" of verify_sources.py):
+- Missionaries and cannibals: optimal solution **11 crossings**. 20 legal (M_left,
+  C_left, boat) states exist; 16 are reachable from the start. One optimal path (M_left,
+  C_left, boat: 1 = left bank): (3,3,1) (3,1,0) (3,2,1) (3,0,0) (3,1,1) (1,1,0) (2,2,1) (0,2,0)
+  (0,3,1) (0,1,0) (1,1,1) (0,0,0).
+- Two friends: the two-city map has no solution; the triangle-with-tail map needs 3 turns
+  and forces a repeated city.
 
 - **Jug problem**: the least water drawn is **5 L**: fill5 gives (0, 5), pour 5→3 gives
   (3, 2), empty3 gives (0, 2).
@@ -104,6 +167,11 @@ answers (stated as reasoning, not verified source facts):
 
 ## Errors and inconsistencies in the source
 
+**Tutorial 1 (do NOT copy):**
+- "Path cost … assigns a numeric cost to each path that follows the goal" should read
+  "each path that leads to the goal".
+- "The formulation the goal is based on AI agents" is garbled; leave it out.
+
 - The deck title says "Informed Search", but the deck covers formulation and
   **uninformed** search. Informed search is the "Week 4" deck.
 - The deck is dated 2026; the other decks say 2025.
@@ -119,7 +187,7 @@ answers (stated as reasoning, not verified source facts):
      actions move the blank up, down, left or right; the cost is 1 per move.
    - Romania: the state is the current city; the actions are Go(adjacent city); the cost is
      the road distance.
-4. Missionaries and cannibals, as an extra worked formulation.
+4. Missionaries and cannibals: now filled by Tutorial 1 Q2 (11 crossings, verified).
 
 ## Exam conventions and pitfalls
 
@@ -134,3 +202,6 @@ answers (stated as reasoning, not verified source facts):
 Work all three exercises and both warm-ups in full, with stated assumptions. Add an
 N-queens section. Link to week 1 for the D-SOAKED classification and to week 3 for
 solving these problems by search.
+
+Use Tutorial 1 Q1-Q3 as the worked formulation exercises, each with the five
+components laid out the way the sheet's introduction lists them.

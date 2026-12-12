@@ -667,3 +667,193 @@ _a=_g.best_move(False,'X'); _b=_g.best_move(True,'X')
 print("  empty board, X(MIN) to move: minimax value", _a[0], "move", _a[1:3], "nodes", _a[4],
       "| alpha-beta value", _b[0], "move", _b[1:3], "nodes", _b[4], "| node ratio", round(_a[4]/_b[4],1))
 print("  AI never loses (results over every X strategy):", sorted(lab5._ai_never_loses()))
+
+# ======================================================================
+# TUTORIALS 1-5 (lecturer's tutorial sheets)
+# ======================================================================
+print("\n=== TUTORIAL 1 Q4.10: S-A-B-C graph (h: S8 A8 B4 C3 D∞ E∞ G0) ===")
+INF=float("inf")
+T1={"S":[("A",3),("B",1),("C",8)],"A":[("D",3),("E",7),("G",15)],"B":[("G",20)],"C":[("G",5)],"D":[],"E":[],"G":[]}
+T1h={"S":8,"A":8,"B":4,"C":3,"D":INF,"E":INF,"G":0}
+def hstar(n):
+    if n=="G": return 0
+    return min([w+hstar(c) for c,w in T1[n]] or [INF])
+print("h* :", {n:hstar(n) for n in T1}, "| admissible (h<=h* everywhere):", all(T1h[n]<=hstar(n) for n in T1))
+T1u={n:[c for c,_ in T1[n]] for n in T1}
+cost=lambda p: sum(dict(T1[a])[b] for a,b in zip(p,p[1:]))
+for name,f in [("DFS",tree_dfs),("BFS",tree_bfs)]:
+    o,p=f(T1u,"S","G"); print(f"{name} (alphabetical, goal test on pop): popped {' '.join(o)} | path {'-'.join(p)} cost {cost(p)}")
+c,p,o=ucs(T1,"S","G"); print("UCS:", " ".join(f"{n}({g})" for n,g in o), "| path", "-".join(p), "cost", c)
+for m in ("astar","greedy"):
+    c,p,o=best_first(T1,T1h,"S","G",m); print(m, " ".join(o), "| path", "-".join(p), "cost", c)
+
+print("\n=== TUTORIAL 1 Q2: missionaries and cannibals ===")
+def mc_ok(m,c): return 0<=m<=3 and 0<=c<=3 and (m==0 or m>=c) and (3-m==0 or 3-m>=3-c)
+start=(3,3,1); goal=(0,0,0); prev={start:None}; q=deque([start])
+while q:
+    s=q.popleft()
+    m,c,b=s; d=-1 if b else 1
+    for dm,dc in [(1,0),(2,0),(0,1),(0,2),(1,1)]:
+        t=(m+d*dm,c+d*dc,1-b)
+        if mc_ok(t[0],t[1]) and t not in prev: prev[t]=s; q.append(t)
+path=[]; s=goal
+while s: path.append(s); s=prev[s]
+path.reverse()
+legal=[(m,c,b) for m in range(4) for c in range(4) for b in (0,1) if mc_ok(m,c)]
+print("optimal crossings", len(path)-1, "| path (M_left,C_left,boat_left)", path, "| legal states", len(legal), "| reachable from the start", len(prev))
+
+print("\n=== TUTORIAL 1 Q1: two friends meeting ===")
+def meet(adj, a, b):
+    # BFS on joint states; returns min turns, and whether some optimal-or-any solution avoids repeats
+    seen={(a,b):0}; q=deque([(a,b)])
+    while q:
+        s=q.popleft()
+        if s[0]==s[1]: return seen[s]
+        for x in adj[s[0]]:
+            for y in adj[s[1]]:
+                if (x,y) not in seen: seen[(x,y)]=seen[s]+1; q.append((x,y))
+    return None
+two={"A":["B"],"B":["A"]}
+print("Q1.3 two cities joined by one road, friends at A and B: meeting possible?", meet(two,"A","B"))
+def simple_solution_exists(adj,a,b):
+    # DFS over joint moves where neither friend ever revisits a city it has been in
+    def go(x,y,v1,v2):
+        if x==y: return True
+        return any(go(nx,ny,v1|{nx},v2|{ny}) for nx in adj[x] for ny in adj[y] if nx not in v1 and ny not in v2)
+    return go(a,b,{a},{b})
+# smallest example found by brute force over all connected maps of up to 6 cities (none exists with 5 or fewer):
+# triangle A-B-C with a tail A-D-E-F; friends start at A and F (an odd distance apart, 3 roads)
+tri={"A":["B","C","D"],"B":["A","C"],"C":["A","B"],"D":["A","E"],"E":["D","F"],"F":["E"]}
+print("Q1.4 triangle+tail, friends at A and F: fewest turns", meet(tri,"A","F"),
+      "| solvable without either friend repeating a city?", simple_solution_exists(tri,"A","F"))
+
+print("\n=== TUTORIAL 2: Jaccard and cosine ===")
+from fractions import Fraction as Fr
+A={0,1,2,5,6}; B={0,2,3,5,7,9}
+print("Q1a JS(A,B) =", Fr(len(A&B),len(A|B)), "=", len(A&B)/len(A|B))
+docs={1:"I am Sam",2:"Sam I am",3:"I do not like green eggs and ham",4:"I do not like them Sam I am"}
+g2={k:{tuple(v.split()[i:i+2]) for i in range(len(v.split())-1)} for k,v in docs.items()}
+for i,j in [(1,2),(1,3),(1,4),(2,3),(2,4),(3,4)]:
+    print(f"  JS(D{i},D{j}) =", Fr(len(g2[i]&g2[j]),len(g2[i]|g2[j])), round(len(g2[i]&g2[j])/len(g2[i]|g2[j]),4))
+union=set().union(*g2.values()); print("  union of per-document 2-grams:", len(union), "| contains (Sam,Sam)?", ("Sam","Sam") in union, "(am,I)?", ("am","I") in union)
+corp="I am Sam Sam I am I do not like green eggs and ham I do not like them Sam I am".split()
+cg={tuple(corp[i:i+2]) for i in range(len(corp)-1)}; print("  2-grams of the concatenated corpus:", len(cg), "| = sheet's list of 14?", len(cg)==14)
+c3=lambda s:{s[i:i+3] for i in range(len(s)-2)}
+print("  char 3-grams of D1 ∪ D2:", sorted(c3("iamsam")|c3("samiam")))
+vocab="I am Sam do not like green eggs and ham them".split()
+def ctx(pos,r=2):
+    v=[0]*len(vocab)
+    for k in range(max(0,pos-r),min(len(corp),pos+r+1)):
+        if k!=pos: v[vocab.index(corp[k])]+=1
+    return tuple(v)
+likes=[i for i,w in enumerate(corp) if w=="like"]; v1,v2=ctx(likes[0]),ctx(likes[1])
+print("  v1 like", v1, "matches sheet:", v1==(0,0,0,1,1,0,1,1,0,0,0), "| v2 like", v2, "matches sheet:", v2==(0,0,1,1,1,0,0,0,0,0,1))
+import math
+cs=cos(v1,v2); print("  Q1c cosine similarity", round(cs,4), "| 1 - cos =", round(1-cs,4), "| angular distance arccos =", round(math.degrees(math.acos(cs)),2), "deg =", round(math.acos(cs),4), "rad (π/3)")
+
+print("\n=== TUTORIAL 3: dice expectimax, initial roll (1,2,4) ===")
+def score(d):
+    s=sum(d); a=sorted(d)
+    if a[0]==a[2]: sp=15
+    elif a[0]==a[1] or a[1]==a[2]: sp=10
+    elif a in ([1,2,3],[2,3,4]): sp=7
+    else: sp=0
+    return max(sp,s)
+roll=(1,2,4)
+chance=[]
+for k in range(3):
+    outs=[score(roll[:k]+(x,)+roll[k+1:]) for x in range(1,5)]
+    chance.append((f"reroll die {k+1} (the {roll[k]})", outs, Fr(sum(outs),4)))
+for n,o,v in chance: print(" ", n, "outcomes 1..4 ->", o, "expected", v, "=", float(v))
+print("  no reroll (terminal child of root):", score(roll))
+best=max(chance+[("no reroll",[],Fr(score(roll)))], key=lambda t:t[2]); print("  root =", float(best[2]), "->", best[0])
+
+print("\n=== TUTORIAL 4: propositional logic ===")
+from itertools import product as _prod
+def count_models(expr, atoms="ABCD"):
+    return sum(1 for v in _prod([True,False],repeat=len(atoms)) if eval(expr,{},dict(zip(atoms,v))))
+print("Q2 models over A,B,C,D: a", count_models("(A and B) or (B and C)"), "b", count_models("A or B"),
+      "c", count_models("(A==B)==C"), "(c as A⇔(B⇔C):", count_models("A==(B==C)"), ")")
+q3={"p∨(p∧q) ≡ p":("(p or (p and q))==p","pq"),
+    "¬(p∨(¬p∧q)) ≡ ¬p∧¬q":("(not (p or ((not p) and q)))==((not p) and (not q))","pq"),
+    "(p∧q)→r ≡ p→(q→r)":("imp(p and q, r)==imp(p, imp(q, r))","pqr"),
+    "¬(p→q) ≡ p∧¬q":("(not imp(p,q))==(p and not q)","pq")}
+for k,(e,a) in q3.items(): print("  Q3.1", k, "valid:", not valid(e,a))
+f="imp(q,p) and ((not q)==(p or q))"
+print("  Q3.2 models of (q→p)∧(¬q↔(p∨q)):", [m for m in ({"p":a,"q":b} for a in (True,False) for b in (True,False)) if eval(f,{},{**m,"imp":lambda x,y:(not x) or y})],
+      "| ≡ (p∨¬q)∧(p∨q)∧(¬p∨¬q)∧¬q ?", not valid(f"({f})==((p or not q) and (p or q) and ((not p) or (not q)) and (not q))","pq"),
+      "| ≡ p∧¬q ?", not valid(f"({f})==(p and not q)","pq"))
+def status(e,a):
+    n=len(a); m=sum(1 for v in _prod([True,False],repeat=n) if eval(e,{},{**dict(zip(a,v)),"imp":lambda x,y:(not x) or y}))
+    return "valid" if m==2**n else ("unsatisfiable" if m==0 else "neither")
+q4={"a":("imp(S,S)","S"),"b":("imp(S,F)","SF"),"c":("imp(imp(S,F),imp(not S,not F))","SF"),"d":("S or F or not F","SF"),
+    "e":("imp(S and H,F)==(imp(S,F) or imp(H,F))","SFH"),"f":("imp(imp(S,F),imp(S and H,F))","SFH"),
+    "g":("B or D or imp(B,D)","BD"),"h":("(B and D) or not D","BD")}
+print("  Q4", {k:status(*v) for k,v in q4.items()})
+print("  Q5 password KB |= ¬S?", entails("imp(not P, O) and imp(S, R) and not (O and R) and not P", "not S", "POSR"))
+print("  Q6 KB |= t?", entails("imp(p,q) and ((not q) and r) and imp(not p, s) and imp(s,t)", "t", "pqrst"))
+print("  Q7 KB |= s∨t?", entails("p and imp(p,q) and (s or r) and imp(r, not q)", "s or t", "pqrst"))
+print("  Q8 KB |= v?", entails("imp(p,q) and imp(r,s) and (p or r) and imp(s,t) and (not t) and imp(q, imp(u,v)) and u", "v", "pqrstuv"))
+print("  Q9 (P∧Q→R)∧(P∨Q∨R)→((P↔Q)→R) valid:", not valid("imp(imp(P and Q, R) and (P or Q or R), imp(P==Q, R))","PQR"))
+print("  Q10 (a) (P→Q) |= (¬Q→¬P):", entails("imp(P,Q)","imp(not Q, not P)","PQ"),
+      "| (b) ((Q→P)∧Q)→P valid:", not valid("imp(imp(Q,P) and Q, P)","PQ"),
+      "| (c) (P→Q) |= ((P→R)→(Q→R)):", entails("imp(P,Q)","imp(imp(P,R),imp(Q,R))","PQR"),
+      "countermodels:", [m for m in valid("imp(imp(P,Q), imp(imp(P,R),imp(Q,R)))","PQR")])
+# propositional resolution for Q9, clause by clause
+def pres(c1,c2):
+    out=[]
+    for l in c1:
+        if -l in c2: out.append(sorted(set(c1)-{l}|set(c2)-{-l}))
+    return out
+P_,Q_,R_=1,2,3
+cl={1:[-1,-2,3],2:[1,2,3],3:[-1,2],4:[1,-2],5:[-3]}
+for n,i,j in [(6,1,5),(7,2,5),(8,6,3),(9,6,4),(10,7,8),(11,9,10)]:
+    cl[n]=pres(cl[i],cl[j])[0]
+names={1:"P",2:"Q",3:"R"}; sh=lambda c:" ∨ ".join(("¬" if l<0 else "")+names[abs(l)] for l in c) or "□"
+print("  Q9 resolution:", "; ".join(f"{n}. {sh(cl[n])} (Res {i}&{j})" for n,i,j in [(6,1,5),(7,2,5),(8,6,3),(9,6,4),(10,7,8),(11,9,10)]))
+
+print("\n=== TUTORIAL 5: first-order logic ===")
+# Q1(b) Hoofers club, brute force over all models (members Tony, ShiKuo, Ellen; things rain, snow)
+Ms=["Tony","ShiKuo","Ellen"]; Th=["rain","snow"]
+ans=set(); nmod=0
+for sk in _prod([0,1],repeat=3):
+  for mc in _prod([0,1],repeat=3):
+    for lk in _prod([0,1],repeat=6):
+      S_=dict(zip(Ms,sk)); M_=dict(zip(Ms,mc)); L_={(m,t):lk[i*2+j] for i,m in enumerate(Ms) for j,t in enumerate(Th)}
+      kb=all(S_[x] or M_[x] for x in Ms) and all(not(M_[x] and L_[(x,"rain")]) for x in Ms) and all((not S_[x]) or L_[(x,"snow")] for x in Ms) \
+         and all((not L_[("Ellen",y)]) or not L_[("Tony",y)] for y in Th) and all(L_[("Tony",y)] or L_[("Ellen",y)] for y in Th) \
+         and L_[("Tony","rain")] and L_[("Tony","snow")]
+      if kb:
+          nmod+=1; ans.add(tuple(x for x in Ms if M_[x] and not S_[x]))
+print("Q1b models of KB:", nmod, "| members who are climber-not-skier, per model:", ans)
+# FOL resolution proofs using the lecture's unify/resolve (variables: x y z m n w t)
+def proof(title, cls, steps):
+    print(" ", title)
+    for n,i,j,pick in steps:
+        r=resolve(cls[i],cls[j]); cls[n]=r[pick][0]
+        print(f"    {n}. {show_cl(cls[n])}  [Res {i}&{j}] {r[pick][1]}")
+proof("Q1a who is a parent of Jane (answer literal Ans(z))",
+      {1:[(1,("Father","Tom","Jane"))],2:[(1,("Father","Bob","Anne"))],3:[(0,("Father","x","y")),(1,("Parent","x","y"))],
+       4:[(0,("Parent","z","Jane")),(1,("Ans","z"))]},
+      [(5,4,3,0),(6,5,1,0)])
+proof("Q2 Ravi likes peanuts (adds the missing link Alive(x)→¬Killed(x))",
+      {1:[(0,("Food","x")),(1,("Likes","Ravi","x"))],2:[(1,("Food","Apple"))],3:[(1,("Food","Chicken"))],
+       4:[(0,("Eats","y","z")),(1,("Killed","y")),(1,("Food","z"))],5:[(1,("Eats","Ajay","Peanuts"))],6:[(1,("Alive","Ajay"))],
+       7:[(0,("Eats","Ajay","w")),(1,("Eats","Rita","w"))],8:[(0,("Alive","m")),(0,("Killed","m"))],
+       9:[(0,("Likes","Ravi","Peanuts"))]},
+      [(10,9,1,0),(11,10,4,0),(12,11,5,0),(13,12,8,0),(14,13,6,0)])
+proof("Q3 Lulu (intended reading: the PARENT is alive); query Older(Lulu, x) with answer literal",
+      {1:[(1,("Mother","Lulu","Fifi"))],2:[(1,("Alive","Lulu"))],3:[(0,("Mother","x","y")),(1,("Parent","x","y"))],
+       4:[(0,("Parent","m","n")),(0,("Alive","m")),(1,("Older","m","n"))],5:[(0,("Older","Lulu","z")),(1,("Ans","z"))]},
+      [(6,5,4,0),(7,6,3,0),(8,7,1,0),(9,8,2,0)])
+proof("Q4 Marcus hates Caesar",
+      {1:[(1,("Person","Marcus"))],2:[(1,("Pompeian","Marcus"))],3:[(0,("Pompeian","x")),(1,("Roman","x"))],4:[(1,("Ruler","Caesar"))],
+       5:[(0,("Roman","y")),(1,("Loyalto","y","Caesar")),(1,("Hate","y","Caesar"))],6:[(1,("Loyalto","z",("f","z")))],
+       7:[(0,("Person","m")),(0,("Ruler","n")),(0,("Tryassassinate","m","n")),(0,("Loyalto","m","n"))],
+       8:[(1,("Tryassassinate","Marcus","Caesar"))],9:[(0,("Hate","Marcus","Caesar"))]},
+      [(10,9,5,0),(11,10,3,0),(12,11,2,0),(13,12,7,0),(14,13,1,0),(15,14,4,0),(16,15,8,0)])
+proof("Q4' (second 'Question 4') Is Harry faster than Ralph?  G = Skolem constant for the greyhound",
+      {1:[(0,("Horse","x")),(0,("Dog","y")),(1,("Faster","x","y"))],21:[(1,("Greyhound","G"))],22:[(0,("Rabbit","z")),(1,("Faster","G","z"))],
+       3:[(0,("Greyhound","w")),(1,("Dog","w"))],4:[(0,("Faster","m","n")),(0,("Faster","n","t")),(1,("Faster","m","t"))],
+       5:[(1,("Horse","Harry"))],6:[(1,("Rabbit","Ralph"))],7:[(0,("Faster","Harry","Ralph"))]},
+      [(8,7,4,0),(9,8,22,0),(10,9,6,0),(11,10,1,0),(12,11,5,0),(13,12,3,0),(14,13,21,0)])

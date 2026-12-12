@@ -3,7 +3,7 @@ week: 4
 semester: 1
 topic: Heuristic search (A*, Beam, greedy)
 coverage: partial
-sources: ["Lecture slides: AI_Search_II.pdf (B Durgahee 2026, 'Week 4: AI Search: Informed Search', 20 pp)", "Lecture slides: AI_Dist_measures.pdf (A* recap and grid heuristics; filed under week 6)"]
+sources: ["Lecture slides: AI_Search_II.pdf (B Durgahee 2026, 'Week 4: AI Search: Informed Search', 20 pp)", "Lecture slides: AI_Dist_measures.pdf (A* recap and grid heuristics; filed under week 6)", "Tutorial: Tutorial1.pdf ('TUTORIAL 1: Search Problem Formulation, SEARCH STRATEGIES', 4 pp), Q1.2, Q4.1-3, Q4.10 (A*, greedy)"]
 readings: ["AIMA Ch 3.5-3.6"]
 last_reviewed: 2026-12-12
 ---
@@ -91,7 +91,25 @@ TSP outcome.
     - g = depth, h = the number of misplaced tiles.
     - Task: complete the A* tree, labelling states alphabetically from left to right.
 
+**Tutorial1.pdf, heuristic-search parts.**
+- 4.2: a heuristic h(n) estimates the cost of the cheapest path from n to a goal.
+- 4.3: h is admissible when h(n) ≤ h*(n) for every n: it never overestimates.
+- Q1.2 (two friends): D(i, j)/2 is admissible; D(i, j) and 2·D(i, j) are not (worked
+  in week 2).
+- Q4.10: run A* and greedy on the week-3 graph (S→A 3, S→B 1, S→C 8, A→D 3, A→E 7,
+  A→G 15, B→G 20, C→G 5; h: S 8, A 8, B 4, C 3, D ∞, E ∞, G 0).
+
 ## Verified facts (tools/verify_sources.py, section "LECTURE: Search II")
+
+**Tutorial 1 Q4.10** (section "TUTORIAL 1 Q4.10"):
+- h* = S 13, A 15, B 20, C 5, D ∞, E ∞, G 0. The heuristic is **admissible**.
+- **A***: pops S(f 8), B(5), A(11), C(11), G(13).
+  - A and C tie at 11; A goes first in alphabetical order.
+  - A generates G with f = 18; C generates G with f = 13, which replaces it.
+  - Path S-C-G, cost **13**: optimal, as admissibility guarantees.
+- **Greedy**: pops S(h 8), C(3), G(0). Path S-C-G, cost 13. Here greedy happens to be
+  optimal, with only 3 pops.
+- D and E have h = ∞ (dead ends), so A* never pops them.
 
 | Problem | Result |
 |---|---|
@@ -147,3 +165,6 @@ Follow the deck. Present the class-exercise graph solved twice, greedy then A*, 
 difference. Include the A* exercise with the tie noted, and the full 8-puzzle A* tree
 (depth 5). Add sections on beam search and consistency, since the catalogue names them.
 Distance heuristics are covered in more depth in week 6 (AI_Dist_measures).
+
+Use Tutorial 1 Q4.10 for an A* table (node, g, h, f, h*) and a greedy table on the same
+graph. Contrast them with week 3's DFS, BFS and UCS results.

@@ -3,7 +3,7 @@ week: 8
 semester: 1
 topic: Resolution and theorem proving, Rule-based Expert Systems
 coverage: partial
-sources: ["Orion: Logic Ch03 Inference Rules", "Orion: Logic Ch04 Truth Trees", "Lecture slides: AI_logic.pdf (B Durgahee 2025, 'Week 6', inference half)", "Lecture slides: AI_logic_II_m.pdf (B Durgahee 2025, 'Week 7: First Order Logic', inference half)", "Image: Rules of inference table (Calcworkshop, user-supplied screenshot)", "Image: AIMA Figure 7.11 standard logical equivalences (CNF laws; detail in week 7)"]
+sources: ["Orion: Logic Ch03 Inference Rules", "Orion: Logic Ch04 Truth Trees", "Lecture slides: AI_logic.pdf (B Durgahee 2025, 'Week 6', inference half)", "Lecture slides: AI_logic_II_m.pdf (B Durgahee 2025, 'Week 7: First Order Logic', inference half)", "Image: Rules of inference table (Calcworkshop, user-supplied screenshot)", "Image: AIMA Figure 7.11 standard logical equivalences (CNF laws; detail in week 7)", "Tutorial: Tutorial4.pdf ('Tutorial 4: Propositional Logic', 3 pp), Q3.2, Q5-Q10", "Tutorial: Tutorial5.pdf ('Tutorial 5: First Order Logic (FOL)', 2 pp), resolution"]
 readings: ["AIMA Ch 8.1-8.3", "AIMA Ch 9.1, 9.2, 9.4, 9.5"]
 last_reviewed: 2026-12-12
 ---
@@ -174,7 +174,93 @@ conclusion), Tautology, Name.
   a verdict sentence with the countermodel.
 - 20 practice trees. The tool's default example is ¬(¬(P∧Q)↔(¬P∨¬Q)).
 
+**Tutorial4.pdf, inference and resolution** (model answers; rule names as in the
+Calcworkshop table):
+- **Q3.2, CNF of (q → p) ∧ (¬q ↔ (p ∨ q))**:
+  1. Eliminate ↔ and →: (¬q∨p) ∧ (¬¬q ∨ p∨q) ∧ (¬(p∨q) ∨ ¬q).
+  2. Simplify ¬¬q and apply De Morgan: (¬q∨p) ∧ (q∨p∨q) ∧ ((¬p∧¬q) ∨ ¬q).
+  3. Distribute: **(p∨¬q) ∧ (p∨q) ∧ (¬p∨¬q) ∧ ¬q**.
+  4. This simplifies to p ∧ ¬q, the only model.
+- **Q5, password KB**. Symbols: P = correct password given, O = open-area access, R =
+  restricted-area access, S = can read sensitive data.
+  - 1 ¬P→O; 2 S→R; 3 ¬(O∧R); 4 ¬P.
+  - 5 O (M.P. 1, 4); 6 ¬O∨¬R (DeM 3); 7 ¬R (D.S. 5, 6); **8 ¬S (M.T. 2, 7)**.
+- **Q6**:
+  - 1 p→q; 2 ¬q∧r; 3 ¬p→s; 4 s→t.
+  - 5 ¬q (Simp 2); 6 ¬p (M.T. 1, 5); 7 s (M.P. 3, 6); **8 t (M.P. 4, 7)**.
+- **Q7**:
+  - 1 p; 2 p→q; 3 s∨r; 4 r→¬q.
+  - 5 q (M.P. 1, 2); 6 ¬r (M.T. 4, 5); 7 s (D.S. 3, 6); **8 s∨t (Add 7)**.
+- **Q8**:
+  - 1 p→q; 2 r→s; 3 p∨r; 4 s→t; 5 ¬t; 6 q→(u→v); 7 u.
+  - 8 ¬s (M.T. 4, 5); 9 ¬r (M.T. 2, 8); 10 p (D.S. 3, 9); 11 q (M.P. 1, 10);
+    12 u→v (M.P. 6, 11); **13 v (M.P. 12, 7)**.
+- **Q9, prove (P∧Q→R) ∧ (P∨Q∨R) → ((P↔Q)→R) by resolution.** Negating the goal gives the
+  premises plus (P↔Q) ∧ ¬R. Clauses:
+  - 1 ¬P∨¬Q∨R; 2 P∨Q∨R; 3 ¬P∨Q; 4 P∨¬Q; 5 ¬R.
+  - Resolution: 6 ¬P∨¬Q (1, 5); 7 P∨Q (2, 5); 8 ¬P (6, 3); 9 ¬Q (6, 4); 10 Q (7, 8);
+    **11 □ (9, 10)**.
+- **Q10, resolution**:
+  - (a) KB ¬P∨Q, plus the negated query ¬Q and P. Resolution gives ¬P, then □.
+    **Entailed.**
+  - (b) Valid. The negation gives ¬Q∨P, Q, ¬P; then P and □.
+  - (c) **Not entailed.** Clauses ¬P∨Q, ¬P∨R, Q, ¬R give only ¬P, and saturation reaches
+    no □. Countermodel: P = F, Q = T, R = F.
+
+**Tutorial5.pdf, FOL resolution** (translations in week 7). Clauses use the slide format
+"n. clause [Res i & j] {θ}":
+- **Q1(a)** with an answer literal: ¬Parent(z, Jane)∨Ans(z). Resolving with clause 3,
+  then Father(Tom, Jane), gives **Ans(Tom)**.
+- **Q1(b) Hoofers**: **yes, Ellen**.
+  - Tony likes rain and snow, so Ellen likes neither (Ellen likes y → Tony dislikes y).
+  - Ellen does not like snow, so she is not a skier (skiers like snow).
+  - She is a member, so she is a skier or a climber: therefore a climber.
+- **Q2 Ravi likes peanuts**:
+  - Clauses: ¬Food(x)∨Likes(Ravi,x); ¬Eats(y,z)∨Killed(y)∨Food(z); Eats(Ajay,Peanuts);
+    Alive(Ajay); ¬Alive(m)∨¬Killed(m); negated goal ¬Likes(Ravi,Peanuts).
+  - Proof: ¬Food(Peanuts) {x/Peanuts}; ¬Eats(y,Peanuts)∨Killed(y) {z/Peanuts};
+    Killed(Ajay) {y/Ajay}; ¬Alive(Ajay) {m/Ajay}; □.
+  - Apples, chicken and Rita are distractors.
+- **Q3 Lulu**, with the parent alive (see Errors):
+  - (i) Lulu is older than **Fifi**;
+  - (ii) "something is older than Fifi": refute ¬Older(x, Fifi), {x/Lulu};
+  - (iii) Older(Lulu, Fifi).
+  - Proof: ¬Older(Lulu,z)∨Ans(z) → ¬Parent(Lulu,n)∨¬Alive(Lulu)∨Ans(n) →
+    ¬Mother(Lulu,y)∨… → Ans(Fifi)∨¬Alive(Lulu) → Ans(Fifi).
+- **Q4 Marcus hates Caesar: yes.**
+  - 10 ¬Roman(Marcus)∨Loyalto(Marcus,Caesar) (9, 5);
+  - 11 ¬Pompeian(Marcus)∨Loyalto(Marcus,Caesar) (10, 3);
+  - 12 Loyalto(Marcus,Caesar) (11, 2);
+  - 13 ¬Person(Marcus)∨¬Ruler(Caesar)∨¬Tryassassinate(Marcus,Caesar) (12, 7);
+  - then 1, 4 and 8 reduce it to □.
+  - "Everyone is loyal to someone" (Loyalto(x, f(x)) after Skolemisation) is never used.
+- **Second Q4 (horses): Harry is faster than Ralph.**
+  - CNF: 1 ¬Horse(x)∨¬Dog(y)∨Faster(x,y); 2a Greyhound(G) (G is a Skolem constant);
+    2b ¬Rabbit(z)∨Faster(G,z); 3 ¬Greyhound(w)∨Dog(w);
+    4 ¬Faster(m,n)∨¬Faster(n,t)∨Faster(m,t); 5 Horse(Harry); 6 Rabbit(Ralph);
+    7 ¬Faster(Harry,Ralph).
+  - Proof:
+    - 8 ¬Faster(Harry,n)∨¬Faster(n,Ralph) (7, 4);
+    - 9 ¬Faster(Harry,G)∨¬Rabbit(Ralph) (8, 2b) {n/G, z/Ralph};
+    - 10 ¬Faster(Harry,G) (9, 6);
+    - 11 ¬Horse(Harry)∨¬Dog(G) (10, 1);
+    - 12 ¬Dog(G) (11, 5);
+    - 13 ¬Greyhound(G) (12, 3);
+    - 14 □ (13, 2a).
+
 ## Verified facts (truth tables, tools/verify_sources.py)
+
+**Tutorials 4 and 5** (sections "TUTORIAL 4" and "TUTORIAL 5"):
+- Q3.2: the CNF has exactly one model, p = T, q = F. The 4-clause CNF and p∧¬q are both
+  equivalent to the original.
+- Q5-Q8: every KB entails its query (checked by model enumeration). Q9 is valid, and its
+  6-step resolution was replayed clause by clause. Q10(a) and (b) hold; (c) fails with
+  countermodel P = F, Q = T, R = F.
+- Q1(b) Hoofers: in all 5 models of the KB, Ellen is a climber and not a skier. Shi-Kuo
+  is in some models and not others, so the answer is Ellen only.
+- Q1(a), Q2, Q3, Q4 and the second Q4: each FOL resolution proof above was replayed with
+  the lecture's unify/resolve code. Each reaches □ or the answer literal, with exactly the
+  unifiers shown.
 
 **Lecture checks** (sections "LECTURE: Propositional logic" and "LECTURE: First-order logic
 resolution"):
@@ -226,6 +312,22 @@ truth tables:
   ((p→q)∧¬p) ⇒ ¬q are **not** tautologies.
 
 ## Errors and inconsistencies in the source
+
+**Tutorial 5 (do NOT copy):**
+- **Q2 cannot be proved as stated.** Sentence 3 needs "not killed", but sentence 4 gives
+  "alive". Add ∀x Alive(x) → ¬Killed(x) (the standard version of this problem has it), and
+  say so.
+- **Q3 is ambiguous.** "Every parent of someone who is still alive is older than that
+  person."
+  - If "alive" is the child, nothing follows, because only Lulu is known to be alive.
+  - The intended reading (the classic Nilsson problem) is Parent(x,y) ∧ Alive(x) →
+    Older(x,y). State the assumption.
+- Q3(ii) is phrased as a statement ("Suppose the desired conclusion is …"). Treat it as
+  "prove ∃x Older(x, Fifi)".
+- Q4's sentence 6, "Everyone is loyal to someone", is a red herring. It is not needed.
+
+**Tutorial 4:**
+- Q10(b) is a validity question (no KB), unlike (a) and (c). Refute its negation.
 
 **Lecture slides (do NOT copy):**
 - **Curiosity step 15** is labelled {x/G(Jack)}. Resolving 12 ¬Loves(m, Jack) with
@@ -301,3 +403,8 @@ exercises.
 
 Write the expert-systems section from AIMA and the week 9 slides (rule-based vs case-based
 vs model-based).
+
+Use Tutorial 4 Q5-Q8 as natural-deduction drills, citing M.P., M.T., D.S., Simp., Add.
+and DeM. Use Q9-Q10 for propositional resolution. Use Tutorial 5 Q2-Q4 and the horses
+question as the FOL resolution exercises, in the lecturer's clause format, next to the
+Curiosity proof.

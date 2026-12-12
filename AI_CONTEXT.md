@@ -75,6 +75,11 @@ see "Lecturer's slide decks" below the table.
 | Handout Essential_Translation_FOL.pdf | 7 | read, verified by finite models |
 | Lecture AI_Bayesian_Nets.pdf ("Week 10: AI - Probabilistic Models") | 10 | read, verified; P(H\|W) .765 should be .7644 |
 | Lab LabMiniMax-TicTacToe.pdf ("Labsheet 5: Tic Tac Toe - Minimax and Alpha-beta pruning") | 5 | read; reference solution `semester-1/week-05-adversarial-search/lab5_tictactoe_alphabeta.py`, tested; the PDF code's indentation is broken |
+| Tutorial1.pdf ("Search Problem Formulation, Search Strategies") | 2 (Q1-Q3), 3 and 4 (Q4), 5 (Q4.7-8) | read; every question answered; graph searches and missionaries/cannibals verified |
+| Tutorial2.pdf ("Distance Measures and Dynamic Programming") | 6 | read, verified; the 2-gram "union" list is wrong; no DP question despite the title |
+| Tutorial3.pdf ("Expectimax", dice) | 5 | read, verified: chance nodes 9 / 8.75 / 8.5, terminal 7, reroll the 1 |
+| Tutorial4.pdf ("Propositional Logic") | 7 (Q1-Q4), 8 (Q3.2, Q5-Q10) | read, verified; all proofs written |
+| Tutorial5.pdf ("First Order Logic") | 7 (translations), 8 (resolution) | read, verified; Q2 needs an extra axiom; Q3 ambiguous; two "Question 4"s |
 | Tutorial6.pdf ("Tutorial: Knowledge Representation") | 9 | read; model answers written; "isa" there means subclass, unlike the lecture |
 | Tutorial7.pdf ("Tutorial 7: Bayesian Network") | 10 | read; identical to the Orion student network, so its answers are already verified |
 | Image: rules of inference table (Calcworkshop) | 8 | transcribed, verified; Modus Tollens tautology misprinted (⇒¬q should be ⇒¬p) |
@@ -128,13 +133,13 @@ static notes, so ignore it.
 | Wk | Topic | Coverage | Source |
 |---|---|---|---|
 | 1 | AI intro, problem characteristics | **covered** (no AIMA four-definitions or Turing test) | Lecture Intro; Logic Ch01 |
-| 2 | Problem formulation and representation | **partial** (no N-queens, PEAS or agent types) | Lecture Search I |
-| 3 | Uninformed search | **covered** (no DLS or bidirectional detail) | Lecture Search I |
-| 4 | Heuristic search (A*, Beam, greedy) | **partial** (no beam search, consistency or TSP/Dijkstra) | Lecture Search II |
-| 5 | Adversarial search, pruning | **covered** (incl. implementation via Labsheet 5; no Connect-4 or evaluation-function example) | AI Ch03; Lecture Search III; Labsheet 5 |
-| 6 | Dynamic programming, edit distance | **partial** (NLP edit distance and distance measures; DP in RL and path finding only mentioned) | Lecture Dist_measures |
-| 7 | Propositional and predicate logic | **covered** | Logic Ch01, Ch02; Lectures logic, logic II; FOL handout; AIMA Fig 7.11 |
-| 8 | Resolution, theorem proving, rule-based expert systems | **partial** (CNF, resolution, forward chaining and unification covered; expert systems and backward chaining thin) | Logic Ch03, Ch04; Lectures logic, logic II; inference-rule table |
+| 2 | Problem formulation and representation | **partial** (no N-queens, PEAS or agent types) | Lecture Search I; Tutorial 1 |
+| 3 | Uninformed search | **covered** (no DLS or bidirectional detail) | Lecture Search I; Tutorial 1 |
+| 4 | Heuristic search (A*, Beam, greedy) | **partial** (no beam search, consistency or TSP/Dijkstra) | Lecture Search II; Tutorial 1 |
+| 5 | Adversarial search, pruning | **covered** (incl. implementation via Labsheet 5; no Connect-4 or evaluation-function example) | AI Ch03; Lecture Search III; Labsheet 5; Tutorial 3 |
+| 6 | Dynamic programming, edit distance | **partial** (NLP edit distance and distance measures; DP in RL and path finding only mentioned) | Lecture Dist_measures; Tutorial 2 |
+| 7 | Propositional and predicate logic | **covered** | Logic Ch01, Ch02; Lectures logic, logic II; FOL handout; AIMA Fig 7.11; Tutorials 4, 5 |
+| 8 | Resolution, theorem proving, rule-based expert systems | **partial** (CNF, resolution, forward chaining and unification covered; expert systems and backward chaining thin) | Logic Ch03, Ch04; Lectures logic, logic II; inference-rule table; Tutorials 4, 5 |
 | 9 | Knowledge representation, semantic networks | **partial** (no production-rule detail, CBR cycle or comparison table) | Lecture KR; Tutorial 6 |
 | 10 | Conditional independence, Bayesian networks | **covered** (no certainty factors or utility) | AI Ch04; Lecture Bayes; Tutorial 7 |
 | 11 | Regression and decision trees | **partial** (decision trees only) | AI Ch02 |
