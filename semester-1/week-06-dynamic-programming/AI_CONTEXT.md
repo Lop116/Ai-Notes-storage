@@ -13,7 +13,7 @@ last_reviewed: 2026-12-12
 ## Status
 
 The lecturer's own slides cover this week. They are titled "Week 5", because the
-lecturer's numbering runs one week behind the catalogue for weeks 6-9 (see the root
+lecturer labels the topics of catalogue weeks 6-9 one week earlier (see the root
 `AI_CONTEXT.md`). The deck covers:
 
 - distance metrics (L1, L2, L∞, Jaccard, cosine);

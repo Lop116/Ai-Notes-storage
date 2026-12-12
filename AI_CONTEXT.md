@@ -68,23 +68,48 @@ see "Lecturer's slide decks" below the table.
 | Lecture AI_logic.pdf ("Week 6: Propositional Logic and Logic Agents") | 7 (representation), 8 (inference) | read, verified |
 | Lecture AI_logic_II_m.pdf ("Week 7: First Order Logic") | 7 (FOL syntax), 8 (unification, FOL resolution) | read, verified; step 15 unifier mislabelled |
 | Lecture AI_knowledge_represntation.pdf ("Week 8: Knowledge Representation & AI Approaches") | 9 (slides 1-26), 17 (slides 27-37) | read; no numbers to verify |
+| Lecture IntroToAI.pdf ("Week 1: Introduction to AI") | 1 | read; no numbers; the chess "episodic" label contradicts its own table |
+| Lecture AI_Search_I.pdf ("Week 2 & 3: AI Problem Formulation and Informed Search"; the content is uninformed search) | 2 (slides 1-14), 3 (slides 15-36) | read; all graphs solved and verified |
+| Lecture AI_Search_II.pdf ("Week 4: Informed Search") | 4 | read, verified; the A* exercise has two optimal paths |
+| Lecture AI_Search_III.pdf ("Week 4 & 5: Adversarial Search") | 5 | read, verified; β sign typo; AlphaGo date |
+| Handout Essential_Translation_FOL.pdf | 7 | read, verified by finite models |
 | Lecture AI_Bayesian_Nets.pdf ("Week 10: AI - Probabilistic Models") | 10 | read, verified; P(H\|W) .765 should be .7644 |
 
 ### Lecturer's slide decks
 
-The user uploaded five lecture decks on 2026-12-12. All are by B Durgahee (2025), for
-semester 1. They are the primary source for their weeks, and the Orion pages become a
+The user uploaded nine lecture decks and one handout on 2026-12-12. All the decks are by
+B Durgahee and are for semester 1. Search I and II are dated 2026; the others are dated
+2025. They are the primary source for their weeks, and the Orion pages become a
 practice bank.
 
-**Week numbering differs.** The decks are labelled Week 5 (distance measures), Week 6
-(propositional logic), Week 7 (FOL), Week 8 (knowledge representation) and Week 10 (Bayes
-nets). The catalogue puts these topics in weeks 6, 7-8, 7-8, 9 and 10. This repo files
-everything by the **catalogue** week. When the user mentions "the week 6 lecture", check
+**Week numbering differs.** The lecturer's labels are:
+
+| Lecturer's label | Deck | Catalogue week |
+|---|---|---|
+| Week 1 | Intro | 1 |
+| Week 2 & 3 | Search I | 2-3 |
+| Week 4 | Search II | 4 |
+| Week 4 & 5 | Search III | 5 |
+| Week 5 | Distance measures | 6 |
+| Week 6 | Propositional logic | 7-8 |
+| Week 7 | FOL | 7-8 |
+| Week 8 | KR | 9 |
+| Week 10 | Bayes nets | 10 |
+
+Weeks 1-5 match. Because adversarial search shares a slot with week 4, every topic from
+distance measures to KR is labelled **one week earlier** than in the catalogue. Bayes nets
+line up again at week 10, and there is no Week 9 deck yet. This repo files everything by
+the **catalogue** week. When the user mentions "the week 6 lecture", check
 which numbering they mean.
 
 **Slide style:**
 - Exercises are often left unanswered; work them in the notes.
-- Running examples: Harry Potter (Hogwarts houses), Holmes and Watson, Wumpus world.
+- Running examples: Harry Potter (Hogwarts houses), Holmes and Watson, Wumpus world,
+  Romania, the Berkeley CS188 S-graph and Pacman.
+- Search traces: alphabetical or left-to-right child order, with the goal tested when a
+  node is popped (the lecturer's pseudocode).
+- The lecturer's acronym for environment properties is **D-SOAKED**: Deterministic,
+  Static, Observable, Agents, Knowledge, Episodic, Discrete.
 - Resolution proofs are written as "n. clause — Res i & j {θ}".
 - Edit distance uses substitution cost 2, which the slides call "Levenshtein".
 
@@ -97,13 +122,13 @@ static notes, so ignore it.
 
 | Wk | Topic | Coverage | Source |
 |---|---|---|---|
-| 1 | AI intro, problem characteristics | missing (Logic Ch01 has some AI history) | – |
-| 2 | Problem formulation and representation | missing | – |
-| 3 | Uninformed search | missing | – |
-| 4 | Heuristic search (A*, Beam, greedy) | missing (the week 6 deck has an A* recap and grid distance heuristics) | – |
-| 5 | Adversarial search, pruning | **covered** | AI Ch03 |
+| 1 | AI intro, problem characteristics | **covered** (no AIMA four-definitions or Turing test) | Lecture Intro; Logic Ch01 |
+| 2 | Problem formulation and representation | **partial** (no N-queens, PEAS or agent types) | Lecture Search I |
+| 3 | Uninformed search | **covered** (no DLS or bidirectional detail) | Lecture Search I |
+| 4 | Heuristic search (A*, Beam, greedy) | **partial** (no beam search, consistency or TSP/Dijkstra) | Lecture Search II |
+| 5 | Adversarial search, pruning | **covered** | AI Ch03; Lecture Search III |
 | 6 | Dynamic programming, edit distance | **partial** (NLP edit distance and distance measures; DP in RL and path finding only mentioned) | Lecture Dist_measures |
-| 7 | Propositional and predicate logic | **covered** | Logic Ch01, Ch02; Lectures logic, logic II |
+| 7 | Propositional and predicate logic | **covered** | Logic Ch01, Ch02; Lectures logic, logic II; FOL handout |
 | 8 | Resolution, theorem proving, rule-based expert systems | **partial** (CNF, resolution, forward chaining and unification covered; expert systems and backward chaining thin) | Logic Ch03, Ch04; Lectures logic, logic II |
 | 9 | Knowledge representation, semantic networks | **partial** (no production-rule detail, CBR cycle or comparison table) | Lecture KR |
 | 10 | Conditional independence, Bayesian networks | **covered** (no certainty factors or utility) | AI Ch04; Lecture Bayes |

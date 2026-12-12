@@ -3,7 +3,7 @@ week: 7
 semester: 1
 topic: Propositional logic and Predicate logic
 coverage: covered
-sources: ["Orion: Logic Ch01 What Formal Logic Is", "Orion: Logic Ch02 English to Formal", "Lecture slides: AI_logic.pdf (B Durgahee 2025, 'Week 6: Propositional Logic and Logic Agents', 63 pp)", "Lecture slides: AI_logic_II_m.pdf (B Durgahee 2025, 'Week 7: First Order Logic', 30 pp)"]
+sources: ["Handout: Essential_Translation_FOL.pdf (4 pp, 'Translation Practice and cues')", "Orion: Logic Ch01 What Formal Logic Is", "Orion: Logic Ch02 English to Formal", "Lecture slides: AI_logic.pdf (B Durgahee 2025, 'Week 6: Propositional Logic and Logic Agents', 63 pp)", "Lecture slides: AI_logic_II_m.pdf (B Durgahee 2025, 'Week 7: First Order Logic', 30 pp)"]
 readings: ["AIMA Ch 7.1-7.5"]
 last_reviewed: 2026-12-12
 ---
@@ -20,11 +20,15 @@ with 20 practice questions. The lecturer's slides add the rest:
 - **AI_logic_II_m.pdf** covers first-order logic: syntax, the quantifiers, FOL models and
   propositionalisation.
 
+A 4-page handout, Essential_Translation_FOL.pdf, adds an English-to-FOL cue table and
+covers "only", "any", "none but", numerical quantities with identity, "only/all but
+Socrates", and quantifier order. Its formulas were checked by finite models.
+
 Both decks also carry the reasoning half (model checking, inference rules, resolution,
 forward chaining, unification and FOL resolution). That half is recorded in week 8.
 
 The lecturer numbers these decks "Week 6" and "Week 7". The catalogue puts logic in weeks 7
-and 8, so the lecturer runs one week behind. Gap: the five English-to-FOL translation
+and 8, so the lecturer's labels are one week earlier. Gap: the five English-to-FOL translation
 exercises are set but not answered.
 
 ## Syllabus requirements vs coverage
@@ -40,6 +44,45 @@ exercises are set but not answered.
   covers the reasoning half.
 
 ## Source material received
+
+**Handout Essential_Translation_FOL.pdf ("Translation Practice and cues"):**
+- **Cue table**:
+
+  | English | FOL |
+  |---|---|
+  | All A's are B's | ∀x (A(x) ⇒ B(x)) |
+  | No A's are B's | ∀x (A(x) ⇒ ¬B(x)) |
+  | Some A's are B's | ∃x (A(x) ∧ B(x)) |
+  | Some A's are not B's | ∃x (A(x) ∧ ¬B(x)) |
+  | All and only A's are B's | ∀x (A(x) ⇔ B(x)) |
+  | Only A's are B's | the same as "all B's are A's" |
+  | Not all A's are B's | the same as "some A's are not B's" |
+  | All A's are not B's | the same as "no A's are B's" |
+
+- **"Only"**: "Only B's are A's" ≡ "All A's are B's", i.e. ∀x (A(x) ⇒ B(x)). Example:
+  "only bad people are ax-murderers". Venn diagram: the antecedent is the inner circle
+  (subset), the consequent the outer circle.
+- **"Any"** can be universal ("Any bat is a mammal": ∀) or existential ("If any bats are in
+  the room, I'm out": ∃x(bat(x) ∧ inroom(x)) ⇒ out(i)). Paraphrase first.
+- **"None but"**: "None but ripe bananas are edible" is
+  ∀x ((banana(x) ∧ edible(x)) ⇒ ripe(x)).
+- **Numerical expressions with identity**:
+  - Zero: ∀x ¬human(x) or ¬∃x human(x).
+  - Exactly one: ∃x∀y (human(x) ∧ (human(y) ⇒ x = y)).
+  - Exactly two: ∃x∃y∀z (human(x) ∧ human(y) ∧ x ≠ y ∧ (human(z) ⇒ z = x ∨ z = y)).
+  - At least one: ∃x human(x). At least two: ∃x∃y (human(x) ∧ human(y) ∧ x ≠ y).
+  - At most one: ∀x∀y (human(x) ⇒ (human(y) ⇒ x = y)).
+  - At most two: ∀x∀y∀z ((human(x) ∧ human(y) ∧ x ≠ y) ⇒ (human(z) ⇒ z = x ∨ z = y)).
+- **"Only Socrates"**: human(socrates) ∧ ∀x (x ≠ socrates ⇒ ¬human(x)). The same pattern
+  covers "only Socrates and Plato", "all but Socrates" (¬human(socrates) ∧
+  ∀x (x ≠ socrates ⇒ human(x))) and "all but Socrates and Plato".
+- **Quantifier order**: the first quantifier quantifies the subject, the rest the objects.
+  - ∀x∃y loves(x, y): everyone loves someone.
+  - ∃y∀x loves(x, y): someone is loved by everyone.
+  - ∀x∃y loves(y, x): everyone is loved by someone.
+  - ∃y∀x loves(y, x): someone loves everyone.
+- **Ten "attracts" sentences**: everything attracts or is attracted by everything,
+  something, nothing; with the mixed quantifier orders 7-10.
 
 **Lecture AI_logic.pdf ("Week 6: Propositional Logic and Logic Agents"), representation part:**
 - **Models and knowledge bases**: a model assigns a value to every variable. A KB is a
@@ -132,6 +175,15 @@ exercises are set but not answered.
 
 ## Verified facts
 
+From the FOL handout (tools/verify_sources.py, section "HANDOUT: Essential translation to
+FOL", by finite-model checking):
+- Every numerical, "only Socrates" and "all but Socrates" formula is true exactly when
+  intended, on every subset of a 4-element domain.
+- For the 10 "attracts" sentences, checked against all 512 relations on a 3-element domain:
+  - 1 ≡ 2, 3 ≡ 4 and 5 ≡ 6, since swapping same-type quantifiers changes nothing;
+  - 7, 8, 9 and 10 are pairwise **not** equivalent (7 ≢ 9, 8 ≢ 10, 7 ≢ 8), since
+    mixed-quantifier order matters.
+
 From the lecture (tools/verify_sources.py, section "LECTURE: Propositional logic"):
 - Wumpus KB over P1,2, P2,2 and P3,1: 3 of the 8 models satisfy it. KB ⊨ ¬P1,2 holds;
   KB ⊨ ¬P2,2 does not.
@@ -152,6 +204,14 @@ standard identities and are correct.
 
 ## Errors and inconsistencies in the source
 
+- **FOL handout notation is mixed**: & and ∧, | and ∨, ~ and ¬, != and ≠, => and ⇒, and
+  an upper-case X in "∀X (A(x) ⇒ B(x))". In notes, use ¬ ∧ ∨ ⇒ ⇔ ≠ consistently, with
+  lower-case variables.
+- **FOL handout, "at least two"**: the explanation is cut off ("There is a y.").
+  Complete it: "there is an x and a different y that are both human".
+- **FOL handout, "exactly two"**: the formula has unbalanced parentheses. The verified
+  form is the one written above.
+
 - **AI_logic_II_m, existential example**: the slide writes ∃x. House(x) ∧ ¬BelongsTo(Minerva,
   x) and reads it as "Minerva belongs to a house". The ¬ is a typo; the correct formula is
   ∃x. House(x) ∧ BelongsTo(Minerva, x). (With the ¬ the formula means "there is a house
@@ -169,7 +229,8 @@ standard identities and are correct.
 
 ## Gaps to fill
 
-1. **Answers to the 5 FOL translation exercises.** Expected answers:
+1. **Answers to the 5 FOL translation exercises.** The handout's cue table gives the
+   patterns. Expected answers:
    1. ∀x (Student(x) → Knows(x, Arithmetic))
    2. ∃x (Student(x) ∧ Knows(x, Arithmetic))
    3. ∃y (Course(y) ∧ ∀x (Student(x) → Takes(x, y)))

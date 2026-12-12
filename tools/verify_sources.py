@@ -412,3 +412,208 @@ for i,ch in enumerate("#INTENTION"): print("  ", ch, D2[i])
 for s in (1,2):
     D=edit("STALL","TABLE",s); print(f"STALL->TABLE sub={s}", D[-1][-1])
     for i,ch in enumerate("#STALL"): print("  ", ch, D[i])
+
+# ======================================================================
+# LECTURE SLIDES, batch 2 (B Durgahee 2025/2026): IntroToAI, AI_Search_I, AI_Search_II,
+# AI_Search_III, Essential_Translation_FOL handout
+# ======================================================================
+import heapq
+from collections import deque
+print("\n=== LECTURE: Search I (uninformed) ===")
+# CS188-style graph used for the BFS/DFS exercises (children in alphabetical order, dashed q-r edge ignored)
+G1 = {"S":["d","e","p"],"d":["b","c","e"],"b":["a"],"c":["a"],"a":[],"e":["h","r"],
+      "h":["p","q"],"p":["q"],"q":[],"r":["f"],"f":["c","G"],"G":[]}
+def tree_bfs(g, s, goal):
+    fr=deque([[s]]); order=[]
+    while fr:
+        path=fr.popleft(); n=path[-1]; order.append(n)
+        if n==goal: return order, path
+        for c in g[n]: fr.append(path+[c])
+def tree_dfs(g, s, goal):
+    fr=[[s]]; order=[]
+    while fr:
+        path=fr.pop(); n=path[-1]; order.append(n)
+        if n==goal: return order, path
+        for c in reversed(g[n]): fr.append(path+[c])
+for name,f in [("BFS",tree_bfs),("DFS",tree_dfs)]:
+    o,p=f(G1,"S","G"); print(f"S-graph {name} tree search: expanded {len(o)}: {' '.join(o)} | path {'-'.join(p)}")
+GA = {"A":["B","C","E"],"B":["D","E"],"E":["D"],"C":["F","G"],"D":[],"F":[],"G":[]}
+for name,f in [("BFS",tree_bfs),("DFS",tree_dfs)]:
+    o,p=f(GA,"A","G"); print(f"A-graph (alphabetical children) {name}: {' '.join(o)} | path {'-'.join(p)}")
+# 2x2 "3-puzzle": blank moves in order Up, Down, Left, Right
+def puzzle_moves(s, w):
+    i=s.index("_"); r,c=divmod(i,w); out=[]
+    for name,dr,dc in [("U",-1,0),("D",1,0),("L",0,-1),("R",0,1)]:
+        rr,cc=r+dr,c+dc
+        if 0<=rr<len(s)//w and 0<=cc<w:
+            j=rr*w+cc; t=list(s); t[i],t[j]=t[j],t[i]; out.append((name,"".join(t)))
+    return out
+def graph_bfs_puzzle(start, goal, w):
+    fr=deque([(start,[])]); seen={start}; order=[]
+    while fr:
+        s,path=fr.popleft(); order.append(s)
+        if s==goal: return order, path
+        for m,t in puzzle_moves(s,w):
+            if t not in seen: seen.add(t); fr.append((t,path+[m]))
+o,p=graph_bfs_puzzle("_132","123_",2)
+print("3-puzzle BFS (graph search, blank U,D,L,R): states popped", o, "moves", p)
+# DFID on the lecture tree (children left to right)
+T_id={"A":["B","C","D"],"B":["E"],"C":["F","G"],"D":["H"],"G":["I"],"H":["J","K"]}
+def dls(n, lim, goal, out):
+    out.append(n)
+    if n==goal: return True
+    if lim==0: return False
+    return any(dls(c, lim-1, goal, out) for c in T_id.get(n,[]))
+for lim in range(4):
+    out=[]; found=dls("A",lim,"I",out); print(f"DFID limit {lim}: {' '.join(out)}{'  <- goal' if found else ''}")
+    if found: break
+def ucs(g, s, goal):  # g: {n: [(child, cost)]}; graph search with replace-if-cheaper
+    fr=[(0,s,[s])]; best={s:0}; explored=set(); order=[]
+    while fr:
+        c,n,path=heapq.heappop(fr)
+        if n in explored or c>best.get(n,1e18): continue
+        order.append((n,c))
+        if n==goal: return c, path, order
+        explored.add(n)
+        for ch,w in g.get(n,[]):
+            if ch not in explored and c+w<best.get(ch,1e18):
+                best[ch]=c+w; heapq.heappush(fr,(c+w,ch,path+[ch]))
+ucs_walk={"S":[("A",1),("B",4)],"A":[("C",2)],"C":[("D",4)],"B":[("D",1)],"D":[("G",3)]}
+print("UCS walk-through:", ucs(ucs_walk,"S","G"))
+ucs_ex={"S":[("d",3),("e",9),("p",1)],"d":[("b",1),("c",8),("e",2)],"b":[("a",2)],"c":[("a",2)],
+        "e":[("h",8),("r",2)],"h":[("p",4),("q",4)],"p":[("q",15)],"r":[("f",2)],"f":[("c",3),("G",2)]}
+c,p,o=ucs(ucs_ex,"S","G"); print("UCS exercise: cost",c,"path","-".join(p),"pop order",o)
+# Jug problem: (3L, 5L), start (0,0), goal one jug = 2 and other empty, cost = litres drawn from source
+def jug():
+    fr=[(0,(0,0),[])]; best={(0,0):0}
+    while fr:
+        c,(x,y),path=heapq.heappop(fr)
+        if c>best[(x,y)]: continue
+        if (x,y) in [(2,0),(0,2)]: return c,path
+        nxt=[("fill3",(3,y),3-x),("fill5",(x,5),5-y),("empty3",(0,y),0),("empty5",(x,0),0)]
+        t=min(x,5-y); nxt.append(("pour3->5",(x-t,y+t),0))
+        t=min(y,3-x); nxt.append(("pour5->3",(x+t,y-t),0))
+        for name,s,w in nxt:
+            if c+w<best.get(s,1e9): best[s]=c+w; heapq.heappush(fr,(c+w,s,path+[(name,s)]))
+print("jug problem min water drawn:", jug())
+
+print("\n=== LECTURE: Search II (informed) ===")
+def best_first(g, h, s, goal, mode):
+    # mode "greedy": priority h; "astar": g+h. Graph search, replace-if-better, ties by insertion order.
+    cnt=0; fr=[(h[s] if mode=="greedy" else h[s], cnt, 0, s, [s])]; best={s:0}; closed=set(); order=[]
+    while fr:
+        f,_,c,n,path=heapq.heappop(fr)
+        if n in closed: continue
+        order.append(f"{n}({f})")
+        if n==goal: return c, path, order
+        closed.add(n)
+        for ch,w in g.get(n,[]):
+            if ch in closed: continue
+            nc=c+w
+            if mode=="astar" and nc>=best.get(ch,1e18): continue
+            best[ch]=min(nc,best.get(ch,1e18)); cnt+=1
+            heapq.heappush(fr,((h[ch] if mode=="greedy" else nc+h[ch]),cnt,nc,ch,path+[ch]))
+def undirected(edges):
+    g={}
+    for a,b,w in edges: g.setdefault(a,[]).append((b,w)); g.setdefault(b,[]).append((a,w))
+    for k in g: g[k].sort()
+    return g
+cls=undirected([("a","b",100),("a","f",120),("b","c",80),("b","d",90),("b","e",70),("c","i",145),
+                ("d","h",80),("e","h",80),("f","g",50),("g","i",250),("h","i",60)])
+v={"a":300,"b":195,"c":120,"d":123,"e":125,"f":260,"g":235,"h":55,"i":0}
+print("class exercise greedy:", best_first(cls,v,"a","i","greedy"))
+print("class exercise A*:   ", best_first(cls,v,"a","i","astar"))
+def true_cost(g, goal):
+    return {n: ucs(g, n, goal)[0] for n in g}
+tc=true_cost(cls,"i"); print("  v admissible?", all(v[n]<=tc[n] for n in v), "true costs", tc)
+ax=undirected([("a","b",9),("a","c",4),("a","d",7),("b","e",11),("c","e",17),("c","f",12),("d","f",14),("e","z",5),("f","z",9)])
+hx={"a":21,"b":14,"c":18,"d":18,"e":5,"f":8,"z":0}
+print("A* exercise a->z:", best_first(ax,hx,"a","z","astar"))
+tcx=true_cost(ax,"z"); print("  h admissible?", all(hx[n]<=tcx[n] for n in hx), "true costs", tcx)
+teg={"S":[("a",1)],"a":[("b",1),("d",3),("e",8)],"b":[("c",1)],"e":[("d",1)],"d":[("G",2)]}
+ht={"S":6,"a":5,"b":6,"c":7,"d":2,"e":1,"G":0}
+print("Teg Grenager greedy:", best_first(teg,ht,"S","G","greedy")[:2], "UCS:", ucs(teg,"S","G")[:2], "A*:", best_first(teg,ht,"S","G","astar")[:2])
+# 'Is A* optimal?': tree-search A*, goal test on pop
+bad={"S":[("A",1),("G",5)],"A":[("G",3)]}; hb={"S":7,"A":6,"G":0}
+print("inadmissible example A* returns:", best_first(bad,hb,"S","G","astar")[:2], "true optimum:", ucs(bad,"S","G")[:2])
+# 8-puzzle A*, h = misplaced tiles (blank not counted), g = depth
+start, goal = "2831647_5", "1238_4765"
+def misplaced(s): return sum(1 for a,b in zip(s,goal) if a!="_" and a!=b)
+def astar_puzzle():
+    cnt=0; fr=[(misplaced(start),cnt,0,start,[])]; seen={start:0}; exp=0
+    while fr:
+        f,_,gg,s,path=heapq.heappop(fr)
+        if s==goal: return gg, path, exp
+        exp+=1
+        for m,t in puzzle_moves(s,3):
+            if t not in seen or gg+1<seen[t]:
+                seen[t]=gg+1; cnt+=1; heapq.heappush(fr,(gg+1+misplaced(t),cnt,gg+1,t,path+[m]))
+print("8-puzzle h(start) =", misplaced(start), "| A* solution depth, blank moves, nodes expanded:", astar_puzzle())
+
+print("\n=== LECTURE: Search III (adversarial) ===")
+run("3-12-8 lecture tree", [[3,12,8],[2,4,6],[14,5,2]])
+run("minimax exercise (3 levels)", [[[4,3],[6,2]],[[2,1],[9,5],[3,1]],[[5,4],[7,5]]])
+big=[[ [[4,3,5],[2,1]], [[4,2,3]], [[5,4],[7],[3,2]] ],
+     [ [[1,4,0]], [[5,3],[0]], [[2,7,4],[3,6],[5,3,1]] ]]
+run("big exercise", big)
+def ab_named(t, is_max, a=float("-inf"), b=float("inf"), seen=None):
+    # t: ("label", value) leaf or ("label", [children]); returns value, records visited leaf labels
+    lab, x = t
+    if not isinstance(x, list): seen.append(lab); return x
+    v = float("-inf") if is_max else float("inf")
+    for c in x:
+        y = ab_named(c, not is_max, a, b, seen)
+        if is_max:
+            v=max(v,y)
+            if v>=b: break
+            a=max(a,v)
+        else:
+            v=min(v,y)
+            if v<=a: break
+            b=min(b,v)
+    return v
+ex1=("root",[("a",[("b",10),("c",8)]),("d",[("e",4),("f",50)])])
+seen=[]; print("exercise 1 value", ab_named(ex1,True,seen=seen), "edges to leaves read", seen, "-> pruned: f")
+ex2=("root",[("a",[("b",[("c",10),("d",6)]),("e",[("f",100),("g",8)])]),
+             ("h",[("i",[("j",1),("k",2)]),("l",[("m",20),("n",4)])])])
+seen=[]; print("exercise 2 value", ab_named(ex2,True,seen=seen), "leaves read", seen, "-> pruned: g, and the whole subtree l (m, n)")
+def gen_mm(t, player):  # utility tuples; player index maximises its own component
+    if isinstance(t, tuple): return t
+    vals=[gen_mm(c,(player+1)%3) for c in t]
+    return max(vals, key=lambda u: u[player])
+gtree=[[[(1,1,6),(0,0,7)],[(9,9,0),(8,8,1)]],[[(9,9,0),(7,7,2)],[(0,0,8),(0,0,7)]]]
+print("generalized minimax root (red, blue, pacman):", gen_mm(gtree,0))
+print("expected airport time:", 0.25*20+0.5*30+0.25*60)
+ex={"Left":[(F(1,4),12),(F(1,4),8),(F(1,2),4)],"Center":[(F(1,2),8),(F(1,2),6)],"Right":[(F(1,3),12),(F(2,3),6)]}
+vals={k:sum(p*x for p,x in v) for k,v in ex.items()}; print("expectimax:", vals, "best", max(vals,key=vals.get))
+
+print("\n=== HANDOUT: Essential translation to FOL (finite-model checks) ===")
+from itertools import combinations
+D=range(4)
+def subsets(n):
+    for r in range(n+1):
+        for c in combinations(range(n),r): yield set(c)
+ok=True
+for H in subsets(4):
+    h=lambda x:x in H
+    exactly1=any(all(h(x) and ((not h(y)) or x==y) for y in D) for x in D)
+    exactly2=any(all(h(x) and h(y) and x!=y and ((not h(z)) or z==x or z==y) for z in D) for x in D for y in D)
+    atleast2=any(h(x) and h(y) and x!=y for x in D for y in D)
+    atmost1=all((not h(x)) or (not h(y)) or x==y for x in D for y in D)
+    atmost2=all(not(h(x) and h(y) and x!=y) or (not h(z)) or z==x or z==y for x in D for y in D for z in D)
+    only0=h(0) and all(x==0 or not h(x) for x in D)          # "only Socrates (=0) is human"
+    allbut0=(not h(0)) and all(x==0 or h(x) for x in D)      # "all but Socrates are human"
+    n=len(H)
+    ok &= (exactly1==(n==1)) and (exactly2==(n==2)) and (atleast2==(n>=2)) and (atmost1==(n<=1)) \
+          and (atmost2==(n<=2)) and (only0==(H=={0})) and (allbut0==(H=={1,2,3}))
+print("numerical / only / all-but formulas correct on every subset of a 4-element domain:", ok)
+# quantifier-order table: which of the 10 attracts() sentences are equivalent (all relations on a 3-element domain)
+D3=range(3); pairs=[(x,y) for x in D3 for y in D3]
+forms={1:lambda R:all((x,y) in R for x in D3 for y in D3), 2:lambda R:all((x,y) in R for y in D3 for x in D3),
+ 3:lambda R:any((x,y) in R for x in D3 for y in D3), 4:lambda R:any((x,y) in R for y in D3 for x in D3),
+ 5:lambda R:all((x,y) not in R for x in D3 for y in D3), 6:lambda R:all((x,y) not in R for y in D3 for x in D3),
+ 7:lambda R:all(any((x,y) in R for y in D3) for x in D3), 8:lambda R:any(all((x,y) in R for x in D3) for y in D3),
+ 9:lambda R:all(any((x,y) in R for x in D3) for y in D3), 10:lambda R:any(all((x,y) in R for y in D3) for x in D3)}
+rels=[{p for i,p in enumerate(pairs) if m>>i&1} for m in range(1<<len(pairs))]
+eq=lambda a,b: all(forms[a](R)==forms[b](R) for R in rels)
+print("1≡2", eq(1,2), "3≡4", eq(3,4), "5≡6", eq(5,6), "7≡9", eq(7,9), "8≡10", eq(8,10), "7≡8", eq(7,8))

@@ -12,8 +12,8 @@ last_reviewed: 2026-12-12
 
 ## Status
 
-The lecturer's slides cover this week. They are titled "Week 8", one week behind the
-catalogue. The deck covers:
+The lecturer's slides cover this week. They are titled "Week 8". From distance measures onward, the lecturer
+labels each topic one week earlier than the catalogue (see the root index). The deck covers:
 
 - what a representation must achieve, and its properties;
 - categories, relations, composition and prototypes in FOL;

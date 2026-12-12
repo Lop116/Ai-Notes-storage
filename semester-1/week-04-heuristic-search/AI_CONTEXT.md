@@ -1,10 +1,10 @@
 ---
 week: 4
 semester: 1
-topic: Informed Search: Heuristic graph search
-coverage: missing
-sources: []
-readings: ["AIMA Ch 3.5 & 3.6"]
+topic: Heuristic search (A*, Beam, greedy)
+coverage: partial
+sources: ["Lecture slides: AI_Search_II.pdf (B Durgahee 2026, 'Week 4: AI Search: Informed Search', 20 pp)", "Lecture slides: AI_Dist_measures.pdf (A* recap and grid heuristics; filed under week 6)"]
+readings: ["AIMA Ch 3.5-3.6"]
 last_reviewed: 2026-12-12
 ---
 
@@ -12,46 +12,138 @@ last_reviewed: 2026-12-12
 
 ## Status
 
-No source material has been received for this week yet. Everything below is a plan: the catalogue requirements, related material already in the repo, and what needs a source.
+The lecturer's "Week 4" deck covers this week; the numbering matches the catalogue. It
+covers:
+
+- uninformed vs informed search;
+- heuristics (Manhattan distance on a Pacman maze);
+- best-first and greedy search on Romania with the SLD table;
+- a greedy class exercise;
+- A* (f = g + h), the "UCS + greedy" comparison on the Grenager example, and the A*
+  pseudocode;
+- an A* exercise on an a–z graph;
+- an "Is A* optimal?" counterexample and admissibility;
+- applications;
+- an 8-puzzle A* exam question with misplaced tiles.
+
+All exercises were solved by code and every heuristic checked for admissibility.
+
+Missing from the deck: **beam search** (named in the catalogue), consistency, a proof of
+optimality, heuristic design and dominance, and the greedy single-source shortest-path /
+TSP outcome.
 
 ## Syllabus requirements vs coverage
 
-- [missing] Apply graph search to illustrate a greedy strategy on a single-source shortest-path problem (e.g. TSP).
-- [missing] Select and implement an informed search algorithm (A*, Beam) after designing a heuristic (e.g. 2D gridworld, Pacman).
-- [missing] Compare searches by solution cost, nodes expanded, etc.
-- [missing] Understand admissibility (and consistency) of heuristics.
+- [partial] Apply graph search to illustrate a greedy strategy on a single-source
+  shortest-path problem (e.g. TSP). Greedy best-first search is covered; Dijkstra and a
+  TSP greedy (nearest neighbour) are not.
+- [partial] Select and implement an informed search algorithm (A*, Beam) after designing a
+  heuristic. A* is covered in full with pseudocode; **beam search is missing**; heuristic
+  design is covered only as examples (Manhattan, SLD, misplaced tiles).
+- [partial] Compare searches by solution cost and nodes expanded. The Grenager slide
+  contrasts UCS, greedy and A*, and the class exercise shows greedy's non-optimality
+  (verified below). There is no nodes-expanded table.
+- [covered] Understand admissibility. 0 ≤ h(n) ≤ h*(n), with the S/A/G counterexample.
+  [missing] Consistency.
 
 ## Source material received
 
-None yet for this week.
+1. **Uninformed vs informed**:
+   - Uninformed search can solve any problem but is "too inefficient in practice".
+   - Informed search uses problem-specific knowledge.
+   - The informed methods are heuristic (best-first) search, comprising greedy and A*.
+2. **Heuristic**: a function estimating how close a state is to a goal, designed for a
+   particular problem.
+   - Examples: Manhattan and Euclidean distance on the Pacman maze (10 + 5 vs 11.2).
+3. **Best-first search** uses an evaluation function to pick the most desirable node.
+   - Romania map with the h_SLD table to Bucharest: Arad 366, Bucharest 0, Craiova 160,
+     Drobeta 242, Eforie 161, Fagaras 176, Giurgiu 77, Hirsova 151, Iasi 226, Lugoj 244,
+     Mehadia 241, Neamt 234, Oradea 380, Pitesti 100, Rimnicu Vilcea 193, Sibiu 253,
+     Timisoara 329, Urziceni 80, Vaslui 199, Zerind 374.
+4. **Greedy search** expands the node that appears closest to the goal (lowest h).
+   - Problem 1: it follows long, winding roads.
+   - Problem 2: it takes a bad h literally.
+5. **Class exercise (greedy)**:
+   - Undirected graph: a–b 100, a–f 120, b–c 80, b–d 90, b–e 70, c–i 145, d–h 80,
+     e–h 80, f–g 50, g–i 250, h–i 60.
+   - Heuristic v: a 300, b 195, c 120, d 123, e 125, f 260, g 235, h 55, i 0.
+   - Task: start a, goal i; build the greedy tree with costs.
+6. **A***: f(n) = g(n) + h(n), with admissible h (h ≤ h*, h ≥ 0, h(goal) = 0). h_SLD never
+   overestimates.
+   - "UCS orders by backward cost g; greedy by forward cost h; A* by their sum."
+   - Grenager example: S→a 1, a→b 1, b→c 1, a→d 3, a→e 8, e→d 1, d→G 2, with h(S) 6,
+     a 5, b 6, c 7, d 2, e 1, G 0.
+7. **A* pseudocode**: GRAPH_SEARCH with a priority queue on f, the start pushed with
+   f = 0 + h(S), and "replace the frontier node if the child has lower f".
+8. **A* exercise**:
+   - Undirected graph: a–b 9, a–c 4, a–d 7, b–e 11, c–e 17, c–f 12, d–f 14, e–z 5, f–z 9.
+   - h: a 21, b 14, c 18, d 18, e 5, f 8, z 0.
+   - Task: the shortest path from a to z.
+9. **Is A* optimal?** With S→A 1, A→G 3, S→G 5 and h(S) = 7, h(A) = 6, h(G) = 0, A*
+   returns the cost-5 path. "Actual bad goal cost < estimated good goal cost."
+10. **Admissible heuristic**: 0 ≤ h(n) ≤ h*(n). "Coming up with admissible heuristics is
+    most of what's involved in using A* in practice." Example: h(A) = 4 against a true
+    cost of 1 + 3.
+11. **Applications**: path planning, resource planning, robot motion planning, language
+    analysis, games, machine translation, speech recognition.
+12. **Exam-style 8-puzzle**:
+    - Start 2 8 3 / 1 6 4 / 7 ■ 5; goal 1 2 3 / 8 ■ 4 / 7 6 5.
+    - g = depth, h = the number of misplaced tiles.
+    - Task: complete the A* tree, labelling states alphabetically from left to right.
 
-Related material from other weeks:
+## Verified facts (tools/verify_sources.py, section "LECTURE: Search II")
 
-- The week 6 lecture deck (AI_Dist_measures.pdf) opens with an A* recap: f(n) = g(n) + h(n),
-  and reweighting g or h trades a perfect path for a good one.
-- The same deck covers the grid heuristics: Manhattan (L1) for 4-direction movement and
-  diagonal/Chebyshev (L∞) for 8-direction movement.
-- It also states the metric axioms. Reuse its verified distance examples, for instance
-  (2, 7) to (6, 4): L1 = 7, L2 = 5, L∞ = 4.
-
-## Verified facts
-
-None yet. Add a section to `tools/verify_sources.py` for every number you write in the notes.
+| Problem | Result |
+|---|---|
+| Class exercise, greedy | expands a(300), b(195), c(120), i(0). Path **a-b-c-i, cost 325**. Greedy is not optimal here |
+| Class exercise, A* | path **a-b-e-h-i, cost 310** (the optimum). Expansion: a(300), b(295), e(295), c(300), h(305), i(310) |
+| Class exercise, v admissible? | yes. True costs to i: a 310, b 210, c 145, d 140, e 140, f 300, g 250, h 60 |
+| A* exercise a→z | optimal cost **25**, with **two optimal paths**: a-c-f-z and a-b-e-z. Pops: a(21), c(22), b(23), f(24), then a three-way tie at 25 (d, e, z). The path returned depends on tie-breaking |
+| A* exercise, h admissible? | yes. True costs: a 25, b 16, c 21, d 23, e 5, f 9 |
+| Grenager example | A* and UCS both find **S-a-d-G, cost 6** |
+| Grenager example, greedy | prefers e (h = 1) over d (h = 2). Whether it then returns S-a-d-G (6) or S-a-e-d-G (**12**) depends on tie-breaking between the two frontier copies of d (both h = 2). The slide's tree shows the cost-12 branch; that is the intended lesson |
+| "Is A* optimal?" | A* returns S-G, cost 5; the optimum is S-A-G, cost 4. h(A) = 6 > h*(A) = 3, so h is inadmissible |
+| 8-puzzle | h(start) = 4 (tiles 2, 8, 1 and 6 are misplaced). A* solves it at **depth 5**, moving the blank Up, Up, Left, Down, Right, after expanding 6 nodes |
 
 ## Errors and inconsistencies in the source
 
-Not applicable yet.
+- **Manhattan formula typo**: "|x1 − x2|) + |y1 − y2|" has a stray ")".
+- The two Romania slides are titled "Euclidean distance" and "Straight-line distance"; they
+  are the same table.
+- The **A* exercise has two equally short paths (25)**, which the slide does not mention.
+  State the tie-breaking rule in an answer.
+- The 8-puzzle question says "count how many **states** are displaced"; it means
+  **tiles**. Do not count the blank.
 
 ## Gaps to fill
 
-1. Greedy best-first search, A* (f = g + h), beam search, and optionally hill climbing and simulated annealing (self-learning: stochastic search and genetic algorithms).
-2. Admissible vs consistent heuristics, and proof sketches of A*'s optimality.
-3. Designing heuristics: Manhattan and Euclidean distance, misplaced tiles, relaxed problems, dominance.
-4. Dijkstra and uniform-cost search as the greedy single-source shortest-path baseline; a TSP nearest-neighbour heuristic.
-5. Worked A* trace with a g/h/f table on the Romania map or a gridworld; a table comparing nodes expanded.
-6. Genetic algorithms (self-learning): representation, fitness, selection, crossover, mutation.
+1. **Beam search** (catalogue): keep the k best nodes per level; it is incomplete and not
+   optimal.
+2. **Consistency**: h(n) ≤ c(n, a, n′) + h(n′). Consistency implies admissibility. Graph
+   search needs consistency for optimality.
+3. Heuristic design: relaxed problems, dominance (Manhattan dominates misplaced tiles for
+   the 8-puzzle), and effective branching factor.
+4. Greedy algorithms for single-source shortest path and the TSP (Dijkstra; nearest
+   neighbour). These are named in the catalogue outcome.
+5. A* on Romania from Arad to Bucharest, as a g/h/f table. The SLD table is given, so it
+   can be verified with code before writing.
+6. Hill climbing, simulated annealing and genetic algorithms (self-learning: stochastic
+   search).
+
+## Exam conventions and pitfalls
+
+- For A*, tabulate each node with g, h and f, and the frontier after each expansion.
+- Show replacements (a cheaper path to a frontier node).
+- Stop when the goal is **popped**, not when it is generated.
+- Greedy uses h only; say explicitly that greedy is not optimal and give the cost
+  difference (325 vs 310 in the class exercise).
+- State the tie-breaking rule. The A* exercise has a three-way tie at f = 25.
+- For the 8-puzzle, label states A, B, C… left to right, write g + h = f under each, and
+  do not count the blank as a misplaced tile.
 
 ## Guidance for note generation
 
-A* traces are classic exam material. Verify every trace with code. This week's material feeds Assignment 1 (due week 10).
-When the user sends material for this week, update the front matter (`sources`, `coverage`) and every section of this file before writing notes.
+Follow the deck. Present the class-exercise graph solved twice, greedy then A*, to show the
+difference. Include the A* exercise with the tie noted, and the full 8-puzzle A* tree
+(depth 5). Add sections on beam search and consistency, since the catalogue names them.
+Distance heuristics are covered in more depth in week 6 (AI_Dist_measures).

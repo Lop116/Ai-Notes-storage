@@ -13,8 +13,8 @@ each one.
 
 | Topic | Coverage | Where |
 |---|---|---|
-| Space and time complexity of graph search | missing | week 3 gap |
-| Heuristic admissibility | missing | week 4 gap |
+| Space and time complexity of graph search | partial (BFS/DFS complete/optimal/time/space in b, m, s; no table for DFID or UCS) | week 3 |
+| Heuristic admissibility | **covered** (Search II: definition and the S/A/G counterexample; consistency missing) | week 4 |
 | Stochastic search: genetic algorithms | missing | week 4 gap |
 | Corpus-based methods, N-grams, text classification | missing (naive Bayes spam filtering is mentioned in AI Ch04) | week 6 / week 10 |
 | Logic programming | mention only (Prolog, 1972, in Logic Ch01; definite clauses and forward chaining in the lecture decks) | weeks 7-8 |
