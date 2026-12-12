@@ -47,10 +47,11 @@ The body has these sections, in this order:
 
 ## Sources received so far
 
-All sources were pasted by the user on 2026-12-12. They come from a study site whose page
-header reads "Vault / Socials / Articles / Orion". There are two series. The pages say their
+The Orion sources were pasted by the user on 2026-12-12. They come from a study site whose
+page header reads "Vault / Socials / Articles / Orion". There are two series. The pages say their
 figures were computed by solvers. Every headline number below was recomputed
-independently, and all of them matched.
+independently, and all of them matched. The lecturer's decks were uploaded the same day;
+see "Lecturer's slide decks" below the table.
 
 | Source | Maps to week(s) | Status |
 |---|---|---|
@@ -63,6 +64,29 @@ independently, and all of them matched.
 | Orion "Logic Ch02: English to Formal" | 7 | read, verified |
 | Orion "Logic Ch03: Inference Rules" | 8 | read, verified |
 | Orion "Logic Ch04: Truth Trees" | 8 | read, verified |
+| Lecture AI_Dist_measures.pdf ("Week 5: Distance Measures") | 6 (also 4) | read, verified; ded(cart, score) is wrong; cosine definitions mixed |
+| Lecture AI_logic.pdf ("Week 6: Propositional Logic and Logic Agents") | 7 (representation), 8 (inference) | read, verified |
+| Lecture AI_logic_II_m.pdf ("Week 7: First Order Logic") | 7 (FOL syntax), 8 (unification, FOL resolution) | read, verified; step 15 unifier mislabelled |
+| Lecture AI_knowledge_represntation.pdf ("Week 8: Knowledge Representation & AI Approaches") | 9 (slides 1-26), 17 (slides 27-37) | read; no numbers to verify |
+| Lecture AI_Bayesian_Nets.pdf ("Week 10: AI - Probabilistic Models") | 10 | read, verified; P(H\|W) .765 should be .7644 |
+
+### Lecturer's slide decks
+
+The user uploaded five lecture decks on 2026-12-12. All are by B Durgahee (2025), for
+semester 1. They are the primary source for their weeks, and the Orion pages become a
+practice bank.
+
+**Week numbering differs.** The decks are labelled Week 5 (distance measures), Week 6
+(propositional logic), Week 7 (FOL), Week 8 (knowledge representation) and Week 10 (Bayes
+nets). The catalogue puts these topics in weeks 6, 7-8, 7-8, 9 and 10. This repo files
+everything by the **catalogue** week. When the user mentions "the week 6 lecture", check
+which numbering they mean.
+
+**Slide style:**
+- Exercises are often left unanswered; work them in the notes.
+- Running examples: Harry Potter (Hogwarts houses), Holmes and Watson, Wumpus world.
+- Resolution proofs are written as "n. clause — Res i & j {θ}".
+- Edit distance uses substitution cost 2, which the slides call "Levenshtein".
 
 The Orion pages say they also host interactive tools: a "proof tool" for forward
 natural-deduction search and a "truth tree tool". They also mention six-colour figure
@@ -76,20 +100,20 @@ static notes, so ignore it.
 | 1 | AI intro, problem characteristics | missing (Logic Ch01 has some AI history) | – |
 | 2 | Problem formulation and representation | missing | – |
 | 3 | Uninformed search | missing | – |
-| 4 | Heuristic search (A*, Beam, greedy) | missing | – |
+| 4 | Heuristic search (A*, Beam, greedy) | missing (the week 6 deck has an A* recap and grid distance heuristics) | – |
 | 5 | Adversarial search, pruning | **covered** | AI Ch03 |
-| 6 | Dynamic programming, edit distance | missing | – |
-| 7 | Propositional and predicate logic | **partial** (propositional only) | Logic Ch01, Ch02 |
-| 8 | Resolution, theorem proving, rule-based expert systems | **partial** (natural deduction and truth trees; no CNF or resolution) | Logic Ch03, Ch04 |
-| 9 | Knowledge representation, semantic networks | missing | – |
-| 10 | Conditional independence, Bayesian networks | **covered** (no certainty factors or utility) | AI Ch04 |
+| 6 | Dynamic programming, edit distance | **partial** (NLP edit distance and distance measures; DP in RL and path finding only mentioned) | Lecture Dist_measures |
+| 7 | Propositional and predicate logic | **covered** | Logic Ch01, Ch02; Lectures logic, logic II |
+| 8 | Resolution, theorem proving, rule-based expert systems | **partial** (CNF, resolution, forward chaining and unification covered; expert systems and backward chaining thin) | Logic Ch03, Ch04; Lectures logic, logic II |
+| 9 | Knowledge representation, semantic networks | **partial** (no production-rule detail, CBR cycle or comparison table) | Lecture KR |
+| 10 | Conditional independence, Bayesian networks | **covered** (no certainty factors or utility) | AI Ch04; Lecture Bayes |
 | 11 | Regression and decision trees | **partial** (decision trees only) | AI Ch02 |
 | 12 | KNN, random forest, SVM | missing | – |
 | 13 | Overfitting and pruning | **partial** (pruning only mentioned) | AI Ch02 |
 | 14 | Clustering | **covered** (K-means only) | AI Ch01 |
 | 15 | Clustering | **covered** (shares Ch01 with week 14) | AI Ch01 |
 | 16 | RL: MDPs, value and policy iteration | missing | – |
-| 17 | Model evaluation, performance metrics | missing | – |
+| 17 | Model evaluation, performance metrics | **partial** (classification metric definitions only) | Lecture KR, slides 27-37 |
 | 18 | Multilayer perceptrons | missing | – |
 | 19 | CNN and RNN | missing | – |
 | 20 | Societal impacts of AI | missing | – |

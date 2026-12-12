@@ -2,8 +2,8 @@
 week: 9
 semester: 1
 topic: Representation models and Semantic Networks
-coverage: missing
-sources: []
+coverage: partial
+sources: ["Lecture slides: AI_knowledge_represntation.pdf (B Durgahee 2025, 'Week 8: Knowledge Representation & AI Approaches', 38 pp)"]
 readings: ["AIMA Ch 12.1, 12.2, 12.3, 12.5, 12.6"]
 last_reviewed: 2026-12-12
 ---
@@ -12,41 +12,173 @@ last_reviewed: 2026-12-12
 
 ## Status
 
-No source material has been received for this week yet. Everything below is a plan: the catalogue requirements, related material already in the repo, and what needs a source.
+The lecturer's slides cover this week. They are titled "Week 8", one week behind the
+catalogue. The deck covers:
+
+- what a representation must achieve, and its properties;
+- categories, relations, composition and prototypes in FOL;
+- hierarchies and inheritance;
+- semantic networks, including is_a vs ako and Skolemisation of an arc;
+- frames;
+- rule-based vs case-based vs model-based reasoning.
+
+The last third of the deck moves on to an ML overview: the supervised pipeline, five steps,
+and evaluation (accuracy, the confusion matrix, sensitivity and specificity, precision,
+recall and F-measure). That part is recorded in week 17.
+
+The deck is descriptive and contains no numbers to verify. Gaps: production rules in
+detail, the CBR cycle, description logics and default reasoning, and a strengths and
+weaknesses comparison table.
 
 ## Syllabus requirements vs coverage
 
-- [missing] Compare and contrast common models for structured knowledge representation (strengths and weaknesses).
-- [missing] Apply knowledge representation techniques in problem solving.
-- [missing] Explain the difference between rule-based, case-based and model-based reasoning.
-- [missing] Apply logical, semantic network, frame and production-rule representations.
+- [partial] Compare and contrast common models for structured knowledge representation.
+  - Covered: the four properties (representational adequacy, inferential adequacy,
+    inferential efficiency, acquisitional efficiency), and short notes on when to use frames
+    vs semantic nets.
+  - Missing: a direct comparison table.
+- [partial] Apply knowledge representation techniques in problem solving. There are worked
+  diagrams (Tom the cat, the birds/vet/owners net and its frames) but no exercise.
+- [covered] Explain the difference between rule-based, case-based and model-based reasoning.
+  - A three-column comparison.
+  - Rule-based systems: the KB (rules + facts) and an inference engine that matches facts
+    to antecedents; forward and backward chaining.
+  - Case-based: retrieve, adapt and reapply past solutions (the Google Maps journey-time
+    example).
+  - Model-based: simulate a model of the system for monitoring, control and diagnosis.
+- [partial] Apply logical, semantic network, frame and production-rule representations.
+  - Logical, semantic-net and frame representations are each shown.
+  - Production rules appear only as "if condition then action".
 
 ## Source material received
 
-None yet.
+**AI_knowledge_represntation.pdf** (the filename's spelling):
 
-Related material from other weeks:
-
-- Week 7 and 8 logic sources cover the 'logical representation' technique.
+1. **Representation systems**:
+   - The goal is common-sense reasoning.
+   - Kinds of knowledge: objects, events, procedures, relations, mental states,
+     meta-knowledge.
+   - Properties: representational adequacy, inferential adequacy, inferential efficiency,
+     acquisitional efficiency (ideally automatic).
+2. **Categories in FOL**:
+   - A category as a predicate, Basketballs(BB9), or reified: Member(BB9, Basketballs),
+     abbreviated BB9 ∈ Basketballs.
+   - Subset(Basketballs, Ball), abbreviated Basketballs ⊂ Ball.
+   - A taxonomy is a system of categories and subcategories.
+3. **Relations**:
+   - Disjoint({Animals, Vegetables});
+   - ExhaustiveDecomposition({Americans, Canadians, Mexicans}, NorthAmericans);
+   - Partition({Males, Females}, Animals).
+4. **Composition**:
+   - The PartOf chain Bucharest → Romania → EasternEurope → Europe → Earth.
+   - The definition of Biped(a): two distinct legs and a body, both legs attached to the
+     body, and no other legs.
+5. **Prototypes**: natural categories are hard to define, so typical members are used
+   (Typical(Bird), CanFly).
+6. **Hierarchies and inheritance**:
+   - Inheritance means reasoning along paths, i.e. the transitive closure of IS-A.
+   - Example: Clyde → Elephant → Grey, so Clyde is grey.
+   - Strict inheritance: every reachable node is implied. Example graph: Rat and Elephant
+     are Grey; Ben is a Rat; Clyde is an Elephant.
+   - Multiple inheritance (AND parents): Ernest is a Student and an Employee; Student is
+     Academic and Illiterate(?); Employee is Taxpayer and Salaried. The slide notes that it
+     cannot represent "is not".
+7. **Semantic networks**:
+   - Nodes are objects and arcs are relations; this is an alternative to predicate logic.
+   - The example net encodes: Tom is a cat; Tom caught a bird; Tom is owned by John; Tom is
+     ginger; cats like cream; the cat sat on the mat; a cat is a mammal; a bird is an
+     animal; all mammals are animals; mammals have fur.
+8. **Meaning of nodes**:
+   - A class node and an individual node must be told apart.
+   - is_a links an individual to its class; a_kind_of (ako) links a subclass to a class.
+     Frames use "instance" and "subclass" instead.
+   - The logical readings are Cat(Tom); ∃x∃y(Cat(x)∧Mat(y)∧SatOn(x, y)); and
+     ∀x(Cat(x)→Mammal(x)).
+   - "Tom caught a bird" is ∃x(Bird(x)∧Caught(Tom, x)), drawn as a node Bird1, a Skolem
+     constant.
+9. **Inference in nets**: an object inherits the properties of its class through is_a, and
+   inheritance continues across ako links. Example: Tom (Cats) and Fido (Dogs) both inherit
+   "have Fur" from Mammals.
+10. **Frames**:
+    - A frame is a set of slots and fillers describing a class or an instance.
+    - Slots have default fillers or are empty. A filler may be a value, a procedure, or a
+      pointer to another frame.
+    - Frames are linked by specialisation and generalisation.
+    - Example as a net: Birds, Ravens, Pet Canaries, Edgar, Tweety, Cheepy, John, Mary,
+      Person, Vet, Sally.
+    - The same example as frames:
+      - Birds: Flying T, Feathered T.
+      - Ravens: subclass Birds, Colour Black.
+      - Pet Canaries: subclass Birds, Colour Yellow.
+      - Edgar: instance of Ravens.
+      - Tweety: instance of Pet Canaries.
+      - Cheepy: instance of Pet Canaries, vet Sally.
+      - John: instance of Person, owns Tweety.
+      - Mary: instance of Person, owns Cheepy.
+      - Person: planet Earth.
+      - Vet: subclass of Person.
+      - Sally: instance of Vet.
+    - Uses: frames suit causal knowledge and describing devices (a car); semantic nets suit
+      broad knowledge.
+11. **AI approaches**:
+    - Rule-based: predefined rules; forward chaining (facts → conclusions) and backward
+      chaining (goals → facts); application in chatbots and customer targeting.
+    - Case-based: analogy with past cases (Google Maps journey time).
+    - Model-based: reasoning with an understandable model that has intuitive semantics.
+12. **ML overview and evaluation**: see week 17.
 
 ## Verified facts
 
-None yet. Add a section to `tools/verify_sources.py` for every number you write in the notes.
+There are no numeric examples. The logical readings of the semantic-net slides were checked
+by hand and are standard:
 
-## Errors and inconsistencies in the source
+- is_a corresponds to membership: Cat(Tom).
+- ako corresponds to subset: ∀x(Cat(x)→Mammal(x)).
+- Skolemising ∃x(Bird(x)∧Caught(Tom, x)) gives Bird(Bird1)∧Caught(Tom, Bird1).
 
-Not applicable yet.
+## Errors and inconsistencies in the source (do NOT copy)
+
+- **Prototype formula**: the slide writes "∃b ∈ Typical(Bird) → CanFly(b)". The intended
+  meaning is "typical birds fly", which is ∀b (b ∈ Typical(Birds) → CanFly(b)). ∃ with →
+  is the classic translation mistake (see week 7).
+- **Multiple-inheritance figure** (Ernest, Student, Employee, Academic, Illiterate,
+  Taxpayer, Salaried): the slide's line "Represent is not" is a fragment. It most likely
+  means that strict inheritance cannot represent negative ("is not") links; for example,
+  Ernest would inherit both Academic and Illiterate. Reword it rather than copying it, and
+  ask the user what the lecturer said if it matters.
+- **Frame typo**: Cheepy's slot "Vett: Sally" should be "Vet: Sally". The net shows the
+  arc as has_vet.
+- The slide "Cat is a single (nameless) cat … as well as the whole class" is the point
+  being criticised (ambiguous nodes); it is not a recommendation. Make that clear.
 
 ## Gaps to fill
 
-1. Ontological engineering, categories and objects, events (AIMA 12.1-12.3).
-2. Semantic networks: IS-A and part-of links, inheritance, defaults and exceptions, and a drawn example.
-3. Frames: slots, fillers, defaults, procedural attachment.
-4. Production rules: IF-THEN, working memory, forward/backward chaining (shared with week 8).
-5. Rule-based vs case-based (the CBR cycle: retrieve, reuse, revise, retain) vs model-based reasoning.
-6. A comparison table of strengths and weaknesses; description logics (AIMA 12.5); default reasoning (12.6).
+1. **Production rules**: IF-THEN syntax, working memory, the match-resolve-act cycle,
+   conflict resolution, and an example rule base with forward and backward chaining. This
+   is shared with week 8.
+2. **The CBR cycle** (retrieve, reuse, revise, retain) and case similarity, which links to
+   week 6 distance measures and week 12 KNN.
+3. **A comparison table**: logic vs semantic nets vs frames vs production rules, against
+   the four adequacy and efficiency properties, with strengths and weaknesses.
+4. Description logics (AIMA 12.5) and default reasoning and exceptions such as penguins
+   (AIMA 12.6). The slides only hint at these through "prototypes".
+5. Events and ontological engineering (AIMA 12.1-12.3) are not in the slides.
+6. A worked "represent this scenario" exercise rendered all four ways.
+
+## Exam conventions and pitfalls
+
+- In semantic nets, use is_a for instance → class and ako for class → class. Draw class
+  nodes and instance nodes distinctly.
+- Inherit properties along is_a and ako paths. State the path when answering "does X have
+  property P?".
+- In frames, give each frame an instance or subclass slot, then its own slots; leave
+  inherited slots out unless they are overridden.
+- When asked for the logical form of an arc, use the patterns from the verified facts
+  above.
 
 ## Guidance for note generation
 
-Likely exam format: 'represent this scenario as a semantic network / frames / production rules'. Prepare one scenario rendered all four ways.
-When the user sends material for this week, update the front matter (`sources`, `coverage`) and every section of this file before writing notes.
+Follow the lecture order. Reuse the lecturer's examples: Tom the cat, the Birds/Vet/Owners
+net together with its frames, and Clyde the elephant. Add a production-rules section and
+the CBR cycle from AIMA or standard texts, and finish with the comparison table. Do not put
+the ML evaluation material here; it belongs in week 17.

@@ -23,7 +23,16 @@ No source material has been received for this week yet. Everything below is a pl
 
 ## Source material received
 
-None yet.
+None yet for this week.
+
+Related material from other weeks:
+
+- The week 6 lecture deck (AI_Dist_measures.pdf) opens with an A* recap: f(n) = g(n) + h(n),
+  and reweighting g or h trades a perfect path for a good one.
+- The same deck covers the grid heuristics: Manhattan (L1) for 4-direction movement and
+  diagonal/Chebyshev (L∞) for 8-direction movement.
+- It also states the metric axioms. Reuse its verified distance examples, for instance
+  (2, 7) to (6, 4): L1 = 7, L2 = 5, L∞ = 4.
 
 ## Verified facts
 

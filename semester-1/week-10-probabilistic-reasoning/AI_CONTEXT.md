@@ -3,7 +3,7 @@ week: 10
 semester: 1
 topic: Probabilistic Representation and Reasoning (Conditional Independence, Bayesian Networks)
 coverage: covered
-sources: ["Orion: Artificial Intelligence Ch04 Bayesian Networks"]
+sources: ["Orion: Artificial Intelligence Ch04 Bayesian Networks", "Lecture slides: AI_Bayesian_Nets.pdf (B Durgahee 2025, 'Week 10: AI - Probabilistic Models', 33 pp)"]
 readings: ["AIMA Ch 13.1-13.5"]
 last_reviewed: 2026-12-12
 ---
@@ -16,8 +16,20 @@ Covered thoroughly. The source works the lecture's burglar-alarm network, a full
 question (the student network) and 15 practice questions. **Every probability was
 recomputed by exact enumeration and matches.** The independence ("d-separation") tables
 contain explanation errors: the verdicts are right, but the shape label and the "why" text
-are sometimes wrong (details below). Missing: certainty factor theory, and decisions using
-utility.
+are sometimes wrong (details below).
+
+The lecturer's slides (AI_Bayesian_Nets.pdf, "Week 10", matching the catalogue week) add:
+
+- a probability review;
+- the same alarm network, posed with the evidence "John calls, Mary doesn't";
+- causal chain, common cause and common effect, then d-separation;
+- the chain-rule derivation;
+- the icy-road example (Holmes and Watson) with Bayes' rule;
+- inference by enumeration;
+- two unanswered exercises.
+
+All the slide numbers were re-checked. One slide's 0.765 is a rounding artefact, and there
+are two typos. Still missing: certainty factor theory, and decisions using utility.
 
 ## Syllabus requirements vs coverage
 
@@ -32,6 +44,64 @@ utility.
   criteria.
 
 ## Source material received
+
+**Lecture AI_Bayesian_Nets.pdf (the lecturer's framing; use it as the spine):**
+- A Bayes net is an efficient encoding of a probabilistic model. It is ideal for reasoning
+  from an observed event to its likely cause. It is a DAG encoding conditional-independence
+  assumptions, with one node per variable and one CPT P(node | parents) per node.
+- **Probability review**:
+  - Joint P(S, R): s0r0 .20, s0r1 .08, s1r0 .70, s1r1 .02.
+  - Conditional P(S | R = 1) = .8 / .2.
+  - Marginal P(S) = .28 / .72.
+- **Inference-task vocabulary**: X = (S, R, T, A), with evidence T = 1, A = 1. The query
+  is P(R | T = 1, A = 1), and S is marginalised out.
+- **Challenges**:
+  - modelling: a compact joint, i.e. Bayes nets or factor graphs;
+  - algorithms: the chain rule and marginalisation, variable elimination, Gibbs sampling.
+- **Example link**: the liver-disorder network (BayesFusion demo).
+- **Alarm example**:
+  - Story: "John calls but Mary doesn't call … is there a burglar?", i.e. P(b | j, ¬m).
+    The slides do not answer it.
+  - CPTs (each given in full, with +/− rows): P(B) = .001, P(E) = .002;
+    P(A|B,E) = .95/.94/.29/.001; P(J|A) = .9/.05; P(M|A) = .7/.01. These are identical to
+    the Orion values.
+- **Local structures**:
+  - Causal chain (forward and backward): evidence passes unless B is instantiated.
+  - Common cause: evidence passes unless B is known.
+  - Common effect: evidence passes only if B or one of its descendants is instantiated
+    ("explaining away"; the figure has a descendant D).
+- **D-separation definition**: on every path there is a V such that either the connection
+  is serial or diverging and V is known, or it is converging and neither V nor any
+  descendant is instantiated. The example is a diamond A→B, A→D, B→C, D→C:
+  - A-B-C is serial;
+  - A-D-C is serial;
+  - B-A-D is diverging;
+  - B-C-D is converging.
+- **Conditional independence**: P(A|B, C) = P(A|C), equivalently P(A, B|C) = P(A|C)P(B|C).
+  Theorem: d-separated given e implies P(A|e) = P(A|B, e).
+- **Chain-rule derivation on the A, B → C → D network**: P(ABCD) = P(D|ABC)P(ABC) =
+  P(D|C)P(C|AB)P(AB) = P(D|C)P(C|AB)P(A)P(B). The slide justifies each step by a
+  d-separation statement.
+- **Bayes' rule**: P(A|B) = P(A, B)/P(B) = P(B|A)P(A)/P(B).
+- **Icy road** (I → W, I → H; P(I) = .7, P(W|I) = .8/.1, P(H|I) = .8/.1):
+  - P(W) = .59;
+  - P(I|W) = .95;
+  - P(H|W) = .765, said to be "raised from .59". Strictly, the prior for H is also .59 by
+    symmetry;
+  - P(H|W, ¬I) = P(H|¬I) = .1, since H and W are d-separated given I.
+- **Inference by enumeration**: the steps are conditional probability, then the chain rule,
+  then marginalisation, then the joint as a product of CPTs. Worked: P(I = 1 | W = 1, H = 0)
+  = .112 / (.112 + .027) = .806.
+- **Exercises** (no answers given):
+  - Draw the network for P(ABCD) = P(D)P(C|D)P(B|CD)P(A|BCD).
+  - The LA sprinkler problem:
+    - P(S) = .1, P(R) = .2;
+    - P(H|R,S) = 1, P(H|R,¬S) = 1, P(H|¬R,S) = .9, P(H|¬R,¬S) = .1;
+    - P(W|R) = 1, P(W|¬R) = .2.
+
+    Find P(SRHW), P(H), P(R|H), P(S|H), P(W|H), P(R|WH) and P(S|WH).
+
+**Orion page (practice bank):**
 
 - **History**: Bayes (1763, published by Price), Laplace (1774), Pearl (1985 paper; 1988
   book; Turing Award 2011).
@@ -90,7 +160,42 @@ happens to give the right answer here only because the E table has no interactio
 | Q11 fire | P(a) = 0.08231; P(f\|v) = 0.18563 |
 | Q15 harvest | P(y) = 0.6106; P(y\|r) = 0.67905; P(y\|¬r) = 0.5546; P(r\|¬y) = 0.3709 |
 
+**Lecture checks** (section "LECTURE: Bayesian networks"):
+
+| Item | Value |
+|---|---|
+| Review: P(S\|R=1), P(S) | .8 / .2 and .28 / .72, as on the slide |
+| Alarm story P(b \| j, ¬m) (unanswered on the slide) | 0.00513 |
+| Icy P(W) | 0.59 |
+| Icy P(I\|W) | 0.94915 (slide .95) |
+| Icy P(H\|W) | **0.76441**. The slide's .765 comes from using the rounded .95/.05; exactly, (0.8·0.56 + 0.1·0.03)/0.59 = 0.451/0.59 |
+| Icy P(H\|W,¬I) | 0.1 |
+| Icy P(I=1 \| W=1, H=0) | 0.80576 (= .112/.139; slide .806) |
+| LA exercise P(s,r,h,w) | 0.02 |
+| LA exercise P(H) | 0.344 |
+| LA exercise P(R\|H) | 0.5814 |
+| LA exercise P(S\|H) | 0.26744 |
+| LA exercise P(W\|H) | 0.66512 |
+| LA exercise P(R\|W,H) | 0.87413 |
+| LA exercise P(S\|W,H) | 0.15035 (explaining away: it falls from 0.267 once W is seen) |
+| Chain-rule exercise | P(D)P(C\|D)P(B\|CD)P(A\|BCD) is the fully connected DAG D→C, D→B, C→B, D→A, C→A, B→A, with no independences |
+
 ## Errors and inconsistencies in the source (do NOT copy)
+
+**Lecture slides:**
+- **Enumeration slide, line 2**: it writes P(I=1|W=1, H=0) / P(W=1, H=0). The numerator
+  must be the joint, P(I=1, W=1, H=0). The final .806 is correct.
+- **Icy road P(H|W) = .765**: this is a rounding artefact; the exact value is 0.7644.
+  Carry exact values (0.56/0.59) forward.
+- **Common-effect slide**: "Without knowing B, finding A does not tell us anything about B"
+  should end "about C".
+- **Causal-chain slides**: "Transmit evidence from A to C through, unless …" is garbled. It
+  means evidence flows through B unless B is instantiated.
+- **Variable name typo**: "H: Homes had an accident" should be "Holmes".
+- The CPTs are written with +/− rows in full on some slides and as "compact" true-only rows
+  on others; both are the same model.
+
+**Orion page:**
 
 The independence tables give the correct verdict in every row. The "Shape" and "Why"
 columns are auto-generated and sometimes describe the wrong trail, or contradict the
@@ -145,6 +250,22 @@ verdict. Corrected reasoning:
 
 ## Guidance for note generation
 
-Use the alarm network as the spine and the student network as the exam template. Rewrite
+Use the lecture order as the spine:
+
+1. probability review;
+2. Bayes-net definition;
+3. the alarm network;
+4. chain, fork and collider;
+5. d-separation;
+6. the chain rule;
+7. Bayes' rule;
+8. icy road;
+9. enumeration;
+10. exercises.
+
+Work both lecture exercises in full, since the slides leave them unanswered. Answer the
+alarm story's query P(b|j,¬m) = 0.00513.
+
+Use the Orion student network as the exam template, and its 15 questions as practice. Rewrite
 the independence explanations correctly, naming the actual open or blocked trail. Add CF
 theory and utility sections, since both are named in the catalogue.

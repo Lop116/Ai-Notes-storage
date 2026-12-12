@@ -2,8 +2,8 @@
 week: 7
 semester: 1
 topic: Propositional logic and Predicate logic
-coverage: partial
-sources: ["Orion: Logic Ch01 What Formal Logic Is", "Orion: Logic Ch02 English to Formal"]
+coverage: covered
+sources: ["Orion: Logic Ch01 What Formal Logic Is", "Orion: Logic Ch02 English to Formal", "Lecture slides: AI_logic.pdf (B Durgahee 2025, 'Week 6: Propositional Logic and Logic Agents', 63 pp)", "Lecture slides: AI_logic_II_m.pdf (B Durgahee 2025, 'Week 7: First Order Logic', 30 pp)"]
 readings: ["AIMA Ch 7.1-7.5"]
 last_reviewed: 2026-12-12
 ---
@@ -12,22 +12,90 @@ last_reviewed: 2026-12-12
 
 ## Status
 
-Propositional logic is covered thoroughly: translating English into formulas, the
-connectives, and the equivalence laws, with 20 practice questions. **Predicate (first-order)
-logic is missing entirely.** There are no quantifiers, predicates or English-to-FOL
-translations, even though the lecture title and the learning outcome both name predicate
-logic.
+Covered. The Orion pages give propositional translation, connectives and equivalence laws,
+with 20 practice questions. The lecturer's slides add the rest:
+
+- **AI_logic.pdf** covers the logical-agent view: models, the knowledge base, the Wumpus
+  world, entailment, the vocabulary, truth tables and CNF.
+- **AI_logic_II_m.pdf** covers first-order logic: syntax, the quantifiers, FOL models and
+  propositionalisation.
+
+Both decks also carry the reasoning half (model checking, inference rules, resolution,
+forward chaining, unification and FOL resolution). That half is recorded in week 8.
+
+The lecturer numbers these decks "Week 6" and "Week 7". The catalogue puts logic in weeks 7
+and 8, so the lecturer runs one week behind. Gap: the five English-to-FOL translation
+exercises are set but not answered.
 
 ## Syllabus requirements vs coverage
 
 - [covered] Translate an English sentence into **propositional** logic.
-- [missing] Translate an English sentence into **predicate** logic (∀, ∃, predicates,
-  constants, functions, quantifier scope, "all A are B" as ∀x(A(x)→B(x)), "some A are B" as
-  ∃x(A(x)∧B(x))).
+- [covered] Translate an English sentence into **predicate** logic (AI_logic_II_m):
+  - terms, predicates, the quantifiers and their duality;
+  - why ∃x∀y differs from ∀y∃x;
+  - Harry-Potter examples.
+
+  The 5 translation exercises have no answers. Supply them, with the ∀→ / ∃∧ patterns.
 - [covered] Evidence: encode a natural-language problem as a logical representation. Week 8
   covers the reasoning half.
 
 ## Source material received
+
+**Lecture AI_logic.pdf ("Week 6: Propositional Logic and Logic Agents"), representation part:**
+- **Models and knowledge bases**: a model assigns a value to every variable. A KB is a
+  collection of rules, observations and things already worked out (Sudoku is the example).
+- **Wumpus world**:
+  - Percepts: breeze next to a pit, stench next to the Wumpus.
+  - Symbols: Bij (breeze), Sij (stench), Pij (pit), Wij (Wumpus).
+  - Possible-model diagrams over P1,2, P2,2 and P3,1. The KB is "breeze ⇒ adjacent pit,
+    nothing in [1,1], breeze in [2,1]".
+  - The query α1, "no pit in [1,2]", is entailed (the KB's models lie inside α1's).
+  - The query α2, "no pit in [2,2]", is not entailed.
+- **Propositional vs first-order** symbols.
+- **Vocabulary**: literal, clause, definite clause, Horn clause; model ("possible world"),
+  sentence, KB, query, entailment α ⊨ β, satisfy, satisfiable, valid.
+- **Truth tables**:
+  - α→β ≡ ¬α∨β;
+  - α↔β ≡ (α→β)∧(β→α);
+  - number of rows = 2^n, where n is the number of symbols;
+  - number of columns = the number of symbols + the number of operators. Example:
+    (p∧q)∨r.
+- **CNF**: a conjunction of clauses, each a disjunction of literals. Worked conversion:
+  A→(W↔B) ⇒ A→((W→B)∧(B→W)) ⇒ … ⇒ (¬A∨¬W∨B)∧(¬A∨¬B∨W).
+
+**Lecture AI_logic_II_m.pdf ("Week 7: First Order Logic"):**
+- **Motivation**: propositional logic cannot generalise. Examples: "painting a block green
+  makes it green" for every block, and "sterilising a jar kills all bacteria".
+- **Syntax**:
+  - Terms are constants (Fred, Japan), variables, and functions applied to terms
+    (mother-of(John)).
+  - Sentences are predicates applied to terms, t1 = t2, ∀v.φ and ∃v.φ, closed under the
+    connectives.
+- **Examples**: Person(Minerva), House(Gryffindor), ¬House(Minerva), BelongsTo(Minerva,
+  Gryffindor).
+- **Quantifiers**:
+  - ∀x P(x) behaves like P(A)∧P(B)∧…, and ∃x P(x) like P(A)∨P(B)∨….
+  - Example: ∀x BelongsTo(x, Gryffindor) → ¬BelongsTo(x, Hufflepuff).
+- **Quantifier properties**:
+  - ∀x∀y = ∀y∀x and ∃x∃y = ∃y∃x.
+  - ∃x∀y Loves(x, y) ≠ ∀y∃x Loves(x, y).
+  - Duality: ∀x Likes(x, IceCream) ≡ ¬∃x ¬Likes(x, IceCream), and ∃x Likes(x, Broccoli) ≡
+    ¬∀x ¬Likes(x, Broccoli).
+- **Translation exercise** (no answers given):
+  1. every student knows arithmetic;
+  2. some student knows arithmetic;
+  3. some course every student has taken;
+  4. every even integer > 2 is the sum of two primes;
+  5. takes ∧ covers → knows.
+- **Models**:
+  - In propositional logic a model maps symbols to truth values.
+  - In FOL a model maps constants to objects and predicates to sets of tuples.
+  - Unique-names assumption: each object has at most one constant. Domain closure: each
+    object has at least one constant.
+- **Propositionalisation**: with both assumptions, FOL is "syntactic sugar". The
+  Student/Person/Creative KB is shown in both forms.
+- **Definite clause**: ∀x1…∀xn (a1∧…∧ak) → b. Example: ∀x∀y∀z (Takes(x, y) ∧ Covers(y, z))
+  → Knows(x, z).
 
 **Logic Ch01 (background, light exam weight):**
 - Validity (form) vs truth (statement) vs soundness (valid plus true premises).
@@ -64,6 +132,13 @@ logic.
 
 ## Verified facts
 
+From the lecture (tools/verify_sources.py, section "LECTURE: Propositional logic"):
+- Wumpus KB over P1,2, P2,2 and P3,1: 3 of the 8 models satisfy it. KB ⊨ ¬P1,2 holds;
+  KB ⊨ ¬P2,2 does not.
+- A→(W↔B) is equivalent to (¬A∨¬W∨B)∧(¬A∨¬B∨W) under all 8 assignments.
+
+From the Orion pages:
+
 The following were checked by truth table (tools/verify_sources.py):
 - **De Morgan**: valid.
 - **Exportation** P→(Q→R) ≡ (P∧Q)→R: valid.
@@ -77,6 +152,16 @@ standard identities and are correct.
 
 ## Errors and inconsistencies in the source
 
+- **AI_logic_II_m, existential example**: the slide writes ∃x. House(x) ∧ ¬BelongsTo(Minerva,
+  x) and reads it as "Minerva belongs to a house". The ¬ is a typo; the correct formula is
+  ∃x. House(x) ∧ BelongsTo(Minerva, x). (With the ¬ the formula means "there is a house
+  Minerva does not belong to".)
+- **AI_logic, model-checking slides**: the symbol key changes between slides. Earlier
+  slides use P = raining and Q = Tuesday; the model-checking slides use P = Tuesday and
+  Q = raining. The truth table is unaffected.
+- **AI_logic, wording**: "Number of rows = 2n" in the extracted text is 2^n on the slide.
+  Write 2^n.
+
 - Minor: Logic Ch01 calls Philo of Megara part of the Stoic circle. He belonged to the
   Dialectical school, though the Stoics built on his conditional. This is not exam-relevant.
 - Gödel's completeness theorem was in his 1929 dissertation and published in 1930.
@@ -84,16 +169,17 @@ standard identities and are correct.
 
 ## Gaps to fill
 
-1. **Predicate logic** (this is the biggest gap):
-   - syntax, and quantifier translation patterns;
-   - common mistakes: ∀ with ∧ instead of →, and ∃ with → instead of ∧;
-   - nested quantifiers and their order (∀x∃y vs ∃y∀x);
-   - negating quantifiers (¬∀ ≡ ∃¬);
-   - worked English-to-FOL examples, for instance from AIMA Ch 8 (this week's readings stop
-     at Ch 7).
-2. Propositional models, entailment and truth-table enumeration as in AIMA 7.4 (the
-   wumpus-world style). The source uses truth trees instead.
-3. Knowledge-base vocabulary used by AIMA: KB, TELL and ASK, entailment ⊨ vs derivation ⊢.
+1. **Answers to the 5 FOL translation exercises.** Expected answers:
+   1. ∀x (Student(x) → Knows(x, Arithmetic))
+   2. ∃x (Student(x) ∧ Knows(x, Arithmetic))
+   3. ∃y (Course(y) ∧ ∀x (Student(x) → Takes(x, y)))
+   4. ∀x (Even(x) ∧ x > 2 → ∃y∃z (Prime(y) ∧ Prime(z) ∧ x = y + z))
+   5. ∀x∀y∀z (Student(x) ∧ Takes(x, y) ∧ Course(y) ∧ Covers(y, z) → Knows(x, z))
+   Also cover the common mistakes: ∀ with ∧, and ∃ with →.
+2. A worked Wumpus truth-table enumeration: 3 of the 8 models satisfy the KB, and all
+   have ¬P1,2 (verified). The slides show only the model diagrams.
+3. TELL and ASK are named but not explained; use AIMA 7.1. Cover entailment ⊨ vs
+   derivation ⊢.
 
 ## Exam conventions and pitfalls
 
@@ -106,7 +192,23 @@ standard identities and are correct.
 
 ## Guidance for note generation
 
-Use Ch02's translation table and the "usual wrong answer" pattern. Write the predicate-logic
-section from AIMA Ch 8 using the same style (a key, the formula, the wrong answer, and the
-model that exposes it). Treat Ch01 history as a short background section; it was also
-proposed as support for week 1.
+Order the notes like the lecture:
+
+1. models and the KB;
+2. the Wumpus world;
+3. the vocabulary;
+4. truth tables;
+5. CNF;
+6. FOL syntax;
+7. the quantifiers;
+8. FOL models;
+9. propositionalisation.
+
+Use the lecturer's examples: Harry Potter, Minerva and Gryffindor, Alice and Bob.
+
+Keep the Orion Ch02 translation table and its "usual wrong answer" pattern, and apply the
+same style to FOL (the key, the formula, the wrong answer, the model that exposes it).
+Treat the Ch01 history as a short background section; it was also proposed as support for
+week 1.
+
+Inference (model checking, rules, resolution, chaining, unification) goes in week 8.
