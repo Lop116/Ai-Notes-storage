@@ -3,7 +3,7 @@ week: 6
 semester: 1
 topic: Distance measures and heuristics, Edit Distance in NLP
 coverage: partial
-sources: ["Lecture slides: AI_Dist_measures.pdf (B Durgahee 2025, titled 'Week 5: Distance Measures', 40 pp)", "Tutorial: Tutorial2.pdf ('TUTORIAL 2: Distance Measures and Dynamic Programming', 2 pp)"]
+sources: ["Lecture slides: AI_Dist_measures.pdf (B Durgahee 2025, titled 'Week 5: Distance Measures', 40 pp)", "Tutorial: Tutorial2.pdf ('TUTORIAL 2: Distance Measures and Dynamic Programming', 2 pp)", "Lab: Lab2_DP.pdf ('Lab2: Distances and Dynamic Programming', 3 pp; header 'CSE3090Y Semester II, Feb 11, 2018, B. Durgahee')", "Class notebook: Artificial_Intelligence__260922_100935.pdf (291 pp: the lecturer's decks for weeks 1-6 with the user's handwritten class annotations, Tutorial 1, Tutorial 1a and a minimax tutorial), pp. 188-228"]
 readings: ["AIMA Ch 22.1, 22.2", "SLP Ch 2.5"]
 last_reviewed: 2026-12-12
 ---
@@ -118,7 +118,61 @@ question. The text follows Phillips, *Mathematical Foundations for Data Analysis
   - v2(like) = (0,0,1,1,1,0,0,0,0,0,1): do, not, them, Sam.
 - Q1(c): the cosine distance between v1 and v2.
 
+**Lab2_DP.pdf, "Lab2: Distances and Dynamic Programming"** (Python with NumPy and NLTK):
+- **Problem 1**:
+  - (a) Run the given recursive edit distance `edDistRecursive(x, y)` (unit costs:
+    insert, delete, substitute 1) on 'Shakespeare' and 'shake spear'.
+  - (b) Time it.
+  - Then run the top-down memoised version `edDistRecursiveMemo` (memo keyed by (len(x),
+    len(y))), time it, and say what you deduce.
+  - Practice: write a bottom-up DP version with `numpy.zeros((len(x)+1, len(y)+1),
+    dtype=int)` and time it.
+- **Problem 2, NLTK**: `nltk.metrics.distance.edit_distance` and `jaccard_distance`.
+  - S1 (the original): "It might help to re-install Python if possible."
+  - S2 "It can help to install Python again if possible."
+  - S3 "It can be so helpful to reinstall C++ if possible."
+  - S4 "help It possible Python to re-install if might."
+  - S5 "I love Python programming."
+  - (a) Edit distance from S1 to each sentence: which were plagiarised?
+  - (b) Jaccard distance, after converting to sets, e.g. `set('mapping')`.
+  - (c) What do you deduce? Which two sentences are most similar?
+
+**Class notebook (pp. 188-228)**:
+- The class answer for abcdef vs bdaefc (insert/delete only) is "2 ins, 2 del" = 4. This
+  matches the verified answer.
+- The cosine slide's "1 − s = 1/2 … θ is 60 degrees, so that is the cosine distance" is
+  ticked without comment. The two-definition issue stands (see Errors).
+- The INTENTION/EXECUTION backtrace table (p. 223) is annotated with the alignment path.
+
 ## Verified facts (tools/verify_sources.py, section "LECTURE: Distance measures")
+
+**Lab 2** (section "LAB 2"; Problem 2 cross-checked against nltk 3.10):
+- Problem 1: ed('Shakespeare', 'shake spear') = **3**: S→s, insert a space, delete the
+  final e.
+  - The plain recursion makes **67,570,078 calls**; it took about 10 s in this
+    environment. Timing depends on the machine.
+  - The memoised version solves each (i, j) prefix pair once: at most 121 results.
+  - The bottom-up table is 12 × 12 = 144 cells, O(mn).
+  - **Deduction**: DP turns an exponential recursion into O(mn) by reusing subproblem
+    results (memoisation).
+- Problem 2:
+
+  | S1 vs | Edit distance (characters) | Jaccard dist., character sets | Jaccard dist., word sets (punctuation removed) |
+  |---|---|---|---|
+  | S2 | **14** | 0.1818 | 0.4545 |
+  | S3 | 19 | 0.36 | 0.7143 |
+  | S4 | 32 | **0.0** | **0.0** |
+  | S5 | 33 | 0.2273 | 0.9091 |
+
+  - (a) By edit distance, **S2** is the plagiarised one (fewest edits). S4 looks unrelated
+    (32) because its words are shuffled.
+  - (b)/(c) Jaccard ignores order. **S4 uses exactly the same words (and characters) as
+    S1, so its distance is 0: S1 and S4 are the most similar.** S4 is a reordered copy that
+    edit distance misses.
+  - Conclusion: use edit distance for near-identical strings and Jaccard (sets) for
+    reordered content. Character sets are too coarse: S2 and S5 also score low.
+  - Splitting on spaces without removing punctuation gives 0.4 for S4, because
+    'possible.' ≠ 'possible'. Strip punctuation first.
 
 **Tutorial 2** (section "TUTORIAL 2"):
 - Q1(a): A∩B = {0, 2, 5}, A∪B = {0,1,2,3,5,6,7,9}. **JS = 3/8 = 0.375** (Jaccard
@@ -167,6 +221,16 @@ The final row of the STALL → TABLE table with substitution cost 2 is L: 5 4 3 
 code prints the whole table, so it can be used to check a hand-filled grid.
 
 ## Errors and inconsistencies in the source (do NOT copy)
+
+**Lab 2:**
+- `D = zeros((param1,param2, dtype=int)` has a misplaced parenthesis. It should be
+  `zeros((len(x)+1, len(y)+1), dtype=int)`.
+- The header is from an older module ("CSE3090Y Semester II, Feb 11, 2018"). The content
+  still applies.
+- "Subproblems (D[i, j]s) can be reused…" is garbled in the PDF text. It means: reusing
+  solutions to subproblems is memoisation.
+- The S3 and S4 strings have stray spaces ("possible. " and "might ."). Taken literally,
+  they shift the edit distances by 1 (20 and 33).
 
 **Tutorial 2:**
 - **The 2-gram list for D1∪D2∪D3∪D4 is not the union of the documents' 2-grams.**
@@ -230,3 +294,7 @@ Chebyshev distance.
 
 Use Tutorial 2 as the Jaccard and cosine practice set (answers above). Show the per-
 document 2-gram sets explicitly, because the sheet's union list is misleading.
+
+Add a "Lab 2" section: the three versions of edit distance (recursive, memoised,
+bottom-up) with the call count and timing argument, then the plagiarism table showing
+why edit distance and Jaccard disagree on S4.

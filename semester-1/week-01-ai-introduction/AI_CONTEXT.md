@@ -3,7 +3,7 @@ week: 1
 semester: 1
 topic: AI Introduction: AI applications, problem characteristics
 coverage: covered
-sources: ["Lecture slides: IntroToAI.pdf (B Durgahee 2025, 'Week 1: Introduction to Artificial Intelligence (AI)', 37 pp)", "Orion: Logic Ch01 (AI history background)"]
+sources: ["Lecture slides: IntroToAI.pdf (B Durgahee 2025, 'Week 1: Introduction to Artificial Intelligence (AI)', 37 pp)", "Orion: Logic Ch01 (AI history background)", "Handwritten notes: Ai_261010_213442.pdf (10 pp, the user's own week-1 summary plus one alpha-beta tree)", "Class notebook: Artificial_Intelligence__260922_100935.pdf (291 pp: the lecturer's decks for weeks 1-6 with the user's handwritten class annotations, Tutorial 1, Tutorial 1a and a minimax tutorial), pp. 1-46"]
 readings: ["AIMA Ch 1"]
 last_reviewed: 2026-12-12
 ---
@@ -121,6 +121,58 @@ humanly or rationally) and the Turing test.
       use grows annually;
     - LLMs still fail at provably solvable planning and logic tasks.
 
+**The user's handwritten notes (Ai_261010_213442.pdf, pp. 1-6)**, a clean summary of
+the Intro lecture:
+- **Intelligence vs consciousness**:
+  - intelligence = reasoning and problem solving, learning and adapting, making decisions;
+  - consciousness = subjective awareness, awareness of oneself, conscious experience.
+- **Symbolic AI**: explicit facts, rules, symbols and logical reasoning. Example: IF
+  temperature > 38 THEN fever = True. "You must know enough about the problem to
+  formulate rules."
+- **Non-symbolic AI**: learns patterns from examples. Example: train a neural network on
+  thousands of cat and dog images; the knowledge is learned from data.
+- **Comparison table**:
+
+  | | Symbolic | Non-symbolic |
+  |---|---|---|
+  | Knowledge | explicit rules | learned representations |
+  | Learning | not necessarily needed | often data-driven |
+  | Interpretation | usually easier | often harder |
+  | Examples | logic, search, expert systems | neural networks, deep learning |
+  | Main limitation | hard to encode complicated real-world knowledge | needs suitable data; hard to explain or debug |
+
+- **Intelligent agent loop**: environment → sensors/perception (collect information) →
+  agent/cognition (interpret, reason, plan, decide) → actuators/actions (carry out the
+  decision) → the environment changes → sense again.
+- **Data-driven model**: learns from many examples, e.g. a spam classifier trained on
+  labelled emails ("a varied, large dataset learns more patterns").
+- **Model-driven model**: uses explicit knowledge, e.g. a robot that navigates with a map
+  and movement rules.
+- **Characteristics of AI problems**, each with a question, a definition and an example.
+  These are the lecturer's D-SOAKED pairs:
+  - deterministic / stochastic: chess vs a self-driving car in rain;
+  - static / dynamic: chess without a clock vs a car in traffic;
+  - fully / partially observable: chess vs a pedestrian hidden behind a truck;
+  - single / multi-agent: route planning for one robot vs chess;
+  - known / unknown: does the agent know how its actions change the world?;
+  - episodic / sequential: an image classifier labelling one photo at a time vs
+    sequential decisions;
+  - discrete / continuous.
+
+**Class annotations in the notebook (pp. 4-30)**:
+- AI is "not 100% efficient", learns from trends and history, and "cannot be fully trusted
+  in the medical sector or to fly a plane".
+- Symbolic AI needs the domain to be formalised: "formalised → make a language → make
+  inferences and predictions" (symptoms → diseases rules).
+- Non-symbolic AI: quality comes only through testing.
+- Image classification: train on a labelled dataset, then test on a blind (unlabelled)
+  set and compare with human answers.
+- The lecturer's emphasis (p. 30, in red): **"Learn and understand the category"**. The
+  D-SOAKED classification is examinable.
+- Course framing (p. 6): take a big problem or dataset, turn it into a form AI can use,
+  then decide from its characteristics whether to use, e.g., a decision tree or a neural
+  method.
+
 ## Verified facts
 
 There are no computations. The external facts on the slides were checked against general
@@ -129,6 +181,10 @@ McCarthy's definition. The AI Index figures are quoted as given; they were not
 re-checked.
 
 ## Errors and inconsistencies in the source (do NOT copy)
+
+**User's handwritten notes:**
+- "Continuous means some relevant variables can take any phrase" should read "any value
+  (in a range)".
 
 - **Chess is classified as "episodic"** on the checkers/chess slide, but the lecturer's own
   D-SOAKED table gives chess as the example of a non-episodic (sequential) environment.
@@ -166,3 +222,7 @@ re-checked.
 Follow the deck order. Build the D-SOAKED section as a table, then classify 5-6 scenarios:
 the deck's three, plus the week 2 warm-ups (elevator, hopscotch), plus taxi driving and
 medical diagnosis. Keep the AI Index material to a short "state of AI in 2025" box.
+
+Use the user's handwritten summary (symbolic vs non-symbolic table, agent loop, D-SOAKED
+with examples) as the backbone of the week-1 notes. It is already in the user's own
+words. Stress D-SOAKED: the lecturer said to "learn and understand the category".

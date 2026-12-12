@@ -3,7 +3,7 @@ week: 7
 semester: 1
 topic: Propositional logic and Predicate logic
 coverage: covered
-sources: ["Handout: Essential_Translation_FOL.pdf (4 pp, 'Translation Practice and cues')", "Orion: Logic Ch01 What Formal Logic Is", "Orion: Logic Ch02 English to Formal", "Lecture slides: AI_logic.pdf (B Durgahee 2025, 'Week 6: Propositional Logic and Logic Agents', 63 pp)", "Lecture slides: AI_logic_II_m.pdf (B Durgahee 2025, 'Week 7: First Order Logic', 30 pp)", "Image: AIMA Figure 7.11 'Standard logical equivalences' (user-supplied screenshot)", "Tutorial: Tutorial4.pdf ('Tutorial 4: Propositional Logic', 3 pp), Q1-Q4", "Tutorial: Tutorial5.pdf ('Tutorial 5: First Order Logic (FOL)', 2 pp), translations"]
+sources: ["Handout: Essential_Translation_FOL.pdf (4 pp, 'Translation Practice and cues')", "Orion: Logic Ch01 What Formal Logic Is", "Orion: Logic Ch02 English to Formal", "Lecture slides: AI_logic.pdf (B Durgahee 2025, 'Week 6: Propositional Logic and Logic Agents', 63 pp)", "Lecture slides: AI_logic_II_m.pdf (B Durgahee 2025, 'Week 7: First Order Logic', 30 pp)", "Image: AIMA Figure 7.11 'Standard logical equivalences' (user-supplied screenshot)", "Tutorial: Tutorial4.pdf ('Tutorial 4: Propositional Logic', 3 pp), Q1-Q4", "Tutorial: Tutorial5.pdf ('Tutorial 5: First Order Logic (FOL)', 2 pp), translations", "Lab: Lab6_propLogic.pdf (KB construction in Python; inference in week 8)"]
 readings: ["AIMA Ch 7.1-7.5"]
 last_reviewed: 2026-12-12
 ---
@@ -396,3 +396,6 @@ Inference (model checking, rules, resolution, chaining, unification) goes in wee
 Use Tutorial 4 Q1-Q4 as the propositional practice set (translation, model counting,
 equivalence by truth table, validity). Use the Tutorial 5 translations as the FOL
 translation practice, and point to week 8 for the resolution proofs.
+
+Lab 6 (week 8) is the practical for building a propositional KB in Python: Symbol,
+And, Or, Not, Implication. Point there from the representation notes.

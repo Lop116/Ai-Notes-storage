@@ -3,7 +3,7 @@ week: 5
 semester: 1
 topic: Adversarial Search, Pruning (minimax, alpha-beta)
 coverage: covered
-sources: ["Orion: Artificial Intelligence Ch03 Minimax", "Lecture slides: AI_Search_III.pdf (B Durgahee 2025, 'Week 4 & 5: AI Search: Adversarial Search', 45 pp)", "Lab: LabMiniMax-TicTacToe.pdf (UoM DICT 'Labsheet 5: Tic Tac Toe - Minimax and Alpha-beta pruning', 5 pp)", "Tutorial: Tutorial1.pdf ('TUTORIAL 1: Search Problem Formulation, SEARCH STRATEGIES', 4 pp), Q4.7-8", "Tutorial: Tutorial3.pdf ('TUTORIAL 3: Expectimax', 2 pp, dice game)"]
+sources: ["Orion: Artificial Intelligence Ch03 Minimax", "Lecture slides: AI_Search_III.pdf (B Durgahee 2025, 'Week 4 & 5: AI Search: Adversarial Search', 45 pp)", "Lab: LabMiniMax-TicTacToe.pdf (UoM DICT 'Labsheet 5: Tic Tac Toe - Minimax and Alpha-beta pruning', 5 pp)", "Tutorial: Tutorial1.pdf ('TUTORIAL 1: Search Problem Formulation, SEARCH STRATEGIES', 4 pp), Q4.7-8", "Tutorial: Tutorial3.pdf ('TUTORIAL 3: Expectimax', 2 pp, dice game)", "Tutorial: minimax tutorial (in the class notebook, pp. 186-187; two questions, untitled)", "Class notebook: Artificial_Intelligence__260922_100935.pdf (291 pp: the lecturer's decks for weeks 1-6 with the user's handwritten class annotations, Tutorial 1, Tutorial 1a and a minimax tutorial), pp. 138-182", "Handwritten notes: Ai_261010_213442.pdf (10 pp, the user's own week-1 summary plus one alpha-beta tree), p. 9 alpha-beta tree"]
 readings: ["AIMA Ch 5.1-5.3"]
 last_reviewed: 2026-12-12
 ---
@@ -193,7 +193,56 @@ heuristic evaluation function for a cut-off search, and Connect-4.
 - Alpha-beta prunes branches that cannot affect the root decision. It returns the same
   value with fewer nodes: about b^(d/2) with perfect ordering, against b^d.
 
+**Minimax tutorial (class notebook pp. 186-187)**:
+- **Q1**: (a) minimax value at every node; (b) alpha-beta, left to right, showing the final
+  α and β at the root, at each explored internal node and at the top of each pruned
+  branch, plus the pruned branches.
+  - Tree: MAX root → three MIN nodes.
+  - MIN1 has children MAX(4, 13), MAX(2, 10) and a leaf 16.
+  - MIN2 has children MAX(1, 9, 6) and a leaf 12.
+  - MIN3 has children MAX(10, 8, 2) and MAX(7, 4).
+- **Q2**: (a) label every node with its minimax value and give the optimal path; (b) hand
+  execute alpha-beta and mark the nodes that are not evaluated.
+  - Tree: MAX → 3 MIN → 3 MAX each → 3 leaves each.
+  - Leaves: [0 8 6][7 11 5][1 4 6] | [4 1 3][3 1 7][5 1 3] | [3 2 0][4 9 9][5 9 10].
+
+**Class notebook, adversarial pages:**
+- On the 3/12/8 tree (p. 158) the class notes prune 4 and 6 in the middle MIN node "since
+  [we] already got the minimum, no need to explore". This matches the verified result.
+- The slide's "Beta … v ≥ β" is copied unchanged in the notes (p. 157). It is the known
+  slide typo; write v ≤ β.
+
+**The user's handwritten alpha-beta tree (Ai_261010 p. 9)**: MAX root over three MIN
+nodes, each over two MAX nodes, leaves [4 6][7 9] | [1 2][0 1] | [8 1][9 2].
+- The user's answers: MIN values 6, 2 and 8; root 8; pruned the 9 and the whole MAX(0, 1)
+  subtree.
+
 ## Verified facts (recomputed by tools/verify_sources.py)
+
+**Minimax tutorial** (section "MINIMAX TUTORIAL"):
+- **Q1**:
+  - MAX nodes: 13, 10 (with the leaf 16); 9 (with the leaf 12); 10, 7.
+  - MIN nodes: **10, 9, 7**. **Root 10**; the optimal path is root → MIN1 → MAX(2, 10) → 10.
+  - Alpha-beta reads 11 of 14 leaves. **Pruned: the leaf 12 under MIN2** (MAX(1,9,6) = 9 ≤
+    α = 10) and **the whole MAX(7, 4) under MIN3** (MAX(10,8,2) = 10 ≤ α = 10, pruning on
+    equality).
+  - The leaf 16 under MIN1 is read, because MIN1 has no α to cut against yet.
+  - Final (value, α, β): MIN1 10 (−∞, 10); MIN2 9 (10, ∞); MIN3 10 (10, ∞); root 10 (10, ∞).
+  - With a strict "<" convention, MAX(7, 4) would be explored too. Say which convention
+    you use.
+- **Q2**:
+  - MAX nodes: 8, 11, 6 | 4, 7, 5 | 3, 9, 10.
+  - MIN nodes: **6, 4, 3**. **Root 6**; path root → MIN1 → third MAX → the leaf 6.
+  - Alpha-beta reads 14 of 27 leaves. **Not evaluated**:
+    - the leaf 5 in MAX(7, 11, 5), because 11 ≥ β = 8;
+    - the 2nd and 3rd MAX subtrees of MIN2 (MIN2 ≤ 4 ≤ α = 6);
+    - the 2nd and 3rd MAX subtrees of MIN3 (≤ 3 ≤ 6).
+- **Handwritten tree**:
+  - Root 8 (MIN values 6, 1, 8; the true value of MIN2 is 1, though alpha-beta only needs
+    the bound ≤ 2).
+  - The user's prunes (9, and MAX(0, 1)) are correct.
+  - **Missed prune**: the leaf 2 under MAX(9, 2). Once 9 ≥ β = 8 at that MAX node, the 2 is
+    never evaluated. Alpha-beta reads 8 of 12 leaves.
 
 **Tutorial 3** (section "TUTORIAL 3"), initial roll (1, 2, 4):
 
@@ -363,3 +412,7 @@ Keep the lab's conventions: X = MIN = human, moves first; O = MAX = AI. Cite AIM
 Use Tutorial 3 as the main expectimax worked example: draw the tree with all 13 leaf
 values filled in, then the chance averages 9 / 8.75 / 8.5, the terminal 7, and the
 decision.
+
+Use the minimax tutorial's Q1 and Q2 as the main alpha-beta practice, with the verified
+node values and pruned branches. Add the user's handwritten tree as a "spot the missed
+prune" exercise.

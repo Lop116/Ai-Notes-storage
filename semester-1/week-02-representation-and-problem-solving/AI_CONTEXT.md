@@ -3,7 +3,7 @@ week: 2
 semester: 1
 topic: AI Problem formulation and representation
 coverage: partial
-sources: ["Lecture slides: AI_Search_I.pdf, slides 1-14 (B Durgahee 2026, 'Week 2 & 3: AI Problem Formulation and Informed Search', 36 pp)", "Tutorial: Tutorial1.pdf ('TUTORIAL 1: Search Problem Formulation, SEARCH STRATEGIES', 4 pp), Q1-Q3"]
+sources: ["Lecture slides: AI_Search_I.pdf, slides 1-14 (B Durgahee 2026, 'Week 2 & 3: AI Problem Formulation and Informed Search', 36 pp)", "Tutorial: Tutorial1.pdf ('TUTORIAL 1: Search Problem Formulation, SEARCH STRATEGIES', 4 pp), Q1-Q3", "Tutorial: Tutorial_1a.pdf ('AI Search', 1 p; Q2 jugs 12/8/3)", "Class notebook: Artificial_Intelligence__260922_100935.pdf (291 pp: the lecturer's decks for weeks 1-6 with the user's handwritten class annotations, Tutorial 1, Tutorial 1a and a minimax tutorial), pp. 47-83"]
 readings: ["AIMA Ch 2", "IAI Ch 1"]
 last_reviewed: 2026-12-12
 ---
@@ -134,7 +134,73 @@ forward until it stops before a wall). Model answers:
    - battery, time and speed are ignored;
    - there are no other agents or moving obstacles.
 
+**How to treat class annotations.** They are the user's own handwriting from class. They
+usually record the lecturer's spoken answers, so prefer them to model answers that were
+only assumed. Correct them where a check below shows an error.
+
+**Class answers to the warm-ups and exercises (notebook pp. 49-71)**:
+- **Elevator: 21 states.**
+  - Model: 10 floors × 2 door states (open, closed) + 1 "moving" state, since the doors are
+    necessarily closed while moving. S = {(F1,O), (F1,C), …, (F10,C), (M,C)}, |S| = 21.
+  - Classification: single agent (the controller); discrete (a finite set of states);
+    static (the exercise treats the environment as not changing while the agent
+    decides); deterministic ("known rule": the next state follows from the state and
+    action); fully observable (the controller knows floor, movement status and door
+    status).
+- **Hopscotch: 200 states**: 2 players × 10 states per player (9 jumping states + 1
+  starting state) × 10 stone positions. Classification: multi-agent (two players),
+  discrete, static, stochastic (the outcome is not completely predictable).
+- **8-puzzle**: state space 9!, 4 actions (up, down, left, right); transition R(s, a) = s';
+  cost = the number of moves. Note: only 9!/2 = 181,440 of the 9! arrangements are
+  reachable.
+- **Romania**: state = the current city; action Go(city); Result(Arad, Go(Sibiu)) =
+  Sibiu; c(Arad, Go(Sibiu), Sibiu) = 140. The class path Arad → Sibiu → Fagaras →
+  Bucharest costs **450**. It is a valid solution but **not the cheapest**: the optimum is
+  Arad-Sibiu-Rimnicu Vilcea-Pitesti-Bucharest = **418**.
+- **Jug (3 L and 5 L)**: the class solution is (0,0) → (0,5) → (3,2) → (0,2), the same as
+  the verified optimum.
+- **Planning agent, marked "exam question"**: "Why does a planning agent require a
+  transition model?" Answer: because it must predict how its current state will change
+  after performing an action. A planning agent needs a goal, a model of the world, a
+  transition model and the possible actions.
+  - Complete planning: plan everything optimally first, then execute.
+  - Greedy planning: execute a simple plan and replan when something goes wrong.
+- Vocabulary noted in class:
+  - state = a complete description of the situation relevant to the agent at a
+    particular moment;
+  - transition model R(s, a) = s';
+  - cost function c(s, a, s');
+  - path = a sequence of states connected by actions;
+  - path cost = the total cost accumulated along the path.
+
+**Class answers to Tutorial 1 (pp. 73-82)**: the formulations match the model answers
+above.
+- Two friends: state (i, j), actions (i→i', j→j'), goal i = j, cost max(d(i,i'), d(j,j')).
+  Admissible heuristic D(i,j)/2.
+- The class example: Arad and Bucharest. Turn 1: Arad→Sibiu 140 and Bucharest→Pitesti 101,
+  max 140. Turn 2: both to Rimnicu Vilcea (80 and 97), max 97. Total **237**. Search
+  confirms 237 is the optimum for this pair.
+- Missionaries: state (M, C, B) with B ∈ {L, R}, actions M, C, MM, CC, MC, one cost per
+  crossing.
+- Maze: state ((x, y), d); actions turn N/E/S/W, move in direction d.
+
+**Tutorial_1a.pdf, Q2: three jugs of 12 L, 8 L and 3 L with a tap; measure exactly 1 L.**
+- Model answer, formulation:
+  - state (a, b, c), the litres in the 12/8/3 jugs; initial (0, 0, 0);
+  - goal: any jug holds 1;
+  - actions: fill X, empty X, pour X→Y (until X is empty or Y is full); cost 1 per action.
+- Depth-limited search, limit 3, with repeated states eliminated:
+  - depth 1 adds 3 new states, depth 2 adds 9, depth 3 adds 18;
+  - the goal **(1, 8, 3)** is reached at depth 3: **fill12, pour12→8 (4 left), pour12→3
+    (1 left)**, which is the shortest solution.
+
 ## Verified facts (tools/verify_sources.py, section "LECTURE: Search I")
+
+**This batch** (sections "CLASS NOTEBOOK" and "TUTORIAL 1a Q2"):
+- Elevator 10×2+1 = 21; hopscotch 2×10×10 = 200 (arithmetic of the class models).
+- Romania class path 450 vs optimum 418.
+- Two friends Arad/Bucharest: optimal meeting time 237, meeting in Rimnicu Vilcea.
+- 12/8/3 jugs: 3-action solution; DLS(3) new-state counts 3 / 9 / 18.
 
 **Tutorial 1** (section "TUTORIAL 1 Q2" and "Q1" of verify_sources.py):
 - Missionaries and cannibals: optimal solution **11 crossings**. 20 legal (M_left,
@@ -153,8 +219,9 @@ forward until it stops before a wall). Model answers:
   - The path cost is the litres drawn: filling costs (capacity − content), every other
     action costs 0.
 
-The warm-up counts are not in the slides, and their answers depend on assumptions. Model
-answers (stated as reasoning, not verified source facts):
+The warm-up counts are not in the slides, and their answers depend on assumptions. Earlier model
+answers, written before the class notes arrived. **The class answers above (21 and 200)
+replace them**; these stay only as an alternative model:
 
 - **Elevator**: 10 floors × {open, closed} = 20 states, plus 9 "moving between adjacent
   floors" states (doors closed), giving **29**. If the direction of movement counts, it is
@@ -166,6 +233,14 @@ answers (stated as reasoning, not verified source facts):
   static while the skipper decides, stochastic (where the stone lands), fully observable.
 
 ## Errors and inconsistencies in the source
+
+**Class notes (check before copying):**
+- The class Romania route (450) is not optimal; say so, and give 418.
+- "8-puzzle state space: 9!" counts all arrangements; only half are reachable (9!/2). One
+  page says "4! actions", meaning 4 actions.
+- The hopscotch count of 200 treats each player's position separately (2 × 10 × 10). A
+  joint model of both players' positions would be larger. Use the class answer, but state
+  its assumptions.
 
 **Tutorial 1 (do NOT copy):**
 - "Path cost … assigns a numeric cost to each path that follows the goal" should read
@@ -205,3 +280,7 @@ solving these problems by search.
 
 Use Tutorial 1 Q1-Q3 as the worked formulation exercises, each with the five
 components laid out the way the sheet's introduction lists them.
+
+For the warm-ups, give the class answers (elevator 21, hopscotch 200) and their
+classifications, with the state model written out. Use the 12/8/3 jug question
+(Tutorial 1a) as a second jug exercise.

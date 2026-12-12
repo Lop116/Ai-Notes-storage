@@ -3,7 +3,7 @@ week: 8
 semester: 1
 topic: Resolution and theorem proving, Rule-based Expert Systems
 coverage: partial
-sources: ["Orion: Logic Ch03 Inference Rules", "Orion: Logic Ch04 Truth Trees", "Lecture slides: AI_logic.pdf (B Durgahee 2025, 'Week 6', inference half)", "Lecture slides: AI_logic_II_m.pdf (B Durgahee 2025, 'Week 7: First Order Logic', inference half)", "Image: Rules of inference table (Calcworkshop, user-supplied screenshot)", "Image: AIMA Figure 7.11 standard logical equivalences (CNF laws; detail in week 7)", "Tutorial: Tutorial4.pdf ('Tutorial 4: Propositional Logic', 3 pp), Q3.2, Q5-Q10", "Tutorial: Tutorial5.pdf ('Tutorial 5: First Order Logic (FOL)', 2 pp), resolution"]
+sources: ["Orion: Logic Ch03 Inference Rules", "Orion: Logic Ch04 Truth Trees", "Lecture slides: AI_logic.pdf (B Durgahee 2025, 'Week 6', inference half)", "Lecture slides: AI_logic_II_m.pdf (B Durgahee 2025, 'Week 7: First Order Logic', inference half)", "Image: Rules of inference table (Calcworkshop, user-supplied screenshot)", "Image: AIMA Figure 7.11 standard logical equivalences (CNF laws; detail in week 7)", "Tutorial: Tutorial4.pdf ('Tutorial 4: Propositional Logic', 3 pp), Q3.2, Q5-Q10", "Tutorial: Tutorial5.pdf ('Tutorial 5: First Order Logic (FOL)', 2 pp), resolution", "Lab: Lab6_propLogic.pdf ('Lab6 - Propositional Logic', 3 pp; harry.py, logic.py, model checking, Clue)", "Class notebook: Artificial_Intelligence__260922_100935.pdf (291 pp: the lecturer's decks for weeks 1-6 with the user's handwritten class annotations, Tutorial 1, Tutorial 1a and a minimax tutorial), pp. 229-291 (logic deck; almost no annotations)"]
 readings: ["AIMA Ch 8.1-8.3", "AIMA Ch 9.1, 9.2, 9.4, 9.5"]
 last_reviewed: 2026-12-12
 ---
@@ -248,7 +248,36 @@ Calcworkshop table):
     - 13 ¬Greyhound(G) (12, 3);
     - 14 □ (13, 2a).
 
+**Lab6_propLogic.pdf, "Lab6 - Propositional Logic"**. It uses the CS50-style `logic.py`
+(Symbol, And, Or, Not, Implication, `model_check`):
+- **harry.py**:
+  - KB = (¬rain → hagrid) ∧ (hagrid ∨ dumbledore) ∧ ¬(hagrid ∧ dumbledore) ∧ dumbledore.
+  - `check_all(knowledge, query, symbols, model)` recursively assigns True and False to
+    each symbol. In every complete model where the KB is true, the query must be true.
+  - Task 1: "What can you deduce?" **It rained, and Harry did not visit Hagrid.** Proof:
+    dumbledore and ¬(hagrid ∧ dumbledore) give ¬hagrid; then ¬rain → hagrid gives rain
+    by modus tollens.
+- **Clue**: people Mustard, Plum, Scarlet; tools knife, revolver, wrench; rooms ballroom,
+  kitchen, library. Model answer for the KB:
+  1. Or(mustard, plum, scarlet) ∧ Or(knife, revolver, wrench) ∧ Or(ballroom, kitchen,
+     library);
+  2. our cards: ¬mustard ∧ ¬kitchen ∧ ¬revolver;
+  3. the wrong guess: ¬(scarlet ∧ wrench ∧ library) ≡ ¬scarlet ∨ ¬wrench ∨ ¬library;
+  4. shown Plum: ¬plum;
+  5. ¬ballroom.
+  - Model checking then entails **scarlet, knife, library**. All other symbols are
+    entailed false.
+
 ## Verified facts (truth tables, tools/verify_sources.py)
+
+**Lab 6** (section "LAB 6"):
+- harry KB ⊨ rain and KB ⊨ ¬hagrid.
+- Clue KB ⊨ Scarlet, Knife, Library.
+- Explanation: Mustard and Plum are excluded, so Scarlet; kitchen and ballroom are
+  excluded, so library; revolver is excluded, and wrench would contradict the wrong guess
+  (rule 3) given Scarlet and library, so knife.
+- Note: "one person / one tool / one room" only needs "at least one" (Or) here. Adding
+  "at most one" changes nothing.
 
 **Tutorials 4 and 5** (sections "TUTORIAL 4" and "TUTORIAL 5"):
 - Q3.2: the CNF has exactly one model, p = T, q = F. The 4-clause CNF and p∧¬q are both
@@ -408,3 +437,7 @@ Use Tutorial 4 Q5-Q8 as natural-deduction drills, citing M.P., M.T., D.S., Simp.
 and DeM. Use Q9-Q10 for propositional resolution. Use Tutorial 5 Q2-Q4 and the horses
 question as the FOL resolution exercises, in the lecturer's clause format, next to the
 Curiosity proof.
+
+Add a "Lab 6" section: the harry.py KB with its deduction (rain, ¬hagrid), the
+check_all recursion explained, and the Clue KB (5 rules) with the model-checking
+result Scarlet / knife / library and the hand proof.

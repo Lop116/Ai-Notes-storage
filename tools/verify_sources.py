@@ -857,3 +857,167 @@ proof("Q4' (second 'Question 4') Is Harry faster than Ralph?  G = Skolem constan
        3:[(0,("Greyhound","w")),(1,("Dog","w"))],4:[(0,("Faster","m","n")),(0,("Faster","n","t")),(1,("Faster","m","t"))],
        5:[(1,("Horse","Harry"))],6:[(1,("Rabbit","Ralph"))],7:[(0,("Faster","Harry","Ralph"))]},
       [(8,7,4,0),(9,8,22,0),(10,9,6,0),(11,10,1,0),(12,11,5,0),(13,12,3,0),(14,13,21,0)])
+
+# ======================================================================
+# BATCH: Lab 2 (DP), Lab 6 (logic), Tutorial 1a, minimax tutorial, class notebook
+# ======================================================================
+print("\n=== MINIMAX TUTORIAL (in the class notebook, pp. 186-187) ===")
+def ab_trace(t, is_max, a=float("-inf"), b=float("inf"), path="R", log=None, skipped=None):
+    # t: number (leaf) or list; records (path, value, alpha, beta) for every node explored, and skipped child paths
+    if not isinstance(t, list):
+        log.append((path, t, None, None)); return t
+    v = float("-inf") if is_max else float("inf")
+    for i, c in enumerate(t):
+        x = ab_trace(c, not is_max, a, b, f"{path}.{i+1}", log, skipped)
+        if is_max:
+            v = max(v, x)
+            if v >= b:
+                skipped += [f"{path}.{j+1}" for j in range(i+1, len(t))]; break
+            a = max(a, v)
+        else:
+            v = min(v, x)
+            if v <= a:
+                skipped += [f"{path}.{j+1}" for j in range(i+1, len(t))]; break
+            b = min(b, v)
+    log.append((path, v, a, b)); return v
+def leaves(t): return [t] if not isinstance(t, list) else [x for c in t for x in leaves(c)]
+def mm_all(t, is_max, path="R", out=None):
+    if not isinstance(t, list): return t
+    v = (max if is_max else min)(mm_all(c, not is_max, f"{path}.{i+1}", out) for i, c in enumerate(t))
+    out[path] = v; return v
+def show_tut(name, t):
+    vals = {}; root = mm_all(t, True, "R", vals)
+    log, sk = [], []; v = ab_trace(t, True, log=log, skipped=sk)
+    read = [p for p, x, a, b in log if a is None]
+    print(name, "| minimax root", root, "| internal values", {k: vals[k] for k in sorted(vals, key=lambda s: (len(s), s))})
+    print("   alpha-beta root", v, "| leaves read", len(read), "of", len(leaves(t)), "| pruned subtrees/leaves:", sk)
+    print("   final (value, alpha, beta) at explored internal nodes:", [(p, x, a, b) for p, x, a, b in log if a is not None])
+q1 = [[[4, 13], [2, 10], 16], [[1, 9, 6], 12], [[10, 8, 2], [7, 4]]]
+show_tut("Q1", q1)
+q2 = [[[0, 8, 6], [7, 11, 5], [1, 4, 6]], [[4, 1, 3], [3, 1, 7], [5, 1, 3]], [[3, 2, 0], [4, 9, 9], [5, 9, 10]]]
+show_tut("Q2", q2)
+show_tut("handwritten tree in Ai_261010 notes p9", [[[4, 6], [7, 9]], [[1, 2], [0, 1]], [[8, 1], [9, 2]]])
+
+print("\n=== TUTORIAL 1a Q1: graph search A -> L (repeated states eliminated) ===")
+T1a = {"A": [("B", 1), ("E", 3), ("F", 3)], "B": [("C", 1)], "C": [("D", 1)], "D": [("B", 1)],
+       "E": [("A", 1), ("F", 2), ("G", 4)], "F": [("H", 1)], "G": [("F", 3), ("I", 1), ("L", 3)],
+       "H": [("G", 2), ("I", 2)], "I": [], "L": [("E", 2), ("I", 1)]}
+def gs(g, s, goal, kind):
+    # graph search; alphabetical children; goal test on pop; a state is skipped if already expanded or already on the frontier
+    fr = [(0, s, [s])]; closed = []; order = []
+    while fr:
+        if kind == "bfs": c, n, p = fr.pop(0)
+        elif kind == "dfs": c, n, p = fr.pop()
+        else:
+            fr.sort(key=lambda x: (x[0], x[1])); c, n, p = fr.pop(0)
+        if n in closed: continue
+        order.append(f"{n}({c})" if kind == "ucs" else n)
+        if n == goal: return order, p, c
+        closed.append(n)
+        kids = g[n] if kind != "dfs" else list(reversed(g[n]))
+        for ch, w in kids:
+            if ch in closed: continue
+            if kind != "ucs" and any(ch == x[1] for x in fr): continue
+            if kind == "ucs":
+                old = [x for x in fr if x[1] == ch]
+                if old and old[0][0] <= c + w: continue
+                fr = [x for x in fr if x[1] != ch]
+            fr.append((c + w, ch, p + [ch]))
+for k in ("bfs", "ucs", "dfs"):
+    o, p, c = gs(T1a, "A", "L", k); print(f"  {k.upper()}: expanded {' '.join(o)} | path {'-'.join(p)} cost {c}")
+
+print("\n=== TUTORIAL 1a Q2: 12/8/3-litre jugs, measure exactly 1 litre ===")
+CAP = (12, 8, 3)
+def jug3_moves(s):
+    out = []
+    for i in range(3):
+        if s[i] < CAP[i]: t = list(s); t[i] = CAP[i]; out.append((f"fill{CAP[i]}", tuple(t)))
+    for i in range(3):
+        if s[i] > 0: t = list(s); t[i] = 0; out.append((f"empty{CAP[i]}", tuple(t)))
+    for i in range(3):
+        for j in range(3):
+            if i != j and s[i] > 0 and s[j] < CAP[j]:
+                m = min(s[i], CAP[j] - s[j]); t = list(s); t[i] -= m; t[j] += m; out.append((f"pour{CAP[i]}->{CAP[j]}", tuple(t)))
+    return out
+start = (0, 0, 0); prev = {start: None}; q = deque([start]); goal = None
+while q:
+    s = q.popleft()
+    if 1 in s: goal = s; break
+    for a, t in jug3_moves(s):
+        if t not in prev: prev[t] = (s, a); q.append(t)
+path = []; s = goal
+while prev[s]: s0, a = prev[s]; path.append(a); s = s0
+print("  shortest solution:", list(reversed(path)), "->", goal, f"({len(path)} actions)")
+# depth-limited search, limit 3, repeated states eliminated (a state already generated anywhere is not generated again)
+seen = {start}; level = [start]; counts = []
+for d in range(1, 4):
+    nxt = []
+    for s in level:
+        for a, t in jug3_moves(s):
+            if t not in seen: seen.add(t); nxt.append(t)
+    counts.append(len(nxt)); level = nxt
+print("  new states per depth 1..3 (repeats removed):", counts, "| goal states at depth 3:", [s for s in level if 1 in s])
+
+print("\n=== LAB 2: edit distance and Jaccard (matches nltk 3.10 edit_distance / jaccard_distance) ===")
+def lev(a, b):
+    D = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]
+    for i in range(len(a) + 1): D[i][0] = i
+    for j in range(len(b) + 1): D[0][j] = j
+    for i in range(1, len(a) + 1):
+        for j in range(1, len(b) + 1):
+            D[i][j] = min(D[i-1][j] + 1, D[i][j-1] + 1, D[i-1][j-1] + (a[i-1] != b[j-1]))
+    return D[-1][-1]
+print("  Problem 1: ed('Shakespeare', 'shake spear') =", lev("Shakespeare", "shake spear"))
+import re as _re
+L = {1: "It might help to re-install Python if possible.", 2: "It can help to install Python again if possible.",
+     3: "It can be so helpful to reinstall C++ if possible.", 4: "help It possible Python to re-install if might.",
+     5: "I love Python programming."}
+jd = lambda A, B: (len(A | B) - len(A & B)) / len(A | B)
+W = lambda s: set(_re.findall(r"[A-Za-z+\-]+", s))
+for k in range(2, 6):
+    print(f"  S1 vs S{k}: edit {lev(L[1], L[k])} | Jaccard dist on character sets {round(jd(set(L[1]), set(L[k])), 4)}"
+          f" | on raw .split() words {round(jd(set(L[1].split()), set(L[k].split())), 4)} | on words without punctuation {round(jd(W(L[1]), W(L[k])), 4)}")
+
+print("\n=== LAB 6: model checking (harry.py and Clue) ===")
+print("  harry KB |= rain?", entails("imp(not R, H) and (H or D) and not (H and D) and D", "R", "RHD"),
+      "| KB |= not hagrid?", entails("imp(not R, H) and (H or D) and not (H and D) and D", "not H", "RHD"))
+clue_kb = ("(Mu or Pl or Sc) and (Kn or Re or Wr) and (Ba or Ki or Li) and (not Mu) and (not Ki) and (not Re)"
+           " and ((not Sc) or (not Wr) or (not Li)) and (not Pl) and (not Ba)")
+syms = ["Mu", "Pl", "Sc", "Kn", "Re", "Wr", "Ba", "Ki", "Li"]
+def ent(kb, q):
+    for v in _prod([True, False], repeat=len(syms)):
+        e = dict(zip(syms, v))
+        if eval(kb, {}, e) and not eval(q, {}, e): return False
+    return True
+print("  Clue: entailed true:", [s for s in syms if ent(clue_kb, s)], "| entailed false:", [s for s in syms if ent(clue_kb, f"not {s}")])
+
+print("\n=== CLASS NOTEBOOK: in-class answers ===")
+ROM = {("Arad","Zerind"):75,("Arad","Sibiu"):140,("Arad","Timisoara"):118,("Zerind","Oradea"):71,("Oradea","Sibiu"):151,
+       ("Timisoara","Lugoj"):111,("Lugoj","Mehadia"):70,("Mehadia","Drobeta"):75,("Drobeta","Craiova"):120,("Craiova","Rimnicu Vilcea"):146,
+       ("Craiova","Pitesti"):138,("Sibiu","Fagaras"):99,("Sibiu","Rimnicu Vilcea"):80,("Rimnicu Vilcea","Pitesti"):97,
+       ("Fagaras","Bucharest"):211,("Pitesti","Bucharest"):101,("Bucharest","Giurgiu"):90,("Bucharest","Urziceni"):85,
+       ("Urziceni","Hirsova"):98,("Hirsova","Eforie"):86,("Urziceni","Vaslui"):142,("Vaslui","Iasi"):92,("Iasi","Neamt"):87}
+RG = {}
+for (u, v), w in ROM.items(): RG.setdefault(u, []).append((v, w)); RG.setdefault(v, []).append((u, w))
+c, p, _ = ucs({k: sorted(v) for k, v in RG.items()}, "Arad", "Bucharest")
+print("  Romania: class path Arad-Sibiu-Fagaras-Bucharest =", 140 + 99 + 211, "| optimal", c, "-".join(p))
+# two friends: UCS over (i, j) with step cost max(d1, d2)
+fr = [(0, ("Arad", "Bucharest"), [("Arad", "Bucharest")])]; best = {}
+while fr:
+    fr.sort(key=lambda x: x[0]); cst, (i, j), pth = fr.pop(0)
+    if (i, j) in best: continue
+    best[(i, j)] = cst
+    if i == j: print("  two friends Arad/Bucharest: optimal meeting time", cst, "via", pth); break
+    for a, wa in RG[i]:
+        for b, wb in RG[j]:
+            if (a, b) not in best: fr.append((cst + max(wa, wb), (a, b), pth + [(a, b)]))
+print("  class example route: max(140,101) + max(80,97) =", max(140, 101) + max(80, 97))
+g10 = {"S": [("A", 1), ("B", 5), ("C", 15)], "A": [("G", 10)], "B": [("G", 5)], "C": [("G", 5)], "G": []}
+c, p, o = ucs(g10, "S", "G"); print("  class UCS example: cost", c, "path", "-".join(p), "| expanded", o)
+print("  elevator (class model): 10 floors x 2 door states + 1 moving =", 10 * 2 + 1, "| hopscotch (class model): 2 x 10 x 10 =", 2 * 10 * 10)
+from functools import lru_cache
+@lru_cache(None)
+def calls(i, j):   # number of calls edDistRecursive makes on prefixes of length i, j (base cases are 1 call)
+    return 1 if i == 0 or j == 0 else 1 + calls(i-1, j-1) + calls(i-1, j) + calls(i, j-1)
+print("  Lab 2: recursive edDistRecursive('Shakespeare','shake spear') makes", calls(11, 11), "calls;",
+      "the memoised version stores at most", 11 * 11, "results (plus base cases); bottom-up table is 12 x 12 =", 12 * 12, "cells")

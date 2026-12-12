@@ -3,7 +3,7 @@ week: 3
 semester: 1
 topic: Search problem formulation, Uninformed Search
 coverage: covered
-sources: ["Lecture slides: AI_Search_I.pdf, slides 15-36 (B Durgahee 2026, 'Week 2 & 3')", "Tutorial: Tutorial1.pdf ('TUTORIAL 1: Search Problem Formulation, SEARCH STRATEGIES', 4 pp), Q4.1, Q4.4-6, Q4.9, Q4.10 (DFS, BFS, UCS)"]
+sources: ["Lecture slides: AI_Search_I.pdf, slides 15-36 (B Durgahee 2026, 'Week 2 & 3')", "Tutorial: Tutorial1.pdf ('TUTORIAL 1: Search Problem Formulation, SEARCH STRATEGIES', 4 pp), Q4.1, Q4.4-6, Q4.9, Q4.10 (DFS, BFS, UCS)", "Tutorial: Tutorial_1a.pdf ('AI Search', 1 p; Q1 graph BFS/UCS/DFS)", "Class notebook: Artificial_Intelligence__260922_100935.pdf (291 pp: the lecturer's decks for weeks 1-6 with the user's handwritten class annotations, Tutorial 1, Tutorial 1a and a minimax tutorial), pp. 84-114, 183-185"]
 readings: ["AIMA Ch 3.1-3.3", "IAI Ch 1"]
 last_reviewed: 2026-12-12
 ---
@@ -93,7 +93,50 @@ Model answers to the uninformed parts:
   - checking whether the frontiers meet needs memory, since one frontier is kept in
     full.
 
+**How to treat class annotations.** They are the user's own handwriting from class. They
+usually record the lecturer's spoken answers, so prefer them to model answers that were
+only assumed. Correct them where a check below shows an error.
+
+**Tutorial_1a.pdf, Q1.** Search from A to the goal L with repeated states eliminated.
+Directed arcs (cost):
+- A→B 1, A→E 3, A→F 3;
+- B→C 1, C→D 1, D→B 1;
+- E→A 1, E→F 2, E→G 4;
+- F→H 1;
+- G→F 3, G→I 1, G→L 3;
+- H→G 2, H→I 2;
+- L→E 2, L→I 1.
+
+The tasks: (1) BFS, (2) UCS and (3) DFS, each with elimination of repeated states. The
+answers are under Verified facts.
+
+**Class notebook, search pages:**
+- BFS and DFS walk-throughs (pp. 92-95) on the A-graph give the same traces as the
+  verified ones below. The rule written in class: "whatever you expand, you remove; new
+  children go at the end of the list (FIFO)".
+- 3-puzzle BFS (p. 96): the class tree labels moves by the **tile** that moves ("left",
+  "up"). The verified trace below names the **blank's** move (Right, Down). It is the same
+  solution in 2 moves. In class: "no need to expand more since the goal was reached".
+- UCS walk-through (p. 109) matches the verified one (S-B-D-G, cost 8).
+- **Extra class UCS example (p. 110)**: S→A 1, S→B 5, S→C 15, A→G 10, B→G 5, C→G 5.
+  Answer **10 via S-B-G**. S-A-G costs 11 and is beaten even though A is expanded first.
+- DFID (p. 106): "do depth 0, then depth 1, … do depth until reach".
+- The class trace of Tutorial 1a BFS (pp. 184-185) expands A's children in the order
+  B, F, E and keeps duplicate nodes (A2, F2, E2). That is not "elimination of repeated
+  states". Use the verified trace.
+
 ## Verified facts (tools/verify_sources.py, section "LECTURE: Search I")
+
+**Tutorial 1a Q1** (section "TUTORIAL 1a Q1"). Alphabetical children, goal tested on
+pop, a state skipped if already expanded or on the frontier:
+- **BFS**: expands A B E F C G H D I L. Path **A-E-G-L**, cost 10 (the fewest arcs).
+- **UCS**: expands A(0) B(1) C(2) D(3) E(3) F(3) H(4) G(6) I(6) L(9). Path
+  **A-F-H-G-L**, cost **9** (optimal).
+  - G is first reached via E (cost 7) and later replaced by the cheaper route via H
+    (cost 6).
+- **DFS**: expands A B C D E G I L. Path A-E-G-L, cost 10.
+  - It first dives into the B-C-D loop, where D→B is a repeated state, then backtracks.
+- Class UCS example: cost 10 via S-B-G (expanded S, A, B, G).
 
 **Tutorial 1 Q4.10** (section "TUTORIAL 1 Q4.10"). Lecturer's convention: alphabetical
 children, goal tested on pop.
@@ -167,3 +210,7 @@ for informed search.
 
 Use Tutorial 1 Q4.10 as the comparison exercise across DFS, BFS and UCS, then continue
 the same graph with A* and greedy in week 4.
+
+Use Tutorial 1a Q1 as the "same graph, three strategies" exercise. Show that BFS and DFS
+return A-E-G-L (cost 10) while UCS returns A-F-H-G-L (cost 9). Add the class UCS example
+(answer 10) as a short warm-up.

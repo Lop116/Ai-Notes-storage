@@ -80,10 +80,27 @@ see "Lecturer's slide decks" below the table.
 | Tutorial3.pdf ("Expectimax", dice) | 5 | read, verified: chance nodes 9 / 8.75 / 8.5, terminal 7, reroll the 1 |
 | Tutorial4.pdf ("Propositional Logic") | 7 (Q1-Q4), 8 (Q3.2, Q5-Q10) | read, verified; all proofs written |
 | Tutorial5.pdf ("First Order Logic") | 7 (translations), 8 (resolution) | read, verified; Q2 needs an extra axiom; Q3 ambiguous; two "Question 4"s |
+| Tutorial_1a.pdf ("AI Search": graph BFS/UCS/DFS; 12/8/3 jugs) | 3 (Q1), 2 (Q2) | read, verified: BFS/DFS A-E-G-L 10, UCS A-F-H-G-L 9; jugs in 3 actions |
+| Minimax tutorial (two questions; only inside the class notebook, pp. 186-187) | 5 | read, verified: Q1 root 10, Q2 root 6, pruned branches listed |
+| Lab2_DP.pdf ("Lab2: Distances and Dynamic Programming"; 2018 header) | 6 | read, verified: ed(Shakespeare, shake spear) = 3; NLTK plagiarism table; zeros() typo |
+| Lab6_propLogic.pdf ("Lab6 - Propositional Logic"; harry.py, Clue) | 8 (also 7) | read, verified: rain and ¬hagrid; Clue gives Scarlet, knife, library |
+| Ai_261010_213442.pdf (the user's handwritten notes, 10 pp) | 1 (pp. 1-6), 5 (p. 9 alpha-beta tree) | read; a clean week-1 summary; the tree misses one prune |
+| Artificial_Intelligence__260922_100935.pdf (class notebook, 291 pp: decks for weeks 1-6 with the user's handwritten class annotations, Tutorials 1 and 1a, the minimax tutorial) | 1-6 (8: logic deck, almost unannotated) | read; the class answers are recorded per week (elevator 21, hopscotch 200, Romania 450 vs optimal 418, two friends 237, UCS example 10, …) |
 | Tutorial6.pdf ("Tutorial: Knowledge Representation") | 9 | read; model answers written; "isa" there means subclass, unlike the lecture |
 | Tutorial7.pdf ("Tutorial 7: Bayesian Network") | 10 | read; identical to the Orion student network, so its answers are already verified |
 | Image: rules of inference table (Calcworkshop) | 8 | transcribed, verified; Modus Tollens tautology misprinted (⇒¬q should be ⇒¬p) |
 | Image: AIMA Figure 7.11 standard logical equivalences | 7 (also 8, CNF) | transcribed; all 12 verified |
+
+### Class annotations (the user's notebook)
+
+The 291-page notebook is the lecturer's decks for weeks 1-6 with the user's handwriting.
+The handwriting includes the lecturer's in-class answers to the warm-ups and exercises.
+When notes are generated:
+- **prefer a class answer to an answer this repo only assumed** (e.g. elevator 21, not 29);
+- **correct a class answer when a verified check disagrees** (e.g. the class Romania route
+  of 450 is valid but not optimal: 418).
+
+Each week file marks these as "class notes".
 
 ### Lecturer's slide decks
 
@@ -132,14 +149,14 @@ static notes, so ignore it.
 
 | Wk | Topic | Coverage | Source |
 |---|---|---|---|
-| 1 | AI intro, problem characteristics | **covered** (no AIMA four-definitions or Turing test) | Lecture Intro; Logic Ch01 |
-| 2 | Problem formulation and representation | **partial** (no N-queens, PEAS or agent types) | Lecture Search I; Tutorial 1 |
-| 3 | Uninformed search | **covered** (no DLS or bidirectional detail) | Lecture Search I; Tutorial 1 |
-| 4 | Heuristic search (A*, Beam, greedy) | **partial** (no beam search, consistency or TSP/Dijkstra) | Lecture Search II; Tutorial 1 |
-| 5 | Adversarial search, pruning | **covered** (incl. implementation via Labsheet 5; no Connect-4 or evaluation-function example) | AI Ch03; Lecture Search III; Labsheet 5; Tutorial 3 |
-| 6 | Dynamic programming, edit distance | **partial** (NLP edit distance and distance measures; DP in RL and path finding only mentioned) | Lecture Dist_measures; Tutorial 2 |
+| 1 | AI intro, problem characteristics | **covered** (no AIMA four-definitions or Turing test) | Lecture Intro; Logic Ch01; handwritten notes; class notebook |
+| 2 | Problem formulation and representation | **partial** (no N-queens, PEAS or agent types) | Lecture Search I; Tutorial 1, 1a; class notebook |
+| 3 | Uninformed search | **covered** (no DLS or bidirectional detail) | Lecture Search I; Tutorial 1, 1a; class notebook |
+| 4 | Heuristic search (A*, Beam, greedy) | **partial** (no beam search, consistency or TSP/Dijkstra) | Lecture Search II; Tutorial 1; class notebook |
+| 5 | Adversarial search, pruning | **covered** (incl. implementation via Labsheet 5; no Connect-4 or evaluation-function example) | AI Ch03; Lecture Search III; Labsheet 5; Tutorial 3; minimax tutorial; class notebook |
+| 6 | Dynamic programming, edit distance | **partial** (NLP edit distance and distance measures; DP in RL and path finding only mentioned) | Lecture Dist_measures; Tutorial 2; Lab 2 |
 | 7 | Propositional and predicate logic | **covered** | Logic Ch01, Ch02; Lectures logic, logic II; FOL handout; AIMA Fig 7.11; Tutorials 4, 5 |
-| 8 | Resolution, theorem proving, rule-based expert systems | **partial** (CNF, resolution, forward chaining and unification covered; expert systems and backward chaining thin) | Logic Ch03, Ch04; Lectures logic, logic II; inference-rule table; Tutorials 4, 5 |
+| 8 | Resolution, theorem proving, rule-based expert systems | **partial** (CNF, resolution, forward chaining and unification covered; expert systems and backward chaining thin) | Logic Ch03, Ch04; Lectures logic, logic II; inference-rule table; Tutorials 4, 5; Lab 6 |
 | 9 | Knowledge representation, semantic networks | **partial** (no production-rule detail, CBR cycle or comparison table) | Lecture KR; Tutorial 6 |
 | 10 | Conditional independence, Bayesian networks | **covered** (no certainty factors or utility) | AI Ch04; Lecture Bayes; Tutorial 7 |
 | 11 | Regression and decision trees | **partial** (decision trees only) | AI Ch02 |

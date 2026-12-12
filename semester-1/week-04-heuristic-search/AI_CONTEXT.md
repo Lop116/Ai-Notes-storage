@@ -3,7 +3,7 @@ week: 4
 semester: 1
 topic: Heuristic search (A*, Beam, greedy)
 coverage: partial
-sources: ["Lecture slides: AI_Search_II.pdf (B Durgahee 2026, 'Week 4: AI Search: Informed Search', 20 pp)", "Lecture slides: AI_Dist_measures.pdf (A* recap and grid heuristics; filed under week 6)", "Tutorial: Tutorial1.pdf ('TUTORIAL 1: Search Problem Formulation, SEARCH STRATEGIES', 4 pp), Q1.2, Q4.1-3, Q4.10 (A*, greedy)"]
+sources: ["Lecture slides: AI_Search_II.pdf (B Durgahee 2026, 'Week 4: AI Search: Informed Search', 20 pp)", "Lecture slides: AI_Dist_measures.pdf (A* recap and grid heuristics; filed under week 6)", "Tutorial: Tutorial1.pdf ('TUTORIAL 1: Search Problem Formulation, SEARCH STRATEGIES', 4 pp), Q1.2, Q4.1-3, Q4.10 (A*, greedy)", "Class notebook: Artificial_Intelligence__260922_100935.pdf (291 pp: the lecturer's decks for weeks 1-6 with the user's handwritten class annotations, Tutorial 1, Tutorial 1a and a minimax tutorial), pp. 115-137"]
 readings: ["AIMA Ch 3.5-3.6"]
 last_reviewed: 2026-12-12
 ---
@@ -98,6 +98,14 @@ TSP outcome.
   in week 2).
 - Q4.10: run A* and greedy on the week-3 graph (S→A 3, S→B 1, S→C 8, A→D 3, A→E 7,
   A→G 15, B→G 20, C→G 5; h: S 8, A 8, B 4, C 3, D ∞, E ∞, G 0).
+
+**Class notebook (pp. 115-137)**:
+- Greedy search on Romania from Arad (p. 125), "always take the shortest h": Arad (366) →
+  Sibiu (253) → Fagaras (176) → Bucharest (0), as in AIMA.
+- The class exercise greedy tree (p. 128) is unfinished and marked "check later". Use the
+  verified answer below (a-b-c-i, cost 325).
+- "Is A* optimal?" (p. 134) is the standard S-A-G vs S-G (5) example; h(A) = 6 is not
+  admissible.
 
 ## Verified facts (tools/verify_sources.py, section "LECTURE: Search II")
 
