@@ -3,7 +3,7 @@ week: 15
 semester: 2
 topic: Unsupervised Learning: Clustering (part 2, practice and interpretation)
 coverage: covered
-sources: ["Orion: Artificial Intelligence Ch01 K-Means Clustering (practice questions, failure modes)"]
+sources: ["Orion: Artificial Intelligence Ch01 K-Means Clustering (practice questions, failure modes)", "Past paper: AI_25-26.pdf (final exam, 20 May 2026, 3 hours, 100 marks), Q3(c) (filed in week 14)"]
 readings: []
 last_reviewed: 2026-12-12
 ---
@@ -37,6 +37,11 @@ centroid and distance mechanics.
 - the practice questions;
 - other clustering methods (still a gap);
 - a revision checklist for the semester 2 class test, covering weeks 11-15.
+
+## Past paper
+
+The 2026 final exam Q3(c) (9 marks) is a k-means trace with Manhattan distance. It is
+solved in week 14's file.
 
 ## Gaps to fill specific to this week
 

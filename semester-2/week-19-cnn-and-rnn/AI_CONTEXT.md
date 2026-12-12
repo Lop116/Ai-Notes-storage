@@ -2,8 +2,8 @@
 week: 19
 semester: 2
 topic: Neural Networks and Deep Learning: CNN and RNN
-coverage: missing
-sources: []
+coverage: partial
+sources: ["Past paper: AI_25-26.pdf (final exam, 20 May 2026, 3 hours, 100 marks), Q4(e)-(f)"]
 readings: []
 last_reviewed: 2026-12-12
 ---
@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 
 ## Status
 
-No source material has been received for this week yet. Everything below is a plan: the catalogue requirements, related material already in the repo, and what needs a source.
+No lecture material has been received yet. The 2026 final exam's Q4(e)-(f) (5 marks) shows the examined depth: CNN layer roles and choosing between a CNN and an RNN.
 
 ## Syllabus requirements vs coverage
 
@@ -21,7 +21,18 @@ No source material has been received for this week yet. Everything below is a pl
 
 ## Source material received
 
-None yet.
+### Past paper: final exam 20 May 2026, Q4(e)-(f)
+
+(e) [1 + 1 marks]
+- (i) The component that detects local patterns such as edges and textures is the
+  **convolutional layer** (its filters/kernels).
+- (ii) The component that reduces the feature-map size is the **pooling layer** (for
+  example max pooling).
+
+(f) [3 × 1 marks]
+- (i) Sentiment analysis of reviews: **RNN**, because text is a sequence.
+- (ii) Traffic-sign recognition: **CNN**, because the input is an image.
+- (iii) Electricity demand over time: **RNN**, because it is a time series.
 
 ## Verified facts
 

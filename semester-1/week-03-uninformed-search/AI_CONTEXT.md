@@ -3,7 +3,7 @@ week: 3
 semester: 1
 topic: Search problem formulation, Uninformed Search
 coverage: covered
-sources: ["Lecture slides: AI_Search_I.pdf, slides 15-36 (B Durgahee 2026, 'Week 2 & 3')", "Tutorial: Tutorial1.pdf ('TUTORIAL 1: Search Problem Formulation, SEARCH STRATEGIES', 4 pp), Q4.1, Q4.4-6, Q4.9, Q4.10 (DFS, BFS, UCS)", "Tutorial: Tutorial_1a.pdf ('AI Search', 1 p; Q1 graph BFS/UCS/DFS)", "Class notebook: Artificial_Intelligence__260922_100935.pdf (291 pp: the lecturer's decks for weeks 1-6 with the user's handwritten class annotations, Tutorial 1, Tutorial 1a and a minimax tutorial), pp. 84-114, 183-185"]
+sources: ["Lecture slides: AI_Search_I.pdf, slides 15-36 (B Durgahee 2026, 'Week 2 & 3')", "Tutorial: Tutorial1.pdf ('TUTORIAL 1: Search Problem Formulation, SEARCH STRATEGIES', 4 pp), Q4.1, Q4.4-6, Q4.9, Q4.10 (DFS, BFS, UCS)", "Tutorial: Tutorial_1a.pdf ('AI Search', 1 p; Q1 graph BFS/UCS/DFS)", "Class notebook: Artificial_Intelligence__260922_100935.pdf (291 pp: the lecturer's decks for weeks 1-6 with the user's handwritten class annotations, Tutorial 1, Tutorial 1a and a minimax tutorial), pp. 84-114, 183-185", "Past paper: AI_test1_25.26.pdf (class test, semester 1, 3 Oct 2025, 1 hour, 40 marks), Q1(b)(i)"]
 readings: ["AIMA Ch 3.1-3.3", "IAI Ch 1"]
 last_reviewed: 2026-12-12
 ---
@@ -124,6 +124,24 @@ answers are under Verified facts.
 - The class trace of Tutorial 1a BFS (pp. 184-185) expands A's children in the order
   B, F, E and keeps duplicate nodes (A2, F2, E2). That is not "elimination of repeated
   states". Use the verified trace.
+
+### Past paper: class test 3 Oct 2025, Q1(b)(i) BFS [5 marks]
+
+The graph is directed, read from the 300-dpi scan. Its arcs are:
+A→B 2, A→C 3, A→D 4, B→E 2, B→F 3, C→J 7, D→H 4, F→D 2, H→G 3, J→G 4.
+Start A, goal G. E is a dead end.
+
+The question asks for the expansion order, the path and the assumptions. **State the
+assumptions**: alphabetical child order, graph search (no repeated states), goal tested
+when popped.
+
+- Expanded: A B C D E F J H, then G is popped. Path **A-C-J-G**, cost 14 (3 steps).
+- With the goal tested on generation instead, the expansions stop at A B C D E F J; the
+  path is the same.
+- BFS is optimal in steps, not in cost. A-D-H-G is also 3 steps but costs 11, the true
+  optimum (see A* in week 4). Saying so earns the "assumptions/comment" marks.
+
+Verified in `tools/verify_sources.py`, section "CLASS TEST 1, 3 Oct 2025".
 
 ## Verified facts (tools/verify_sources.py, section "LECTURE: Search I")
 

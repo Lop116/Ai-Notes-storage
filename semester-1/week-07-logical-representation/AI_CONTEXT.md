@@ -3,7 +3,7 @@ week: 7
 semester: 1
 topic: Propositional logic and Predicate logic
 coverage: covered
-sources: ["Handout: Essential_Translation_FOL.pdf (4 pp, 'Translation Practice and cues')", "Orion: Logic Ch01 What Formal Logic Is", "Orion: Logic Ch02 English to Formal", "Lecture slides: AI_logic.pdf (B Durgahee 2025, 'Week 6: Propositional Logic and Logic Agents', 63 pp)", "Lecture slides: AI_logic_II_m.pdf (B Durgahee 2025, 'Week 7: First Order Logic', 30 pp)", "Image: AIMA Figure 7.11 'Standard logical equivalences' (user-supplied screenshot)", "Tutorial: Tutorial4.pdf ('Tutorial 4: Propositional Logic', 3 pp), Q1-Q4", "Tutorial: Tutorial5.pdf ('Tutorial 5: First Order Logic (FOL)', 2 pp), translations", "Lab: Lab6_propLogic.pdf (KB construction in Python; inference in week 8)"]
+sources: ["Handout: Essential_Translation_FOL.pdf (4 pp, 'Translation Practice and cues')", "Orion: Logic Ch01 What Formal Logic Is", "Orion: Logic Ch02 English to Formal", "Lecture slides: AI_logic.pdf (B Durgahee 2025, 'Week 6: Propositional Logic and Logic Agents', 63 pp)", "Lecture slides: AI_logic_II_m.pdf (B Durgahee 2025, 'Week 7: First Order Logic', 30 pp)", "Image: AIMA Figure 7.11 'Standard logical equivalences' (user-supplied screenshot)", "Tutorial: Tutorial4.pdf ('Tutorial 4: Propositional Logic', 3 pp), Q1-Q4", "Tutorial: Tutorial5.pdf ('Tutorial 5: First Order Logic (FOL)', 2 pp), translations", "Lab: Lab6_propLogic.pdf (KB construction in Python; inference in week 8)", "Past paper: AI_test1_25.26.pdf (class test, semester 1, 3 Oct 2025, 1 hour, 40 marks), Q2(i)"]
 readings: ["AIMA Ch 7.1-7.5"]
 last_reviewed: 2026-12-12
 ---
@@ -263,6 +263,22 @@ domination, which Fig 7.11 does not include.
   - ∀y Greyhound(y) → Dog(y);
   - ∀x∀y∀z Faster(x,y) ∧ Faster(y,z) → Faster(x,z);
   - Horse(Harry), Rabbit(Ralph).
+
+### Past paper: class test 3 Oct 2025, Q2(i) FOL translation [5 marks]
+
+1. Star Trek, Star Wars and The Matrix are science-fiction movies:
+   SciFi(StarTrek) ∧ SciFi(StarWars) ∧ SciFi(Matrix)
+2. Every student loves Star Trek or Star Wars:
+   ∀x Student(x) ⇒ Loves(x, StarTrek) ∨ Loves(x, StarWars)
+3. Some students do not love Star Trek:
+   ∃x Student(x) ∧ ¬Loves(x, StarTrek)
+4. All students who love Star Trek also love The Matrix:
+   ∀x Student(x) ∧ Loves(x, StarTrek) ⇒ Loves(x, Matrix)
+5. Every student loves some science-fiction movie:
+   ∀x Student(x) ⇒ ∃y SciFi(y) ∧ Loves(x, y)
+
+The handout's cue rules apply: ∀ goes with ⇒, ∃ goes with ∧, and in 5 the ∃y sits inside
+the scope of ∀x. Part (ii), the proof, is in week 8.
 
 ## Verified facts
 

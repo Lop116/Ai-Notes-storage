@@ -90,6 +90,8 @@ see "Lecturer's slide decks" below the table.
 | Tutorial7.pdf ("Tutorial 7: Bayesian Network") | 10 | read; identical to the Orion student network, so its answers are already verified |
 | Image: rules of inference table (Calcworkshop) | 8 | transcribed, verified; Modus Tollens tautology misprinted (⇒¬q should be ⇒¬p) |
 | Image: AIMA Figure 7.11 standard logical equivalences | 7 (also 8, CNF) | transcribed; all 12 verified |
+| Past paper AI_test1_25.26.pdf (class test, semester 1, 3 Oct 2025, 1 hour, 40 marks, 2 pp) | 2 (Q1a), 3 (Q1b-i BFS), 4 (Q1b-ii A*), 5 (Q1c expectiminimax), 7 (Q2-i FOL), 8 (Q2-ii proof) | read, every question solved and verified: BFS A-C-J-G, A* A-D-H-G 11, root 6 (R), resolution in 3 steps |
+| Past paper AI_25-26.pdf (final exam, 20 May 2026, 3 hours, 100 marks, 7 pp) | 4 (Q1a), 5 (Q1b), 9 (Q2a), 8 (Q2b), 10 (Q2c), 12 (Q3a-b), 14 (Q3c), 16 (Q4a), 17 (Q4b-c), 13 (Q4d), 19 (Q4e-f) | read, every question solved and verified: 8-puzzle 5 moves, alpha-beta root 11, KB ⊨ ¬b, P(C) .275, naive Bayes yes/yes, k-means converges in 2 iterations, precision .5 recall .75 |
 
 ### Class annotations (the user's notebook)
 
@@ -150,24 +152,24 @@ static notes, so ignore it.
 | Wk | Topic | Coverage | Source |
 |---|---|---|---|
 | 1 | AI intro, problem characteristics | **covered** (no AIMA four-definitions or Turing test) | Lecture Intro; Logic Ch01; handwritten notes; class notebook |
-| 2 | Problem formulation and representation | **partial** (no N-queens, PEAS or agent types) | Lecture Search I; Tutorial 1, 1a; class notebook |
-| 3 | Uninformed search | **covered** (no DLS or bidirectional detail) | Lecture Search I; Tutorial 1, 1a; class notebook |
-| 4 | Heuristic search (A*, Beam, greedy) | **partial** (no beam search, consistency or TSP/Dijkstra) | Lecture Search II; Tutorial 1; class notebook |
-| 5 | Adversarial search, pruning | **covered** (incl. implementation via Labsheet 5; no Connect-4 or evaluation-function example) | AI Ch03; Lecture Search III; Labsheet 5; Tutorial 3; minimax tutorial; class notebook |
+| 2 | Problem formulation and representation | **partial** (no N-queens, PEAS or agent types) | Lecture Search I; Tutorial 1, 1a; class notebook; test 2025 |
+| 3 | Uninformed search | **covered** (no DLS or bidirectional detail) | Lecture Search I; Tutorial 1, 1a; class notebook; test 2025 |
+| 4 | Heuristic search (A*, Beam, greedy) | **partial** (no beam search, consistency or TSP/Dijkstra) | Lecture Search II; Tutorial 1; class notebook; test 2025; exam 2026 |
+| 5 | Adversarial search, pruning | **covered** (incl. implementation via Labsheet 5; no Connect-4 or evaluation-function example) | AI Ch03; Lecture Search III; Labsheet 5; Tutorial 3; minimax tutorial; class notebook; test 2025; exam 2026 |
 | 6 | Dynamic programming, edit distance | **partial** (NLP edit distance and distance measures; DP in RL and path finding only mentioned) | Lecture Dist_measures; Tutorial 2; Lab 2 |
-| 7 | Propositional and predicate logic | **covered** | Logic Ch01, Ch02; Lectures logic, logic II; FOL handout; AIMA Fig 7.11; Tutorials 4, 5 |
-| 8 | Resolution, theorem proving, rule-based expert systems | **partial** (CNF, resolution, forward chaining and unification covered; expert systems and backward chaining thin) | Logic Ch03, Ch04; Lectures logic, logic II; inference-rule table; Tutorials 4, 5; Lab 6 |
-| 9 | Knowledge representation, semantic networks | **partial** (no production-rule detail, CBR cycle or comparison table) | Lecture KR; Tutorial 6 |
-| 10 | Conditional independence, Bayesian networks | **covered** (no certainty factors or utility) | AI Ch04; Lecture Bayes; Tutorial 7 |
+| 7 | Propositional and predicate logic | **covered** | Logic Ch01, Ch02; Lectures logic, logic II; FOL handout; AIMA Fig 7.11; Tutorials 4, 5; test 2025 |
+| 8 | Resolution, theorem proving, rule-based expert systems | **partial** (CNF, resolution, forward chaining and unification covered; expert systems and backward chaining thin) | Logic Ch03, Ch04; Lectures logic, logic II; inference-rule table; Tutorials 4, 5; Lab 6; test 2025; exam 2026 |
+| 9 | Knowledge representation, semantic networks | **partial** (no production-rule detail, CBR cycle or comparison table) | Lecture KR; Tutorial 6; exam 2026 |
+| 10 | Conditional independence, Bayesian networks | **covered** (no certainty factors or utility) | AI Ch04; Lecture Bayes; Tutorial 7; exam 2026 |
 | 11 | Regression and decision trees | **partial** (decision trees only) | AI Ch02 |
-| 12 | KNN, random forest, SVM | missing | – |
-| 13 | Overfitting and pruning | **partial** (pruning only mentioned) | AI Ch02 |
-| 14 | Clustering | **covered** (K-means only) | AI Ch01 |
+| 12 | KNN, random forest, SVM | **partial** (only the 2026 exam's naive Bayes and 1-NN questions, solved) | exam 2026 |
+| 13 | Overfitting and pruning | **partial** (pruning only mentioned) | AI Ch02; exam 2026 |
+| 14 | Clustering | **covered** (K-means only) | AI Ch01; exam 2026 |
 | 15 | Clustering | **covered** (shares Ch01 with week 14) | AI Ch01 |
-| 16 | RL: MDPs, value and policy iteration | missing | – |
-| 17 | Model evaluation, performance metrics | **partial** (classification metric definitions only) | Lecture KR, slides 27-37 |
+| 16 | RL: MDPs, value and policy iteration | **partial** (only the 2026 exam's RL-components and ε-greedy question, answered) | exam 2026 |
+| 17 | Model evaluation, performance metrics | **partial** (classification metric definitions only) | Lecture KR, slides 27-37; exam 2026 |
 | 18 | Multilayer perceptrons | missing | – |
-| 19 | CNN and RNN | missing | – |
+| 19 | CNN and RNN | **partial** (only the 2026 exam's CNN-layer and CNN-vs-RNN questions, answered) | exam 2026 |
 | 20 | Societal impacts of AI | missing | – |
 
 ## Conventions used throughout the sources (keep them consistent in notes)
@@ -190,6 +192,31 @@ static notes, so ignore it.
   module map may follow the 3rd edition. Check before citing chapters.
 - No readings are given for weeks 11-20.
 - The "Future of Life" website link duplicates the Google ML Crash Course URL.
+
+## Past papers (the previous cohort, 2025-26)
+
+Both papers are solved, verified and filed per week (see the sources table). They show
+what the lecturer examines:
+
+- **Class test, semester 1** (3 Oct 2025, 1 hour, 40 marks). It was set around week 6-7
+  of teaching, earlier than the catalogue's "after week 8".
+  - Q1 [25 marks]: search formulation (6), BFS (5), A* (8), expectiminimax (6).
+  - Q2 [15 marks]: FOL translation (5) and a proof that KB ⊨ α (10).
+- **Final exam** (Wednesday 20 May 2026, 3 hours, 100 marks, 4 compulsory questions).
+  It has **three** sections, not the two the catalogue states.
+  - Section A, semester 1 (50 marks):
+    - Q1: 8-puzzle A* (10) and alpha-beta (10).
+    - Q2: semantic net with ako/is_a (7), propositional resolution (6), Bayes-net
+      inference by enumeration (17).
+  - Section B (25 marks), Q3: naive Bayes (10), 1-NN (6) and k-means with Manhattan
+    distance (9), all on small hand datasets.
+  - Section C (25 marks), Q4: short answers on RL components and ε-greedy (6), confusion
+    matrix, precision and recall (8), precision vs recall (3), overfitting (3), CNN layers
+    (2), CNN vs RNN (3).
+- Style: every numeric question says "show all steps/workings". Trees and graphs reuse
+  the tutorial and lecture examples: the 8-puzzle start state from Search II, and the
+  minimax tutorial's Q1 tree shape. Notes should therefore drill the tutorial items in
+  the exam format.
 
 ## Assessment (from the catalogue)
 

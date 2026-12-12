@@ -3,7 +3,7 @@ week: 17
 semester: 2
 topic: Model Evaluation and Validation: Performance Metrics
 coverage: partial
-sources: ["Lecture slides: AI_knowledge_represntation.pdf, slides 27-37 (B Durgahee 2025; the ML overview and evaluation part of the semester-1 KR deck)"]
+sources: ["Lecture slides: AI_knowledge_represntation.pdf, slides 27-37 (B Durgahee 2025; the ML overview and evaluation part of the semester-1 KR deck)", "Past paper: AI_25-26.pdf (final exam, 20 May 2026, 3 hours, 100 marks), Q4(b)-(c)"]
 readings: []
 last_reviewed: 2026-12-12
 ---
@@ -76,6 +76,26 @@ Related material from other weeks:
 
 - Week 14's SSE and elbow method are clustering evaluation. Week 13 covers overfitting.
 - Week 10's chest-clinic x-ray example (P(l|x) = 0.36277) is a good base-rate illustration of why precision differs from sensitivity.
+
+### Past paper: final exam 20 May 2026, Q4(b)-(c) [8 + 3 marks]
+
+A classifier was run on 500 logins: 60 actually suspicious (the positive class) and 440
+normal. It flagged 90, of which 45 were truly suspicious. It predicted 410 normal, of
+which 395 were truly normal.
+
+(i) **TP = 45, FP = 45, TN = 395, FN = 15.** Checks: TP + FN = 60 and TN + FP = 440.
+
+(ii) Precision = 45/90 = **0.5**.
+
+(iii) Recall = 45/60 = **0.75**.
+
+Not asked, but useful: accuracy 0.88, F1 0.6, specificity 0.898.
+
+(c) For screening for a life-threatening disease, **recall** matters more. A false
+negative (a missed sick patient) costs far more than a false positive, which is resolved
+by a follow-up test.
+
+Verified in `tools/verify_sources.py`, section "FINAL EXAM, 20 May 2026".
 
 ## Verified facts
 

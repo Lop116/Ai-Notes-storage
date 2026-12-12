@@ -3,7 +3,7 @@ week: 2
 semester: 1
 topic: AI Problem formulation and representation
 coverage: partial
-sources: ["Lecture slides: AI_Search_I.pdf, slides 1-14 (B Durgahee 2026, 'Week 2 & 3: AI Problem Formulation and Informed Search', 36 pp)", "Tutorial: Tutorial1.pdf ('TUTORIAL 1: Search Problem Formulation, SEARCH STRATEGIES', 4 pp), Q1-Q3", "Tutorial: Tutorial_1a.pdf ('AI Search', 1 p; Q2 jugs 12/8/3)", "Class notebook: Artificial_Intelligence__260922_100935.pdf (291 pp: the lecturer's decks for weeks 1-6 with the user's handwritten class annotations, Tutorial 1, Tutorial 1a and a minimax tutorial), pp. 47-83"]
+sources: ["Lecture slides: AI_Search_I.pdf, slides 1-14 (B Durgahee 2026, 'Week 2 & 3: AI Problem Formulation and Informed Search', 36 pp)", "Tutorial: Tutorial1.pdf ('TUTORIAL 1: Search Problem Formulation, SEARCH STRATEGIES', 4 pp), Q1-Q3", "Tutorial: Tutorial_1a.pdf ('AI Search', 1 p; Q2 jugs 12/8/3)", "Class notebook: Artificial_Intelligence__260922_100935.pdf (291 pp: the lecturer's decks for weeks 1-6 with the user's handwritten class annotations, Tutorial 1, Tutorial 1a and a minimax tutorial), pp. 47-83", "Past paper: AI_test1_25.26.pdf (class test, semester 1, 3 Oct 2025, 1 hour, 40 marks), Q1(a)"]
 readings: ["AIMA Ch 2", "IAI Ch 1"]
 last_reviewed: 2026-12-12
 ---
@@ -193,6 +193,28 @@ above.
   - depth 1 adds 3 new states, depth 2 adds 9, depth 3 adds 18;
   - the goal **(1, 8, 3)** is reached at depth 3: **fill12, pour12→8 (4 left), pour12→3
     (1 left)**, which is the shortest solution.
+
+### Past paper: class test 3 Oct 2025, Q1(a) [6 marks]
+
+A robot in a lab of offices with **one-way doors** (each door opens only in the direction
+drawn) must get from A to G. The locations are A, B, C, D, E, F, G, H and J. The paper
+asks for six items: state space, actions, transition model Result(s, a), cost c(s, a, s'),
+initial state and goal state.
+
+Model answer:
+- **States**: the robot's location, one of {A, B, C, D, E, F, G, H, J}, so 9 states.
+- **Actions**: Go(y) for each location y reachable from the current location through a
+  door pushed in its allowed direction.
+- **Transition model**: Result(x, Go(y)) = y when a one-way link x→y exists. Otherwise the
+  action is not applicable.
+- **Cost**: c(x, Go(y), y) is 1 per move. Part (b) of the paper gives the step costs on
+  the arcs instead.
+- **Initial state**: At(A).
+- **Goal test**: At(G).
+
+The graph in Q1(b) is the abstraction of this map; week 3 lists its arcs. Mark the
+answer the way the lecture's Romania formulation is written (the slide's five items plus
+the state space).
 
 ## Verified facts (tools/verify_sources.py, section "LECTURE: Search I")
 

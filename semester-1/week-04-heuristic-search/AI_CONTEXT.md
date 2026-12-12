@@ -3,7 +3,7 @@ week: 4
 semester: 1
 topic: Heuristic search (A*, Beam, greedy)
 coverage: partial
-sources: ["Lecture slides: AI_Search_II.pdf (B Durgahee 2026, 'Week 4: AI Search: Informed Search', 20 pp)", "Lecture slides: AI_Dist_measures.pdf (A* recap and grid heuristics; filed under week 6)", "Tutorial: Tutorial1.pdf ('TUTORIAL 1: Search Problem Formulation, SEARCH STRATEGIES', 4 pp), Q1.2, Q4.1-3, Q4.10 (A*, greedy)", "Class notebook: Artificial_Intelligence__260922_100935.pdf (291 pp: the lecturer's decks for weeks 1-6 with the user's handwritten class annotations, Tutorial 1, Tutorial 1a and a minimax tutorial), pp. 115-137"]
+sources: ["Lecture slides: AI_Search_II.pdf (B Durgahee 2026, 'Week 4: AI Search: Informed Search', 20 pp)", "Lecture slides: AI_Dist_measures.pdf (A* recap and grid heuristics; filed under week 6)", "Tutorial: Tutorial1.pdf ('TUTORIAL 1: Search Problem Formulation, SEARCH STRATEGIES', 4 pp), Q1.2, Q4.1-3, Q4.10 (A*, greedy)", "Class notebook: Artificial_Intelligence__260922_100935.pdf (291 pp: the lecturer's decks for weeks 1-6 with the user's handwritten class annotations, Tutorial 1, Tutorial 1a and a minimax tutorial), pp. 115-137", "Past paper: AI_test1_25.26.pdf (class test, semester 1, 3 Oct 2025, 1 hour, 40 marks), Q1(b)(ii)", "Past paper: AI_25-26.pdf (final exam, 20 May 2026, 3 hours, 100 marks), Q1(a)"]
 readings: ["AIMA Ch 3.5-3.6"]
 last_reviewed: 2026-12-12
 ---
@@ -107,6 +107,54 @@ TSP outcome.
 - "Is A* optimal?" (p. 134) is the standard S-A-G vs S-G (5) example; h(A) = 6 is not
   admissible.
 
+### Past paper: class test 3 Oct 2025, Q1(b)(ii) A* [8 marks]
+
+The graph is the same as in week 3's BFS question. The heuristics are:
+h: A 7, B 5, C 9, D 6, E 3, F 5, G 0, H 3, J 4.
+
+Trace (f = g + h):
+1. Expand A(7). Add B 2+5=7, C 3+9=12, D 4+6=10.
+2. Expand B(7). Add E 4+3=7, F 5+5=10.
+3. Expand E(7). It has no successors.
+4. D(10) and F(10) tie. Take D (alphabetical). Add H 8+3=11.
+5. Expand F(10). Its successor D now has g=7, worse than the stored 4, so it is discarded.
+6. Expand H(11). Add G 11+0=11.
+7. Pop G(11), since 11 < C(12). Stop.
+
+**Path A-D-H-G, cost 11.** UCS gives the same result.
+
+h is admissible and consistent. The true costs to G are A 11, B 12, C 11, D 7, F 9, H 3,
+J 4; E cannot reach G. E's h = 3 lures A* into one wasted expansion.
+
+### Past paper: final exam 20 May 2026, Q1(a) A* 8-puzzle [10 marks]
+
+The start state is 283/164/7_5 and the goal is 123/8_4/765. This is the same pair as the
+Search II lecture example. g = depth and h = misplaced tiles. The paper gives the tree to
+depth 1:
+- B (blank moved left): f = 1+5 = 6.
+- C (blank up): f = 1+3 = 4.
+- D (blank right): f = 1+5 = 6.
+
+Candidates complete it with alphabetical labels. Verified trace (children left to right
+in the paper's order: blank L, U, R, D; no move back to the parent):
+1. Expand A(4). Its children are B(6), C(4), D(6).
+2. Expand C(4) (283/1_4/765). Its children are:
+   - E: 283/_14/765, f = 2+3 = 5.
+   - F: 2_3/184/765, f = 2+3 = 5.
+   - G: 283/14_/765, f = 2+4 = 6.
+3. E and F tie at 5; E has the earlier label. Expanding E gives _83/214/765 (6) and
+   283/714/_65 (7). That expansion is wasted.
+4. Expand F(5). Children: J: _23/184/765 (5) and K: 23_/184/765 (7).
+5. Expand J(5). Child L: 123/_84/765 (5).
+6. Expand L(5). Child M: 123/8_4/765 (5), the goal. N: 123/784/_65 (7).
+7. Pop M. Goal reached.
+
+**Solution: blank Up, Up, Left, Down, Right; 5 moves; cost 5.** Every node on the
+solution path has f = 5. Taking F before E is also correct and saves one expansion.
+Exact letters depend on the labelling, so show the states and the f values.
+
+Verified in `tools/verify_sources.py`, section "FINAL EXAM, 20 May 2026".
+
 ## Verified facts (tools/verify_sources.py, section "LECTURE: Search II")
 
 **Tutorial 1 Q4.10** (section "TUTORIAL 1 Q4.10"):
@@ -133,6 +181,10 @@ TSP outcome.
 
 ## Errors and inconsistencies in the source
 
+- **2026 exam Q1(a)** defines h(x) as counting "how many states are displaced from the
+  current state". It means the number of tiles out of place relative to the **goal**, with
+  the blank not counted; the paper's own h values (A 4, B 5, C 3, D 5) confirm this.
+
 - **Manhattan formula typo**: "|x1 − x2|) + |y1 − y2|" has a stray ")".
 - The two Romania slides are titled "Euclidean distance" and "Straight-line distance"; they
   are the same table.
@@ -157,6 +209,10 @@ TSP outcome.
    search).
 
 ## Exam conventions and pitfalls
+
+- **Past papers**: A* appears in both the 2025 class test (graph, 8 marks) and the 2026
+  exam (8-puzzle, 10 marks). Markers want each expansion with g, h and f. Ties need a
+  stated rule. The final answer is the path and its cost.
 
 - For A*, tabulate each node with g, h and f, and the frontier after each expansion.
 - Show replacements (a cheaper path to a frontier node).

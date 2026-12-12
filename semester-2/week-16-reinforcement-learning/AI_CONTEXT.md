@@ -2,8 +2,8 @@
 week: 16
 semester: 2
 topic: Markov Decision Process & Value and Policy Iteration
-coverage: missing
-sources: []
+coverage: partial
+sources: ["Past paper: AI_25-26.pdf (final exam, 20 May 2026, 3 hours, 100 marks), Q4(a)"]
 readings: []
 last_reviewed: 2026-12-12
 ---
@@ -12,17 +12,38 @@ last_reviewed: 2026-12-12
 
 ## Status
 
-No source material has been received for this week yet. Everything below is a plan: the catalogue requirements, related material already in the repo, and what needs a source.
+No lecture material has been received yet. The 2026 final exam's Q4(a) (6 marks) shows the examined depth: RL components, exploration vs exploitation, and ε-greedy. MDPs, value iteration and policy iteration were not asked in that paper, but they are on the syllabus.
 
 ## Syllabus requirements vs coverage
 
-- [missing] Define RL and its components (agent, environment, states, actions, rewards, policies).
+- [partial] Define RL and its components (agent, environment, states, actions, rewards, policies). The 2026 exam answer covers agent, actions, reward and ε-greedy.
 - [missing] Explain the structure and role of MDPs; formulate real sequential decision problems as MDPs.
 - [missing] Differentiate value-based, policy-based and model-based RL.
 
 ## Source material received
 
-None yet.
+### Past paper: final exam 20 May 2026, Q4(a) [3 + 2 + 1 marks]
+
+A hospital drone delivers medical supplies across a campus. It must avoid obstacles,
+manage its battery and reach a landing pad.
+
+(i) The three components:
+- **Agent**: the drone, meaning its controller or policy.
+- **Actions**: move forward/back/left/right, ascend, descend, hover, land, and perhaps
+  return to recharge.
+- **Reward**:
+  - a large positive reward for landing on the correct pad with the supplies;
+  - negative rewards for collisions and for running out of battery;
+  - a small negative reward per time step or per unit of energy, which favours short,
+    efficient routes.
+
+(ii) **Exploration** means trying routes or manoeuvres whose value is still uncertain, to
+discover better paths. **Exploitation** means flying the route currently believed best,
+the action with the highest estimated value.
+
+(iii) **ε-greedy**: with probability ε the agent explores by picking an action uniformly
+at random among all actions. Otherwise, with probability 1 − ε, it takes the greedy action
+argmax_a Q(s, a).
 
 Related material from other weeks:
 

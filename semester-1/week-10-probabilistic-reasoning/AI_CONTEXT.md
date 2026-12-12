@@ -3,7 +3,7 @@ week: 10
 semester: 1
 topic: Probabilistic Representation and Reasoning (Conditional Independence, Bayesian Networks)
 coverage: covered
-sources: ["Orion: Artificial Intelligence Ch04 Bayesian Networks", "Lecture slides: AI_Bayesian_Nets.pdf (B Durgahee 2025, 'Week 10: AI - Probabilistic Models', 33 pp)", "Tutorial: Tutorial7.pdf ('Tutorial 7: Bayesian Network', 1 p, the student network)"]
+sources: ["Orion: Artificial Intelligence Ch04 Bayesian Networks", "Lecture slides: AI_Bayesian_Nets.pdf (B Durgahee 2025, 'Week 10: AI - Probabilistic Models', 33 pp)", "Tutorial: Tutorial7.pdf ('Tutorial 7: Bayesian Network', 1 p, the student network)", "Past paper: AI_25-26.pdf (final exam, 20 May 2026, 3 hours, 100 marks), Q2(c)"]
 readings: ["AIMA Ch 13.1-13.5"]
 last_reviewed: 2026-12-12
 ---
@@ -119,6 +119,36 @@ are two typos. Still missing: certainty factor theory, and decisions using utili
 - **Applications**: diagnosis, fault-finding, naive Bayes spam filters.
 - The exam format: a scenario paragraph, the network given complete with a legend, then
   parts i) to v).
+
+### Past paper: final exam 20 May 2026, Q2(c) influenza network [17 marks]
+
+The network is I → C, I → F, and (C, F) → A. The tables are:
+- P(I) = .75.
+- P(C|I) = .2; P(C|¬I) = .5.
+- P(F|I) = .7; P(F|¬I) = .25.
+- P(A|C,F) = .3; P(A|C,¬F) = .25; P(A|¬C,F) = .1; P(A|¬C,¬F) = .35.
+
+The paper asks for 3 decimal places.
+
+- (i) [2 marks] P(C) = .75·.2 + .25·.5 = .15 + .125 = **0.275** (11/40).
+- (ii) [3 marks] P(I|C) = .15/.275 = **0.545** (6/11).
+- (iii) [5 marks] P(F|C) = Σ_i P(i|C)·P(F|i), because F ⊥ C | I.
+  That is (.15·.7 + .125·.25)/.275 = .13625/.275 = **0.495** (109/220 = 0.49545…).
+- (iv) [7 marks] By enumeration:
+  - P(¬I, C) = Σ_f Σ_a P(¬I)·P(C|¬I)·P(f|¬I)·P(a|C,f) = .25·.5·1·1 = .125.
+    A and F sum out to 1, since A is a barren node.
+  - P(I, C) = .15.
+  - Normalising with α = 1/.275 gives P(I=0|C=1) = **0.455** (5/11). It equals
+    1 − (ii).
+
+A's table is a distractor for every part. Show the full double sum anyway, because the
+question awards marks for the chain rule and marginalisation.
+
+Verified in `tools/verify_sources.py`, section "FINAL EXAM, 20 May 2026".
+
+**Naive Bayes** is examined in the 2026 exam, Q3(a) (10 marks). It is filed under week
+12, because the question sits in the machine-learning section. The notes should link it
+here as conditional independence applied to classification.
 
 ## Verified facts (exact enumeration, tools/verify_sources.py)
 

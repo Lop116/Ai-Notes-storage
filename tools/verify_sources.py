@@ -1021,3 +1021,137 @@ def calls(i, j):   # number of calls edDistRecursive makes on prefixes of length
     return 1 if i == 0 or j == 0 else 1 + calls(i-1, j-1) + calls(i-1, j) + calls(i, j-1)
 print("  Lab 2: recursive edDistRecursive('Shakespeare','shake spear') makes", calls(11, 11), "calls;",
       "the memoised version stores at most", 11 * 11, "results (plus base cases); bottom-up table is 12 x 12 =", 12 * 12, "cells")
+
+# ======================================================================
+# PAST PAPERS: class test 1 (3 Oct 2025) and final exam (20 May 2026)
+# ======================================================================
+print("\n=== CLASS TEST 1, 3 Oct 2025 (AI_test1_25.26.pdf) ===")
+TST = {"A": [("B", 2), ("C", 3), ("D", 4)], "B": [("E", 2), ("F", 3)], "C": [("J", 7)], "D": [("H", 4)],
+       "E": [], "F": [("D", 2)], "G": [], "H": [("G", 3)], "J": [("G", 4)]}
+o, p, c = gs(TST, "A", "G", "bfs"); print("  Q1b(i) BFS (goal test on pop): expanded", " ".join(o), "| path", "-".join(p), "| cost", c)
+# goal test on generation: stop as soon as G is generated
+fr = deque([("A", ["A"])]); seen = {"A"}; exp = []
+while fr:
+    n, pth = fr.popleft(); exp.append(n); hit = None
+    for ch, _ in TST[n]:
+        if ch in seen: continue
+        seen.add(ch); fr.append((ch, pth + [ch]))
+        if ch == "G": hit = pth + [ch]; break
+    if hit: break
+print("  Q1b(i) BFS (goal test on generation): expanded", " ".join(exp), "| path", "-".join(hit))
+HT = {"A": 7, "B": 5, "C": 9, "D": 6, "E": 3, "F": 5, "G": 0, "H": 3, "J": 4}
+print("  Q1b(ii) A*:", best_first(TST, HT, "A", "G", "astar"))
+tct = {n: (ucs(TST, n, "G") or [float("inf")])[0] for n in TST}   # E cannot reach G
+print("  h admissible?", all(HT[n] <= tct[n] for n in HT), "| true costs", tct,
+      "| consistent?", all(HT[n] <= w + HT[m] for n in TST for m, w in TST[n]))
+print("  UCS check:", ucs(TST, "A", "G")[:2])
+cards = {"L": [[1, 3], [2, 6]], "R": [[4, 8], [7, 5]]}
+chance = {k: [F(sum(s), len(s)) for s in v] for k, v in cards.items()}
+mins = {k: min(v) for k, v in chance.items()}
+print("  Q1c expectiminimax: chance", {k: [float(x) for x in v] for k, v in chance.items()},
+      "| MIN", {k: float(v) for k, v in mins.items()}, "| root", float(max(mins.values())), "choose", max(mins, key=mins.get))
+proof("Q2(ii) some student loves Star Wars (S1 = Skolem constant from statement 3)",
+      {1: [(0, ("Student", "x")), (1, ("Loves", "x", "StarTrek")), (1, ("Loves", "x", "StarWars"))],
+       2: [(1, ("Student", "S1"))], 3: [(0, ("Loves", "S1", "StarTrek"))],
+       4: [(0, ("Student", "y")), (0, ("Loves", "y", "StarWars"))]},
+      [(5, 4, 1, 0), (6, 5, 2, 0), (7, 6, 3, 0)])
+# finite-model check of the FOL KB: domain {s1, s2} students + the three movies
+mov = ["ST", "SW", "MX"]; ok = True; nm = 0
+for stud in [("a",), ("a", "b")]:
+    for bits in _prod([0, 1], repeat=3 * len(stud)):
+        L_ = {(s, m): bits[i * 3 + j] for i, s in enumerate(stud) for j, m in enumerate(mov)}
+        kb = all(L_[(s, "ST")] or L_[(s, "SW")] for s in stud) and any(not L_[(s, "ST")] for s in stud) \
+             and all((not L_[(s, "ST")]) or L_[(s, "MX")] for s in stud) and all(any(L_[(s, m)] for m in mov) for s in stud)
+        if kb:
+            nm += 1; ok &= any(L_[(s, "SW")] for s in stud)
+print("  Q2 finite-model check (1-2 students):", nm, "models, alpha true in all?", ok)
+
+print("\n=== FINAL EXAM, 20 May 2026 (AI_25-26.pdf) ===")
+# Q1(a) 8-puzzle A*, h = misplaced tiles; label nodes A, B, C ... in generation order, children left to right
+# using the paper's own level-1 order (blank moves Left, Up, Right; Down last); no move straight back to the parent.
+def pm(s):
+    i = s.index("_"); r, c_ = divmod(i, 3); out = []
+    for nme, dr, dc in [("L", 0, -1), ("U", -1, 0), ("R", 0, 1), ("D", 1, 0)]:
+        rr, cc = r + dr, c_ + dc
+        if 0 <= rr < 3 and 0 <= cc < 3:
+            j = rr * 3 + cc; t = list(s); t[i], t[j] = t[j], t[i]; out.append((nme, "".join(t)))
+    return out
+P8S, P8G = "2831647_5", "1238_4765"
+mp8 = lambda s: sum(1 for a, b in zip(s, P8G) if a != "_" and a != b)
+labels = iter([chr(65 + i) for i in range(26)] + [f"Z{i}" for i in range(100)])
+nxt = next(labels)
+fr = [(mp8(P8S), nxt, 0, P8S, None, [])]; trace = []; kids_of = {}
+while fr:
+    fr.sort(key=lambda x: (x[0], x[1]))   # lowest f, ties to the earlier label
+    f_, lab, gg, s, par, path = fr.pop(0)
+    trace.append(f"{lab}(g{gg}+h{mp8(s)}={f_})")
+    if s == P8G: break
+    kids_of[lab] = []
+    for m, t in pm(s):
+        if t == par: continue
+        l2 = next(labels); kids_of[lab].append(f"{l2}:{m}:{t[:3]}/{t[3:6]}/{t[6:]} f={gg + 1}+{mp8(t)}={gg + 1 + mp8(t)}")
+        fr.append((gg + 1 + mp8(t), l2, gg + 1, t, s, path + [m]))
+print("  Q1a A* expansion order:", " ".join(trace))
+for k, v in kids_of.items(): print(f"    {k} ->", "; ".join(v))
+print("  Q1a solution:", path, "cost", gg, "| tie-free? (frontier f-values at the end)", sorted(x[0] for x in fr))
+qx = [[[4, 13], [[5, 10], 11], 16], [[[1, 8], 9, [6, 12]], 12], [[10, 8, [2, 5, 7]], [7, 4]]]
+show_tut("  Q1b alpha-beta tree", qx)
+print("   note: R.3 returns 10 under alpha-beta only as a bound (<= 10 <= alpha 11); its true minimax value is 7")
+ex_kb = "(imp(r,c) or imp(b,c)) and imp(not (e and a), not imp(r,c)) and (not e) and (not c)"
+print("  Q2b KB |= ¬b?", entails(ex_kb, "not b", "rcbea"), "| KB models:", models(ex_kb, "rcbea"))
+print("  Q2b CNF equivalent?", not valid(f"({ex_kb}) == (((not r) or (not b) or c) and (e or r) and (e or not c) and (a or r) and (a or not c) and (not e) and (not c))", "rcbea"))
+r_, c__, b_, e_, a_ = 1, 2, 3, 4, 5
+pc = {1: [-r_, -b_, c__], 2: [e_, r_], 3: [e_, -c__], 4: [a_, r_], 5: [a_, -c__], 6: [-e_], 7: [-c__], 8: [b_]}
+for n, i, j in [(9, 8, 1), (10, 9, 7), (11, 2, 6), (12, 10, 11)]: pc[n] = pres(pc[i], pc[j])[0]
+names = {1: "r", 2: "c", 3: "b", 4: "e", 5: "a"}
+print("  Q2b resolution:", "; ".join(f"{n}. {sh(pc[n])} (Res {i}&{j})" for n, i, j in [(9, 8, 1), (10, 9, 7), (11, 2, 6), (12, 10, 11)]))
+flu = [("I", [], lambda: .75), ("C", ["I"], lambda i: .2 if i else .5), ("F", ["I"], lambda i: .7 if i else .25),
+       ("A", ["C", "F"], lambda c, f: {(T, T): .3, (T, Fa): .25, (Fa, T): .1, (Fa, Fa): .35}[(c, f)])]
+print("  Q2c (i) P(C) =", round(net_query(flu, {"C": T}), 4), "| (ii) P(I|C) =", round(net_query(flu, {"I": T}, {"C": T}), 4),
+      "| (iii) P(F|C) =", round(net_query(flu, {"F": T}, {"C": T}), 5), "| (iv) P(I=0|C=1) =", round(net_query(flu, {"I": Fa}, {"C": T}), 4))
+print("      exact fractions: P(C) = 11/40 =", F(11, 40), "; P(I|C) =", F(15, 100) / F(11, 40), "; P(¬I|C) =", F(125, 1000) / F(11, 40),
+      "; P(F|C) =", (F(105, 1000) + F(3125, 100000)) / F(11, 40))
+print("      enumeration P(¬I,C) =", round(sum(.25 * .5 * (.25 if f else .75) * (pa if a else 1 - pa)
+      for f in (T, Fa) for a in (T, Fa) for pa in [{T: .3, Fa: .25}[f]]), 6),
+      "| P(I,C) =", round(sum(.75 * .2 * (.7 if f else .3) * (pa if a else 1 - pa) for f in (T, Fa) for a in (T, Fa) for pa in [{T: .3, Fa: .25}[f]]), 6))
+CARS = [("very high", "high", "medium", "high", "no"), ("very high", "medium", "small", "high", "yes"),
+        ("high", "very high", "big", "high", "no"), ("high", "medium", "medium", "medium", "yes"),
+        ("medium", "very high", "small", "low", "no"), ("medium", "very high", "big", "medium", "yes"),
+        ("medium", "high", "medium", "medium", "no"), ("medium", "high", "medium", "high", "yes"),
+        ("low", "very high", "big", "low", "no"), ("low", "very high", "big", "medium", "yes")]
+TESTS = [("very high", "very high", "big", "medium"), ("low", "medium", "small", "high")]
+nvals = [len({r[k] for r in CARS} | {t[k] for t in TESTS}) for k in range(4)]
+for laplace in (0, 1):
+    for t in TESTS:
+        sc = {}; parts = {}
+        for y in ("yes", "no"):
+            rows = [r for r in CARS if r[4] == y]
+            ps = [F(sum(r[k] == t[k] for r in rows) + laplace, len(rows) + laplace * nvals[k]) for k in range(4)]
+            sc[y] = F(len(rows), len(CARS)) * ps[0] * ps[1] * ps[2] * ps[3]; parts[y] = [str(x) for x in ps]
+        print(f"  Q3a NB{' (Laplace)' if laplace else ''} {t}: yes {parts['yes']} -> {float(sc['yes']):.5f} | no {parts['no']} -> {float(sc['no']):.5f}",
+              "=>", max(sc, key=sc.get), f"| P(yes|x) = {float(sc['yes'] / (sc['yes'] + sc['no'])):.3f}")
+ORD = {"low": 1, "medium": 2, "high": 3, "very high": 4, "small": 1, "big": 3}
+for t in TESTS:
+    ham = [(sum(a != b for a, b in zip(r[:4], t)), i + 1, r[4]) for i, r in enumerate(CARS)]
+    eu = [(round(sqrt(sum((ORD[a] - ORD[b]) ** 2 for a, b in zip(r[:4], t))), 3), i + 1, r[4]) for i, r in enumerate(CARS)]
+    mh = [(sum(abs(ORD[a] - ORD[b]) for a, b in zip(r[:4], t)), i + 1, r[4]) for i, r in enumerate(CARS)]
+    near = lambda d: [x for x in sorted(d) if x[0] == min(d)[0]]
+    print(f"  Q3b 1-NN {t}: Hamming nearest {near(ham)} | ordinal Euclidean {near(eu)} | ordinal Manhattan {near(mh)}")
+    print("      Hamming distances by row:", [h for h, _, _ in ham])
+def kmeans_l1(points, cents):
+    it = 0
+    while True:
+        it += 1
+        asg = [min(range(len(cents)), key=lambda k: (abs(p[0] - cents[k][0]) + abs(p[1] - cents[k][1]), k)) for p in points]
+        dists = [[float(abs(p[0] - c[0]) + abs(p[1] - c[1])) for c in cents] for p in points]
+        new = [tuple(F(sum(x), len(x)) for x in zip(*[p for p, a in zip(points, asg) if a == k])) for k in range(len(cents))]
+        print(f"    iteration {it}: distances {dists} -> clusters", [[p for p, a in zip(points, asg) if a == k] for k in range(len(cents))],
+              "-> new centres", [tuple(float(v) for v in c) for c in new])
+        if new == [tuple(F(v) for v in c) for c in cents]: return it
+        cents = new
+print("  Q3c k-means (Manhattan, mean centres):")
+kmeans_l1([(1, 1), (1, 2), (2, 1), (2, 2), (4, 4), (5, 5), (9, 9), (10, 9)], [(1, 1), (5, 5), (9, 9)])
+TP, FP = 45, 90 - 45; TN = 395; FN = 410 - 395
+assert TP + FN == 60 and TN + FP == 440 and TP + FP + TN + FN == 500
+print(f"  Q4b TP={TP} FP={FP} TN={TN} FN={FN} | precision {TP / (TP + FP)} recall {TP / (TP + FN)}",
+      f"| accuracy {(TP + TN) / 500} F1 {2 * TP / (2 * TP + FP + FN):.3f} specificity {TN / (TN + FP):.4f}")

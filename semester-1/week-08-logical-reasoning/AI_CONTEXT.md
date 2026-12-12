@@ -3,7 +3,7 @@ week: 8
 semester: 1
 topic: Resolution and theorem proving, Rule-based Expert Systems
 coverage: partial
-sources: ["Orion: Logic Ch03 Inference Rules", "Orion: Logic Ch04 Truth Trees", "Lecture slides: AI_logic.pdf (B Durgahee 2025, 'Week 6', inference half)", "Lecture slides: AI_logic_II_m.pdf (B Durgahee 2025, 'Week 7: First Order Logic', inference half)", "Image: Rules of inference table (Calcworkshop, user-supplied screenshot)", "Image: AIMA Figure 7.11 standard logical equivalences (CNF laws; detail in week 7)", "Tutorial: Tutorial4.pdf ('Tutorial 4: Propositional Logic', 3 pp), Q3.2, Q5-Q10", "Tutorial: Tutorial5.pdf ('Tutorial 5: First Order Logic (FOL)', 2 pp), resolution", "Lab: Lab6_propLogic.pdf ('Lab6 - Propositional Logic', 3 pp; harry.py, logic.py, model checking, Clue)", "Class notebook: Artificial_Intelligence__260922_100935.pdf (291 pp: the lecturer's decks for weeks 1-6 with the user's handwritten class annotations, Tutorial 1, Tutorial 1a and a minimax tutorial), pp. 229-291 (logic deck; almost no annotations)"]
+sources: ["Orion: Logic Ch03 Inference Rules", "Orion: Logic Ch04 Truth Trees", "Lecture slides: AI_logic.pdf (B Durgahee 2025, 'Week 6', inference half)", "Lecture slides: AI_logic_II_m.pdf (B Durgahee 2025, 'Week 7: First Order Logic', inference half)", "Image: Rules of inference table (Calcworkshop, user-supplied screenshot)", "Image: AIMA Figure 7.11 standard logical equivalences (CNF laws; detail in week 7)", "Tutorial: Tutorial4.pdf ('Tutorial 4: Propositional Logic', 3 pp), Q3.2, Q5-Q10", "Tutorial: Tutorial5.pdf ('Tutorial 5: First Order Logic (FOL)', 2 pp), resolution", "Lab: Lab6_propLogic.pdf ('Lab6 - Propositional Logic', 3 pp; harry.py, logic.py, model checking, Clue)", "Class notebook: Artificial_Intelligence__260922_100935.pdf (291 pp: the lecturer's decks for weeks 1-6 with the user's handwritten class annotations, Tutorial 1, Tutorial 1a and a minimax tutorial), pp. 229-291 (logic deck; almost no annotations)", "Past paper: AI_test1_25.26.pdf (class test, semester 1, 3 Oct 2025, 1 hour, 40 marks), Q2(ii)", "Past paper: AI_25-26.pdf (final exam, 20 May 2026, 3 hours, 100 marks), Q2(b)"]
 readings: ["AIMA Ch 8.1-8.3", "AIMA Ch 9.1, 9.2, 9.4, 9.5"]
 last_reviewed: 2026-12-12
 ---
@@ -268,6 +268,64 @@ Calcworkshop table):
   - Model checking then entails **scarlet, knife, library**. All other symbols are
     entailed false.
 
+### Past paper: class test 3 Oct 2025, Q2(ii) FOL proof [10 marks]
+
+Prove that some student loves Star Wars, α = ∃x Student(x) ∧ Loves(x, StarWars). The
+translations are in week 7.
+
+**CNF.** Skolemise 3 with a constant S1 and 5 with a function F(x):
+- 1a-c: SciFi(StarTrek), SciFi(StarWars), SciFi(Matrix).
+- 2: ¬Student(x) ∨ Loves(x, StarTrek) ∨ Loves(x, StarWars).
+- 3a: Student(S1).
+- 3b: ¬Loves(S1, StarTrek).
+- 4: ¬Student(x) ∨ ¬Loves(x, StarTrek) ∨ Loves(x, Matrix).
+- 5a: ¬Student(x) ∨ SciFi(F(x)).
+- 5b: ¬Student(x) ∨ Loves(x, F(x)).
+- 6 (negated goal): ¬Student(y) ∨ ¬Loves(y, StarWars).
+
+**Resolution.**
+- 7. ¬Student(x) ∨ Loves(x, StarTrek): Res 6 & 2 {y/x}.
+- 8. Loves(S1, StarTrek): Res 7 & 3a {x/S1}.
+- 9. □: Res 8 & 3b.
+
+Statements 1, 4 and 5 are distractors.
+
+An equivalent natural-deduction proof:
+1. Existential instantiation on 3 gives Student(S1) ∧ ¬Loves(S1, StarTrek).
+2. Universal instantiation on 2 with S1, then Modus Ponens, gives
+   Loves(S1, StarTrek) ∨ Loves(S1, StarWars).
+3. Disjunctive syllogism gives Loves(S1, StarWars).
+4. Existential generalisation gives α.
+
+The proof was replayed with the lecture's unify/resolve code. A finite-model check (14
+models with 1-2 students) found α true in every model.
+
+### Past paper: final exam 20 May 2026, Q2(b) propositional resolution [6 marks]
+
+KB = ((r→c) ∨ (b→c)) ∧ (¬(e∧a) → ¬(r→c)) ∧ (¬e ∧ ¬c). Query α = ¬b.
+
+**CNF.**
+- 1: ¬r ∨ ¬b ∨ c. The two implications merge, since c appears in both.
+- 2: e ∨ r.
+- 3: e ∨ ¬c.
+- 4: a ∨ r.
+- 5: a ∨ ¬c.
+  (2-5 come from (e∧a) ∨ (r∧¬c), distributed.)
+- 6: ¬e.
+- 7: ¬c.
+- 8 (negated query): b.
+
+**Resolution.**
+- 9. ¬r ∨ c: Res 8 & 1.
+- 10. ¬r: Res 9 & 7.
+- 11. r: Res 2 & 6.
+- 12. □: Res 10 & 11.
+
+So **KB ⊨ ¬b**. The KB has exactly 2 models, both with r = T, b = F, c = F, e = F; a is
+free. The CNF was checked equivalent to the KB by truth table.
+
+Verified in `tools/verify_sources.py`, sections "CLASS TEST 1, 3 Oct 2025" and "FINAL EXAM, 20 May 2026".
+
 ## Verified facts (truth tables, tools/verify_sources.py)
 
 **Lab 6** (section "LAB 6"):
@@ -400,6 +458,10 @@ truth tables:
    explicitly.
 
 ## Exam conventions and pitfalls
+
+- **Past papers**: a 10-mark FOL resolution proof was in the 2025 class test, and a 6-mark
+  propositional resolution proof was in the 2026 exam. Both expect CNF conversion first,
+  the negated query added, then numbered "Res i & j" steps to □.
 
 - One rule per line, citing the rule and the line numbers.
 - Take conjunctions apart first (Simp.).

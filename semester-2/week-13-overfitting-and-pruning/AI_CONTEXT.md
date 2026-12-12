@@ -3,7 +3,7 @@ week: 13
 semester: 2
 topic: Supervised Learning: Overfitting and Pruning
 coverage: partial
-sources: ["Orion: Artificial Intelligence Ch02 Decision Trees (sections 'What ID3 does not do' and 'What else C4.5 adds')"]
+sources: ["Orion: Artificial Intelligence Ch02 Decision Trees (sections 'What ID3 does not do' and 'What else C4.5 adds')", "Past paper: AI_25-26.pdf (final exam, 20 May 2026, 3 hours, 100 marks), Q4(d)"]
 readings: []
 last_reviewed: 2026-12-12
 ---
@@ -41,6 +41,17 @@ Most of this week has to be written fresh.
   maximum gain while learning nothing, which is itself an overfitting example.
 - **ID3 vs C4.5 trees for the loan table**: both have 3 decision nodes and 7 leaves, and
   both fit all 10 rows. Accuracy on the training data cannot separate them.
+
+### Past paper: final exam 20 May 2026, Q4(d) [1 + 2 marks]
+
+"99% training accuracy but only 60% validation accuracy."
+
+(i) The phenomenon is **overfitting**: high variance.
+
+(ii) The model has memorised the training data, noise included, so it does not
+generalise. Deployed on new data, it will perform near the validation figure or worse,
+not 99%. Remedies: more data, regularisation, pruning, early stopping, a simpler model,
+cross-validation.
 
 ## Verified facts
 

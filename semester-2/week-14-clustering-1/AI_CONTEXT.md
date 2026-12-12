@@ -3,7 +3,7 @@ week: 14
 semester: 2
 topic: Unsupervised Learning: Clustering (part 1, concept and K-means)
 coverage: covered
-sources: ["Orion: Artificial Intelligence Ch01 K-Means Clustering"]
+sources: ["Orion: Artificial Intelligence Ch01 K-Means Clustering", "Past paper: AI_25-26.pdf (final exam, 20 May 2026, 3 hours, 100 marks), Q3(c)"]
 readings: []
 last_reviewed: 2026-12-12
 ---
@@ -60,6 +60,28 @@ algorithm always stops.
 - k is a choice, not a discovery (the elbow method; SSE = 0 when k = n).
 - k-means++ spreads out the initial centroids.
 - The lecture's 1D slide stops at iteration 3, which is **not** converged.
+
+### Past paper: final exam 20 May 2026, Q3(c) k-means with Manhattan distance [9 marks]
+
+Points: (1,1), (1,2), (2,1), (2,2), (4,4), (5,5), (9,9), (10,9). k = 3. Seeds: (1,1),
+(5,5), (9,9).
+
+**Iteration 1.** Manhattan distances to the three seeds:
+- (1,1) 0/8/16; (1,2) 1/7/15; (2,1) 1/7/15; (2,2) 2/6/14.
+- (4,4) 6/2/10; (5,5) 8/0/8.
+- (9,9) 16/8/0; (10,9) 17/9/1.
+
+Clusters: {(1,1), (1,2), (2,1), (2,2)}, {(4,4), (5,5)}, {(9,9), (10,9)}.
+New centres: **(1.5,1.5), (4.5,4.5), (9.5,9)**.
+
+**Iteration 2.** No point changes cluster, so the algorithm has converged after 2
+iterations.
+
+The median (k-medians) update gives the same centres here. Explain the algorithm in
+steps: choose k and the seeds; assign each point to the nearest centre; recompute each
+centre as its cluster's mean; repeat until no assignment changes.
+
+Verified in `tools/verify_sources.py`, section "FINAL EXAM, 20 May 2026".
 
 ## Verified facts (exact arithmetic, tools/verify_sources.py)
 

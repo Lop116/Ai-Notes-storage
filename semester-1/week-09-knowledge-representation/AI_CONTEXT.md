@@ -3,7 +3,7 @@ week: 9
 semester: 1
 topic: Representation models and Semantic Networks
 coverage: partial
-sources: ["Lecture slides: AI_knowledge_represntation.pdf (B Durgahee 2025, 'Week 8: Knowledge Representation & AI Approaches', 38 pp)", "Tutorial: Tutorial6.pdf ('Tutorial: Knowledge Representation', 1 p, semantic nets and frames)"]
+sources: ["Lecture slides: AI_knowledge_represntation.pdf (B Durgahee 2025, 'Week 8: Knowledge Representation & AI Approaches', 38 pp)", "Tutorial: Tutorial6.pdf ('Tutorial: Knowledge Representation', 1 p, semantic nets and frames)", "Past paper: AI_25-26.pdf (final exam, 20 May 2026, 3 hours, 100 marks), Q2(a)"]
 readings: ["AIMA Ch 12.1, 12.2, 12.3, 12.5, 12.6"]
 last_reviewed: 2026-12-12
 ---
@@ -200,6 +200,36 @@ brackets):
 - Exceptions: C637SRK's sunroof = no **overrides** Golf's sunroof = yes. TDi's fuel = diesel
   narrows Car's petrol-or-diesel.
 
+### Past paper: final exam 20 May 2026, Q2(a) semantic network [7 marks]
+
+"A bird and an insect form part of living-being. However, insects are a subset of
+invertebrates. An ant, a fly and a dragonfly are insects. A bird and an ant can build a
+nest. A fly and a dragonfly are flying insects with wings. All apterygotes are insects and
+a silverfish is a wingless apterygote."
+
+The paper says: "Use ako (a kind of) and is_a (IS) for different types of relationships."
+This is the lecture convention: **ako** links class to class, **is_a** links an individual
+to its class.
+
+Model answer:
+- **Class links (ako)**:
+  - Bird ako LivingBeing; Insect ako LivingBeing; Insect ako Invertebrate.
+  - FlyingInsect ako Insect; Apterygote ako Insect.
+- **Individual links (is_a)**:
+  - Ant is_a Insect.
+  - Fly is_a FlyingInsect; Dragonfly is_a FlyingInsect.
+  - Silverfish is_a Apterygote.
+- **Properties**:
+  - Bird —can_build→ Nest; Ant —can_build→ Nest.
+  - FlyingInsect —has→ Wings; FlyingInsect —can→ Fly.
+  - Apterygote —has_wings→ no. Silverfish inherits this.
+
+Ant, fly, dragonfly and silverfish can also be drawn as subclasses (ako), because they
+are species. The question wants **both** link types, so state the reading.
+
+Inheritance path for the silverfish: Silverfish → Apterygote → Insect → Invertebrate and
+LivingBeing. It inherits "no wings" from Apterygote, not "has wings" from FlyingInsect.
+
 ## Verified facts
 
 There are no numeric examples. The logical readings of the semantic-net slides were checked
@@ -252,6 +282,9 @@ by hand and are standard:
    the net and frame forms; the logic and production-rule forms are still missing.
 
 ## Exam conventions and pitfalls
+
+- **Past paper**: the 2026 exam asked for a 7-mark semantic net and required both ako and
+  is_a. Label every arc, and keep class nodes and individual nodes visibly distinct.
 
 - In semantic nets, use is_a for instance → class and ako for class → class (lecture
   naming), or instance and isa (tutorial naming). Draw class nodes and instance nodes

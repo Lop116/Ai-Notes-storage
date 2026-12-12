@@ -3,7 +3,7 @@ week: 5
 semester: 1
 topic: Adversarial Search, Pruning (minimax, alpha-beta)
 coverage: covered
-sources: ["Orion: Artificial Intelligence Ch03 Minimax", "Lecture slides: AI_Search_III.pdf (B Durgahee 2025, 'Week 4 & 5: AI Search: Adversarial Search', 45 pp)", "Lab: LabMiniMax-TicTacToe.pdf (UoM DICT 'Labsheet 5: Tic Tac Toe - Minimax and Alpha-beta pruning', 5 pp)", "Tutorial: Tutorial1.pdf ('TUTORIAL 1: Search Problem Formulation, SEARCH STRATEGIES', 4 pp), Q4.7-8", "Tutorial: Tutorial3.pdf ('TUTORIAL 3: Expectimax', 2 pp, dice game)", "Tutorial: minimax tutorial (in the class notebook, pp. 186-187; two questions, untitled)", "Class notebook: Artificial_Intelligence__260922_100935.pdf (291 pp: the lecturer's decks for weeks 1-6 with the user's handwritten class annotations, Tutorial 1, Tutorial 1a and a minimax tutorial), pp. 138-182", "Handwritten notes: Ai_261010_213442.pdf (10 pp, the user's own week-1 summary plus one alpha-beta tree), p. 9 alpha-beta tree"]
+sources: ["Orion: Artificial Intelligence Ch03 Minimax", "Lecture slides: AI_Search_III.pdf (B Durgahee 2025, 'Week 4 & 5: AI Search: Adversarial Search', 45 pp)", "Lab: LabMiniMax-TicTacToe.pdf (UoM DICT 'Labsheet 5: Tic Tac Toe - Minimax and Alpha-beta pruning', 5 pp)", "Tutorial: Tutorial1.pdf ('TUTORIAL 1: Search Problem Formulation, SEARCH STRATEGIES', 4 pp), Q4.7-8", "Tutorial: Tutorial3.pdf ('TUTORIAL 3: Expectimax', 2 pp, dice game)", "Tutorial: minimax tutorial (in the class notebook, pp. 186-187; two questions, untitled)", "Class notebook: Artificial_Intelligence__260922_100935.pdf (291 pp: the lecturer's decks for weeks 1-6 with the user's handwritten class annotations, Tutorial 1, Tutorial 1a and a minimax tutorial), pp. 138-182", "Handwritten notes: Ai_261010_213442.pdf (10 pp, the user's own week-1 summary plus one alpha-beta tree), p. 9 alpha-beta tree", "Past paper: AI_test1_25.26.pdf (class test, semester 1, 3 Oct 2025, 1 hour, 40 marks), Q1(c)", "Past paper: AI_25-26.pdf (final exam, 20 May 2026, 3 hours, 100 marks), Q1(b)"]
 readings: ["AIMA Ch 5.1-5.3"]
 last_reviewed: 2026-12-12
 ---
@@ -217,6 +217,46 @@ nodes, each over two MAX nodes, leaves [4 6][7 9] | [1 2][0 1] | [8 1][9 2].
 - The user's answers: MIN values 6, 2 and 8; root 8; pruned the 9 and the whole MAX(0, 1)
   subtree.
 
+### Past paper: class test 3 Oct 2025, Q1(c) expectiminimax [6 marks]
+
+Eight cards are laid in 4 stacks of 2. MAX picks the left or right pair of stacks, then
+MIN picks a stack within that pair, then the top card is revealed: a chance node with
+equal probabilities. The leaf pairs, left to right, are (1, 3), (2, 6), (4, 8), (7, 5).
+
+- Chance nodes: 2, 4, 6, 6.
+- MIN nodes: min(2, 4) = 2 and min(6, 6) = 6.
+- Root MAX: **6, choose R**.
+
+### Past paper: final exam 20 May 2026, Q1(b) alpha-beta [10 marks]
+
+The tree has mixed depths: root MAX, three MIN children, leaves at several levels. As a
+nested list:
+[[[4,13],[[5,10],11],16],[[[1,8],9,[6,12]],12],[[10,8,[2,5,7]],[7,4]]]
+
+This is a variant of the minimax tutorial's Q1. The paper asks for the final α and β at
+the root and at every explored node, plus a mark at each pruned branch.
+
+**Left MIN node** (searched with α = −∞, β = +∞):
+- MAX(4, 13) = 13, so β = 13.
+- Next MAX node: its MIN child MIN(5, 10) = 5. Then leaf 11, so this MAX = 11 and β = 11.
+- Leaf 16 does not lower it. **Left MIN = 11**, and the root's α = 11.
+
+**Middle MIN node** (α = 11):
+- Its MAX child: MIN(1, ·) gets 1 ≤ 11, so leaf 8 is cut. Leaf 9 gives v = 9.
+  MIN(6, ·) gets 6 ≤ 11, so leaf 12 is cut. This MAX = 9.
+- The MIN node now has v = 9 ≤ α = 11, so its leaf 12 is cut. **Middle MIN ≤ 9.**
+
+**Right MIN node** (α = 11):
+- Its MAX child: leaves 10 and 8, then MIN(2, ·) gets 2 ≤ 11, so 5 and 7 are cut.
+  This MAX = 10.
+- The MIN node has v = 10 ≤ 11, so the whole MAX(7, 4) subtree is cut. Its true value is
+  7, but alpha-beta only proves ≤ 10.
+
+**Root = 11 (α = 11, β = +∞), move: left.** 12 of 19 leaves are read and 6 cuts are
+made.
+
+Verified in `tools/verify_sources.py`, section "FINAL EXAM, 20 May 2026".
+
 ## Verified facts (recomputed by tools/verify_sources.py)
 
 **Minimax tutorial** (section "MINIMAX TUTORIAL"):
@@ -383,6 +423,11 @@ ends with the bound "≥ 9", and its true value is 9 in the lecture tree and 20 
   (dice), still without MIN nodes.
 
 ## Exam conventions and pitfalls
+
+- **Past papers**: both the 2025 class test (expectiminimax, 6 marks) and the 2026 exam
+  (alpha-beta, 10 marks) examine this week. The exam tree reuses the tutorial Q1 shape, so
+  the tutorial trees are good drills. Write α/β at every explored node and mark each cut
+  at the top of the pruned branch.
 
 - Write the alternation (MAX, MIN, MAX) down the margin first, and check who moves at the
   root (see Q4).
