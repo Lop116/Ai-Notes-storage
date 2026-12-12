@@ -3,7 +3,7 @@ week: 5
 semester: 1
 topic: Adversarial Search, Pruning (minimax, alpha-beta)
 coverage: covered
-sources: ["Orion: Artificial Intelligence Ch03 Minimax", "Lecture slides: AI_Search_III.pdf (B Durgahee 2025, 'Week 4 & 5: AI Search: Adversarial Search', 45 pp)"]
+sources: ["Orion: Artificial Intelligence Ch03 Minimax", "Lecture slides: AI_Search_III.pdf (B Durgahee 2025, 'Week 4 & 5: AI Search: Adversarial Search', 45 pp)", "Lab: LabMiniMax-TicTacToe.pdf (UoM DICT 'Labsheet 5: Tic Tac Toe - Minimax and Alpha-beta pruning', 5 pp)"]
 readings: ["AIMA Ch 5.1-5.3"]
 last_reviewed: 2026-12-12
 ---
@@ -27,9 +27,12 @@ lecturer's deck (AI_Search_III, "Week 4 & 5") adds:
 - expectimax and expectiminimax with probability basics.
 
 All minimax, alpha-beta and expectimax values from both sources were recomputed and
-match. The gaps are the
-implementation and practical side: Python code for Connect-4 or tic-tac-toe, and writing a
-heuristic evaluation function.
+match.
+
+Labsheet 5 (tic-tac-toe in Python) gives the implementation side. It supplies a full
+minimax game and asks the student to add alpha-beta. A corrected, tested reference
+solution is in this folder: `lab5_tictactoe_alphabeta.py`. The remaining gaps are writing a
+heuristic evaluation function for a cut-off search, and Connect-4.
 
 ## Syllabus requirements vs coverage
 
@@ -39,8 +42,10 @@ heuristic evaluation function.
 - [partial] Use heuristic evaluation at a cut-off depth for games with large state spaces.
   The source explains this briefly (depth limit, material-count example, horizon effect,
   quiescence, iterative deepening) but has no worked example.
-- [missing] Implementation through code. The catalogue says "evidence of demonstrating
-  through implementation of an adversarial game".
+- [covered] Implementation through code. The catalogue says "evidence of demonstrating
+  through implementation of an adversarial game". Labsheet 5 is that exercise (tic-tac-toe,
+  minimax, then alpha-beta). See `lab5_tictactoe_alphabeta.py` in this folder; run it with
+  `python3 lab5_tictactoe_alphabeta.py test`.
 
 ## Source material received
 
@@ -143,7 +148,60 @@ heuristic evaluation function.
 - **Applications**: chess engines and Deep Blue (1997), GANs, adversarial robustness, and
   von Neumann's minimax theorem (1928).
 
+**Labsheet 5: Tic Tac Toe, Minimax and Alpha-beta pruning (practical):**
+1. **Evaluation function** (whole tree searched down to the leaves): −1 if the player
+   seeking the minimum wins, 0 for a tie, +1 if the player seeking the maximum wins.
+2. **Roles**: X is the human and the **MIN** player, and **X always plays first**. O is the AI
+   and the **MAX** player. So the AI moves second.
+3. **Code** (`import time`; `class Game`):
+   - `initialize_game` makes a 3×3 board of '.';
+   - `draw_board`;
+   - `is_valid(px, py)` checks the bounds and that the square is empty;
+   - `is_end()` returns 'X' or 'O' for a win (columns, rows, both diagonals), '.' for a tie
+     (full board), and None if the game is still running;
+   - `max()` starts at maxv = −2 and `min()` at minv = 2 ("worse than the worst case").
+     Each returns a tuple (value, x, y): it tries every empty square in row-major order,
+     recurses into the other function, keeps a strictly better value, then resets the
+     square to '.';
+   - `play()` loops: it draws the board and checks is_end. On X's turn it times
+     `self.min()` and prints "Evaluation time" and "Recommended move: X = …, Y = …", then
+     reads the human's coordinates. On O's turn it plays the move from `self.max()`.
+4. **Tasks**:
+   - run the game a number of times: "What do you notice?";
+   - look at the evaluation times;
+   - modify min() and max() for alpha-beta (alpha = the best option already explored for
+     Max, beta = the best for Min), then modify play() to use them;
+   - "Do we have any changes in terms of time taken for finding optimal solutions?"
+
 ## Verified facts (recomputed by tools/verify_sources.py)
+
+**Labsheet 5** (`lab5_tictactoe_alphabeta.py test`, also called from the "LAB 5" section of
+verify_sources.py). A node is one call to max()/min():
+
+| Position | Minimax nodes | Alpha-beta nodes | Value and move |
+|---|---|---|---|
+| Empty board, X (MIN) to move: the first "Recommended move" | **549,946** | **18,297** (about 30× fewer) | **0 (draw)**; recommends (0, 0), the first of the tied moves |
+| AI's reply after X opens in a corner, e.g. (0, 0) | 59,705 | 2,338 | 0; O plays the centre (1, 1) |
+| AI's reply after X opens in the centre (1, 1) | 55,505 | 2,316 | 0; O plays a corner (0, 0) |
+| AI's reply after X opens on an edge, e.g. (0, 1) | 63,905 | 2,869 | 0; O plays (0, 0) |
+
+- 549,946 is the size of the complete tic-tac-toe game tree, counting the root. It is a
+  well-known figure.
+- On that machine, minimax took about 0.9 s and alpha-beta about 0.03-0.04 s from the
+  empty board. Times vary by machine; the node counts do not.
+- Alpha-beta returned **the same value and the same move as minimax on all 4,520 reachable
+  non-terminal positions**. Pruning never changes the decision.
+- Every possible X strategy was played against the AI: the results were only ties and O
+  wins. **The AI never loses.** Perfect play from both sides is a draw.
+- **Expected answers to the lab questions:**
+  - "What do you notice?": you can never beat the AI. At best it is a tie, and any slip by
+    the human is punished. The first evaluation, on the empty board, is noticeably slow,
+    then later moves are fast because the remaining tree shrinks.
+  - "Any change in time?": alpha-beta finds the same optimal move with far fewer nodes:
+    about 30× fewer from the empty board and 13-26× fewer for the AI’s first reply. The
+    gain is largest early in the game.
+
+
 
 **Lecture checks** (section "LECTURE: Search III"):
 
@@ -208,6 +266,19 @@ The best-case formula for Q6 (b = 2, d = 4) gives 2² + 2² − 1 = 7, which mat
 - **Minimax pseudocode** names both the minimax and the alpha-beta function "minimax".
   Call the second one alphabeta in notes to avoid confusion.
 
+**Labsheet 5 code (do NOT paste as printed):**
+- **Broken indentation.** From the page break inside `is_valid` onwards, the method bodies
+  and the definitions `is_end`, `max`, `min` and `play` are printed at module level (e.g.
+  `def is_end(self):` in column 0, with inconsistent 3- and 4-space indents). Pasted as
+  printed, Python raises an IndentationError or AttributeError: Game has no is_end.
+  Everything from `is_valid`'s body down to the end of `play` must be indented one level
+  inside `class Game`. `g = Game(); g.play()` stays at module level.
+- **Leftover line.** In play(), `(qx, qy) = (px, py)` after the input does nothing. It is
+  harmless.
+- **Comments.** The comments in min() say "−1 win, 1 loss" from X's point of view, while
+  max() says "−1 loss, 1 win" from O's. Both are right, but say clearly in notes that the
+  numbers are always from MAX's (O's) point of view.
+
 **Orion page:** none found. A naming note: the source letters nodes A to G. The worked example's node E
 ends with the bound "≥ 9", and its true value is 9 in the lecture tree and 20 in Q8.
 
@@ -215,9 +286,10 @@ ends with the bound "≥ 9", and its true value is 9 in the lecture tree and 20 
 
 - A worked depth-limited example with an evaluation function, for example a Connect-4 or
   tic-tac-toe heuristic (count of open lines).
-- Python implementation: minimax and alpha-beta for tic-tac-toe, and ideally Connect-4. The
-  catalogue expects implementation, and assignment 1 (due week 10) is likely to involve
-  something like it.
+- Tic-tac-toe implementation: now filled by Labsheet 5 and the reference solution. Still
+  missing: Connect-4, which is too big to search to the end, so it needs a depth limit and an
+  evaluation function. The catalogue names Connect-4, and assignment 1 (due week 10) may
+  involve something like it.
 - The "best case" of alpha-beta (about b^(m/2), i.e. doubling the searchable depth) is
   asked on the slide but not answered.
 - A worked expectiminimax example with min nodes. The slides give only the backgammon
@@ -241,5 +313,11 @@ ends with the bound "≥ 9", and its true value is 9 in the lecture tree and 20 
 Lead with the lecturer's deck. Use the 3/12/8 tree for minimax and alpha-beta, then the
 three exercises (3-level, Exercise 1 and 2, and the large 27-leaf exercise with full
 α and β annotations), generalised minimax, then expectimax. Use the Orion questions as the
-practice bank. Use the lecture tree's numbers exactly. Add a code section (Python minimax
-and alpha-beta), since that is the gap the catalogue cares about. Cite AIMA 5.1-5.3.
+practice bank. Use the lecture tree's numbers exactly. Add a code section built from Labsheet 5:
+- show the lab's max()/min() in correct indentation;
+- show the alpha-beta versions from `lab5_tictactoe_alphabeta.py`: the `maxv >= beta` and
+  `minv <= alpha` cut tests, and undoing the move before returning early;
+- give the node-count table (549,946 vs 18,297) as the answer to the lab's "what do you
+  notice" questions.
+
+Keep the lab's conventions: X = MIN = human, moves first; O = MAX = AI. Cite AIMA 5.1-5.3.

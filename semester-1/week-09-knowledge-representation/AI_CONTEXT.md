@@ -3,7 +3,7 @@ week: 9
 semester: 1
 topic: Representation models and Semantic Networks
 coverage: partial
-sources: ["Lecture slides: AI_knowledge_represntation.pdf (B Durgahee 2025, 'Week 8: Knowledge Representation & AI Approaches', 38 pp)"]
+sources: ["Lecture slides: AI_knowledge_represntation.pdf (B Durgahee 2025, 'Week 8: Knowledge Representation & AI Approaches', 38 pp)", "Tutorial: Tutorial6.pdf ('Tutorial: Knowledge Representation', 1 p, semantic nets and frames)"]
 readings: ["AIMA Ch 12.1, 12.2, 12.3, 12.5, 12.6"]
 last_reviewed: 2026-12-12
 ---
@@ -26,7 +26,17 @@ The last third of the deck moves on to an ML overview: the supervised pipeline, 
 and evaluation (accuracy, the confusion matrix, sensitivity and specificity, precision,
 recall and F-measure). That part is recorded in week 17.
 
-The deck is descriptive and contains no numbers to verify. Gaps: production rules in
+The deck is descriptive and contains no numbers to verify.
+
+**Tutorial 6** ("Tutorial: Knowledge Representation") is the practice exercise for this week:
+- the aorta/artery/vein net and frames;
+- the Car/VW/Golf/TDi/C637SRK net and frames, with a demon.
+
+Model answers are written up below. Watch the relation names: the tutorial uses
+instance/isa/haspart, where isa means subclass. The lecture uses is_a for an instance and
+ako for a subclass.
+
+Gaps: production rules in
 detail, the CBR cycle, description logics and default reasoning, and a strengths and
 weaknesses comparison table.
 
@@ -37,8 +47,9 @@ weaknesses comparison table.
     inferential efficiency, acquisitional efficiency), and short notes on when to use frames
     vs semantic nets.
   - Missing: a direct comparison table.
-- [partial] Apply knowledge representation techniques in problem solving. There are worked
-  diagrams (Tom the cat, the birds/vet/owners net and its frames) but no exercise.
+- [covered] Apply knowledge representation techniques in problem solving.
+  - The lecture gives worked diagrams (Tom the cat, the birds/vet/owners net and its frames).
+  - Tutorial 6 gives two exercises (blood vessels; cars), with model answers below.
 - [covered] Explain the difference between rule-based, case-based and model-based reasoning.
   - A three-column comparison.
   - Rule-based systems: the KB (rules + facts) and an inference engine that matches facts
@@ -127,6 +138,68 @@ weaknesses comparison table.
     - Model-based: reasoning with an understandable model that has intuitive semantics.
 12. **ML overview and evaluation**: see week 17.
 
+**Tutorial6.pdf: "Tutorial: Knowledge Representation" (Question 1):**
+
+- **(a)** Represent as (1) a semantic network and (2) a set of frames: "The aorta is a
+  particular kind of artery which has a diameter of 2.5 cm. An artery is a kind of blood
+  vessel. An artery always has a muscular wall, and generally has a diameter of 0.4 cm. A
+  vein is a kind of blood vessel, but has a fibrous wall. Blood vessels all have tubular
+  form and contain blood."
+- **(b)** Construct a semantic net for:
+  - Cars have 4 wheels, are moved by an engine and run on fuel (petrol or diesel).
+  - VW is a particular type of car, manufactured in Germany.
+  - Golf is a particular type of VW, which has a sunroof top.
+  - TDi is a particular type of Golf, which runs on diesel. A TDi has 4 cylinders and an
+    engine capacity of 1.8 litres.
+  - "My car, called C637SRK, is a Golf TDi. It hasn't got a sunroof."
+  - A car's cylinder size is the total engine capacity divided by the number of cylinders.
+- **(b)(i)** "You may use these common semantic relations: instance, isa and haspart."
+- **(b)(ii)** "Draw the frames for Car, C637SRK and the demon, CalculateSize(frame1,
+  frame2) to calculate a car's cylinder size." Note: specify all your assumptions clearly.
+
+**Model answer, (a) blood vessels** (tutorial relation names; the lecture's names in
+brackets):
+- Net:
+  - Aorta —isa (ako)→ Artery; Artery —isa (ako)→ BloodVessel; Vein —isa (ako)→ BloodVessel.
+  - BloodVessel —form→ tubular; BloodVessel —contains→ blood.
+  - Artery —wall→ muscular; Artery —diameter→ 0.4 cm (default).
+  - Aorta —diameter→ 2.5 cm.
+  - Vein —wall→ fibrous.
+- Frames:
+  - BloodVessel { form: tubular; contains: blood }
+  - Artery { isa: BloodVessel; wall: muscular; diameter: 0.4 cm (default) }
+  - Aorta { isa: Artery; diameter: 2.5 cm }
+  - Vein { isa: BloodVessel; wall: fibrous }
+- Points the question is testing:
+  - "always" (wall) is a strict property, while "generally" (diameter) is a **default**.
+    The aorta's 2.5 cm **overrides** the inherited 0.4 cm default: an exception.
+  - The aorta still inherits wall = muscular from Artery, and form and contents from
+    BloodVessel.
+  - "a particular kind of artery" reads as a subclass (isa). Treating Aorta as an instance
+    is also defensible, since there is one aorta per body. State whichever you assume.
+
+**Model answer, (b) cars:**
+- Net:
+  - VW —isa→ Car; Golf —isa→ VW; TDi —isa→ Golf; C637SRK —instance→ TDi.
+  - Car —haspart→ Wheel (number 4); Car —haspart→ Engine (Car "is moved by" Engine).
+  - Car —fuel→ {petrol, diesel}.
+  - VW —manufactured_in→ Germany.
+  - Golf —sunroof→ yes.
+  - TDi —fuel→ diesel; TDi —cylinders→ 4; TDi —engine_capacity→ 1.8 L.
+  - C637SRK —sunroof→ no.
+- Frames:
+  - Car { wheels: 4; moved_by: engine; fuel: petrol or diesel; cylinder_size: if-needed →
+    CalculateSize }
+  - C637SRK { instance: TDi; sunroof: no }. Inherited: fuel diesel (TDi), cylinders 4,
+    engine capacity 1.8 L, manufactured in Germany (VW), wheels 4 (Car).
+- **Demon** CalculateSize(frame1, frame2): an if-needed procedure attached to the
+  cylinder_size slot. It returns engine_capacity / cylinders, looking each value up by
+  inheritance. Assumption to state: frame1 is the car asked about (C637SRK) and frame2 is
+  the frame the two values are inherited from (TDi).
+- For C637SRK the demon gives **1.8 / 4 = 0.45 L per cylinder** (450 cc).
+- Exceptions: C637SRK's sunroof = no **overrides** Golf's sunroof = yes. TDi's fuel = diesel
+  narrows Car's petrol-or-diesel.
+
 ## Verified facts
 
 There are no numeric examples. The logical readings of the semantic-net slides were checked
@@ -135,6 +208,12 @@ by hand and are standard:
 - is_a corresponds to membership: Cat(Tom).
 - ako corresponds to subset: ∀x(Cat(x)→Mammal(x)).
 - Skolemising ∃x(Bird(x)∧Caught(Tom, x)) gives Bird(Bird1)∧Caught(Tom, Bird1).
+- Tutorial 6 cylinder size: 1.8 L / 4 = 0.45 L (arithmetic).
+- Inheritance with override was checked by hand:
+  - C637SRK: sunroof no (own slot beats Golf's yes); fuel diesel (from TDi); made in
+    Germany (from VW).
+  - Aorta: diameter 2.5 cm (own slot beats Artery's 0.4 cm); wall muscular (from Artery);
+    form tubular (from BloodVessel).
 
 ## Errors and inconsistencies in the source (do NOT copy)
 
@@ -148,6 +227,12 @@ by hand and are standard:
   ask the user what the lecturer said if it matters.
 - **Frame typo**: Cheepy's slot "Vett: Sally" should be "Vet: Sally". The net shows the
   arc as has_vet.
+- **Relation names differ between the tutorial and the lecture.**
+  - Tutorial 6 uses instance (membership), isa (subclass) and haspart. This is the Rich &
+    Knight / AIMA-style naming.
+  - The lecture uses is_a for membership and ako for subclass.
+  - So "isa" means opposite things in the two sources. In an answer, state the convention
+    being used. Follow the tutorial's names when answering the tutorial.
 - The slide "Cat is a single (nameless) cat … as well as the whole class" is the point
   being criticised (ambiguous nodes); it is not a recommendation. Make that clear.
 
@@ -163,12 +248,19 @@ by hand and are standard:
 4. Description logics (AIMA 12.5) and default reasoning and exceptions such as penguins
    (AIMA 12.6). The slides only hint at these through "prototypes".
 5. Events and ontological engineering (AIMA 12.1-12.3) are not in the slides.
-6. A worked "represent this scenario" exercise rendered all four ways.
+6. A worked "represent this scenario" exercise rendered all four ways. Tutorial 6 covers
+   the net and frame forms; the logic and production-rule forms are still missing.
 
 ## Exam conventions and pitfalls
 
-- In semantic nets, use is_a for instance → class and ako for class → class. Draw class
-  nodes and instance nodes distinctly.
+- In semantic nets, use is_a for instance → class and ako for class → class (lecture
+  naming), or instance and isa (tutorial naming). Draw class nodes and instance nodes
+  distinctly.
+- Defaults and exceptions are the usual marking point. Mark "generally" or "usually"
+  values as defaults. Show the more specific slot overriding the inherited one, as with
+  the aorta's diameter and C637SRK's sunroof.
+- A demon (an if-needed procedure) is attached to a slot and computes the slot's value on
+  demand. Give its formula and say where its inputs are inherited from.
 - Inherit properties along is_a and ako paths. State the path when answering "does X have
   property P?".
 - In frames, give each frame an instance or subclass slot, then its own slots; leave
@@ -179,6 +271,7 @@ by hand and are standard:
 ## Guidance for note generation
 
 Follow the lecture order. Reuse the lecturer's examples: Tom the cat, the Birds/Vet/Owners
-net together with its frames, and Clyde the elephant. Add a production-rules section and
+net together with its frames, and Clyde the elephant. Use Tutorial 6's two scenarios as the
+worked exercises, with the model answers above. Add a production-rules section and
 the CBR cycle from AIMA or standard texts, and finish with the comparison table. Do not put
 the ML evaluation material here; it belongs in week 17.

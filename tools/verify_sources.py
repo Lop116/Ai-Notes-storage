@@ -617,3 +617,53 @@ forms={1:lambda R:all((x,y) in R for x in D3 for y in D3), 2:lambda R:all((x,y) 
 rels=[{p for i,p in enumerate(pairs) if m>>i&1} for m in range(1<<len(pairs))]
 eq=lambda a,b: all(forms[a](R)==forms[b](R) for R in rels)
 print("1≡2", eq(1,2), "3≡4", eq(3,4), "5≡6", eq(5,6), "7≡9", eq(7,9), "8≡10", eq(8,10), "7≡8", eq(7,8))
+
+print("\n=== IMAGE: Rules of inference table (Calcworkshop) — every tautology column ===")
+rules={
+ "Modus Ponens ((p→q)∧p)⇒q":("imp(imp(p,q) and p, q)","pq"),
+ "Modus Tollens CORRECT ((p→q)∧¬q)⇒¬p":("imp(imp(p,q) and not q, not p)","pq"),
+ "Modus Tollens AS PRINTED ((p→q)∧¬q)⇒¬q":("imp(imp(p,q) and not q, not q)","pq"),
+ "Hypothetical syllogism ((p→q)∧(q→r))⇒(p→r)":("imp(imp(p,q) and imp(q,r), imp(p,r))","pqr"),
+ "Disjunctive syllogism ((p∨q)∧¬p)⇒q":("imp((p or q) and not p, q)","pq"),
+ "Addition p⇒p∨q":("imp(p, p or q)","pq"),
+ "Simplification (p∧q)⇒p":("imp(p and q, p)","pq"),
+ "Conjunction p∧q⇒(p∧q)":("imp(p and q, p and q)","pq"),
+ "Resolution ((p∨q)∧(¬p∨r))⇒(q∨r)":("imp((p or q) and ((not p) or r), q or r)","pqr"),
+}
+for k,(e,a) in rules.items(): print(" ", k, "tautology:", not valid(e,a))
+# The printed Modus Tollens line is a tautology only because its conclusion repeats a premise (¬q ⇒ ¬q);
+# it does not license the inference ¬p, which is what the rule column (∴ ¬p) states.
+print("  printed MT conclusion ¬q follows from premise ¬q alone (trivial):", not valid("imp(not q, not q)","q"),
+      "| ¬q alone does NOT give ¬p:", bool(valid("imp(not q, not p)","pq")))
+print("  fallacies for contrast: affirming the consequent ((p→q)∧q)⇒p tautology?", not valid("imp(imp(p,q) and q, p)","pq"),
+      "| denying the antecedent ((p→q)∧¬p)⇒¬q tautology?", not valid("imp(imp(p,q) and not p, not q)","pq"))
+
+print("\n=== IMAGE: AIMA Fig 7.11 standard logical equivalences (a=α, b=β, c=γ) ===")
+equivs={
+ "commutativity of ∧":("(a and b)==(b and a)","ab"),
+ "commutativity of ∨":("(a or b)==(b or a)","ab"),
+ "associativity of ∧":("((a and b) and c)==(a and (b and c))","abc"),
+ "associativity of ∨":("((a or b) or c)==(a or (b or c))","abc"),
+ "double-negation elimination":("(not (not a))==a","a"),
+ "contraposition":("imp(a,b)==imp(not b, not a)","ab"),
+ "implication elimination":("imp(a,b)==((not a) or b)","ab"),
+ "biconditional elimination":("(a==b)==(imp(a,b) and imp(b,a))","ab"),
+ "de Morgan ¬(α∧β)":("(not (a and b))==((not a) or (not b))","ab"),
+ "de Morgan ¬(α∨β)":("(not (a or b))==((not a) and (not b))","ab"),
+ "distributivity of ∧ over ∨":("(a and (b or c))==((a and b) or (a and c))","abc"),
+ "distributivity of ∨ over ∧":("(a or (b and c))==((a or b) and (a or c))","abc"),
+}
+print("  all 12 equivalences valid:", all(not valid(e,s) for e,s in equivs.values()), "| count", len(equivs))
+print("  common wrong 'equivalences': converse imp(a,b)≡imp(b,a)?", not valid("imp(a,b)==imp(b,a)","ab"),
+      "| inverse imp(a,b)≡imp(¬a,¬b)?", not valid("imp(a,b)==imp(not a,not b)","ab"),
+      "| ¬(α⇒β)≡(α∧¬β)?", not valid("(not imp(a,b))==(a and not b)","ab"))
+
+print("\n=== LAB 5: Tic Tac Toe minimax vs alpha-beta (see week-05 lab5_tictactoe_alphabeta.py) ===")
+import importlib.util, os
+_p=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","semester-1","week-05-adversarial-search","lab5_tictactoe_alphabeta.py")
+_spec=importlib.util.spec_from_file_location("lab5",_p); lab5=importlib.util.module_from_spec(_spec); _spec.loader.exec_module(lab5)
+_g=lab5.Game()
+_a=_g.best_move(False,'X'); _b=_g.best_move(True,'X')
+print("  empty board, X(MIN) to move: minimax value", _a[0], "move", _a[1:3], "nodes", _a[4],
+      "| alpha-beta value", _b[0], "move", _b[1:3], "nodes", _b[4], "| node ratio", round(_a[4]/_b[4],1))
+print("  AI never loses (results over every X strategy):", sorted(lab5._ai_never_loses()))

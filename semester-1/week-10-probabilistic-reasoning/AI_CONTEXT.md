@@ -3,7 +3,7 @@ week: 10
 semester: 1
 topic: Probabilistic Representation and Reasoning (Conditional Independence, Bayesian Networks)
 coverage: covered
-sources: ["Orion: Artificial Intelligence Ch04 Bayesian Networks", "Lecture slides: AI_Bayesian_Nets.pdf (B Durgahee 2025, 'Week 10: AI - Probabilistic Models', 33 pp)"]
+sources: ["Orion: Artificial Intelligence Ch04 Bayesian Networks", "Lecture slides: AI_Bayesian_Nets.pdf (B Durgahee 2025, 'Week 10: AI - Probabilistic Models', 33 pp)", "Tutorial: Tutorial7.pdf ('Tutorial 7: Bayesian Network', 1 p, the student network)"]
 readings: ["AIMA Ch 13.1-13.5"]
 last_reviewed: 2026-12-12
 ---
@@ -134,7 +134,10 @@ P(J|A) = .9/.05, P(M|A) = .7/.01):
 | Numbers stored by the network vs full joint | 10 vs 31 |
 
 **Past paper, student network** (I .7, H .6; G|I .8/.5; U|I,H .9/.3/.5/.1;
-E|G,U .9/.5/.7/.3):
+E|G,U .9/.5/.7/.3). **Tutorial 7 is this exact question**: the same network, the same
+CPTs, and the same five parts in the same order. Its framing is "an instructor wants to
+determine whether a student has understood the material, based on exam score". So the
+values below are also the Tutorial 7 answers:
 
 | Part | Quantity | Value |
 |---|---|---|
@@ -266,6 +269,6 @@ Use the lecture order as the spine:
 Work both lecture exercises in full, since the slides leave them unanswered. Answer the
 alarm story's query P(b|j,¬m) = 0.00513.
 
-Use the Orion student network as the exam template, and its 15 questions as practice. Rewrite
+Use the Orion student network (it is also the lecturer's Tutorial 7) as the exam template, and its 15 questions as practice. Rewrite
 the independence explanations correctly, naming the actual open or blocked trail. Add CF
 theory and utility sections, since both are named in the catalogue.

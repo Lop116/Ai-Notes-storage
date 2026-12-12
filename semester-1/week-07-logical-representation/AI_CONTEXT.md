@@ -3,7 +3,7 @@ week: 7
 semester: 1
 topic: Propositional logic and Predicate logic
 coverage: covered
-sources: ["Handout: Essential_Translation_FOL.pdf (4 pp, 'Translation Practice and cues')", "Orion: Logic Ch01 What Formal Logic Is", "Orion: Logic Ch02 English to Formal", "Lecture slides: AI_logic.pdf (B Durgahee 2025, 'Week 6: Propositional Logic and Logic Agents', 63 pp)", "Lecture slides: AI_logic_II_m.pdf (B Durgahee 2025, 'Week 7: First Order Logic', 30 pp)"]
+sources: ["Handout: Essential_Translation_FOL.pdf (4 pp, 'Translation Practice and cues')", "Orion: Logic Ch01 What Formal Logic Is", "Orion: Logic Ch02 English to Formal", "Lecture slides: AI_logic.pdf (B Durgahee 2025, 'Week 6: Propositional Logic and Logic Agents', 63 pp)", "Lecture slides: AI_logic_II_m.pdf (B Durgahee 2025, 'Week 7: First Order Logic', 30 pp)", "Image: AIMA Figure 7.11 'Standard logical equivalences' (user-supplied screenshot)"]
 readings: ["AIMA Ch 7.1-7.5"]
 last_reviewed: 2026-12-12
 ---
@@ -173,6 +173,32 @@ exercises are set but not answered.
 - 12 translation questions (with the usual wrong answer and the row that exposes it) and 8
   rewrite questions, each step naming its law.
 
+**Image: AIMA Figure 7.11, "Standard logical equivalences"** (α, β, γ are arbitrary
+propositional sentences). The 12 laws, as printed:
+
+| # | Law | Name |
+|---|---|---|
+| 1 | (α∧β) ≡ (β∧α) | commutativity of ∧ |
+| 2 | (α∨β) ≡ (β∨α) | commutativity of ∨ |
+| 3 | ((α∧β)∧γ) ≡ (α∧(β∧γ)) | associativity of ∧ |
+| 4 | ((α∨β)∨γ) ≡ (α∨(β∨γ)) | associativity of ∨ |
+| 5 | ¬(¬α) ≡ α | double-negation elimination |
+| 6 | (α⇒β) ≡ (¬β⇒¬α) | contraposition |
+| 7 | (α⇒β) ≡ (¬α∨β) | implication elimination |
+| 8 | (α⇔β) ≡ ((α⇒β)∧(β⇒α)) | biconditional elimination |
+| 9 | ¬(α∧β) ≡ (¬α∨¬β) | de Morgan |
+| 10 | ¬(α∨β) ≡ (¬α∧¬β) | de Morgan |
+| 11 | (α∧(β∨γ)) ≡ ((α∧β)∨(α∧γ)) | distributivity of ∧ over ∨ |
+| 12 | (α∨(β∧γ)) ≡ ((α∨β)∧(α∨γ)) | distributivity of ∨ over ∧ |
+
+These are exactly the laws the CNF conversion uses (week 8):
+- biconditional elimination (8), then implication elimination (7);
+- move ¬ inwards with de Morgan (9, 10) and double negation (5);
+- distribute ∨ over ∧ (12).
+
+Orion's list has the same laws plus absorption, idempotence, negation, identity and
+domination, which Fig 7.11 does not include.
+
 ## Verified facts
 
 From the FOL handout (tools/verify_sources.py, section "HANDOUT: Essential translation to
@@ -188,6 +214,14 @@ From the lecture (tools/verify_sources.py, section "LECTURE: Propositional logic
 - Wumpus KB over P1,2, P2,2 and P3,1: 3 of the 8 models satisfy it. KB ⊨ ¬P1,2 holds;
   KB ⊨ ¬P2,2 does not.
 - A→(W↔B) is equivalent to (¬A∨¬W∨B)∧(¬A∨¬B∨W) under all 8 assignments.
+
+From the AIMA Fig 7.11 image (tools/verify_sources.py, section "IMAGE: AIMA Fig 7.11"):
+- All **12 equivalences are valid**: both sides agree under every assignment of α, β, γ.
+- For contrast, three common wrong "laws" were checked:
+  - the converse, (α⇒β) ≡ (β⇒α): **not** an equivalence;
+  - the inverse, (α⇒β) ≡ (¬α⇒¬β): **not** an equivalence;
+  - the negated implication, ¬(α⇒β) ≡ (α∧¬β): valid. It is an Orion law that Fig 7.11
+    omits.
 
 From the Orion pages:
 
@@ -266,6 +300,9 @@ Order the notes like the lecture:
 9. propositionalisation.
 
 Use the lecturer's examples: Harry Potter, Minerva and Gryffindor, Alice and Bob.
+
+Present the equivalence laws as the Fig 7.11 table (name each law the way AIMA does), then
+add Orion's extra laws (absorption, idempotence, negated implication, and so on) beneath it.
 
 Keep the Orion Ch02 translation table and its "usual wrong answer" pattern, and apply the
 same style to FOL (the key, the formula, the wrong answer, the model that exposes it).

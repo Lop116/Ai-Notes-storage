@@ -3,7 +3,7 @@ week: 8
 semester: 1
 topic: Resolution and theorem proving, Rule-based Expert Systems
 coverage: partial
-sources: ["Orion: Logic Ch03 Inference Rules", "Orion: Logic Ch04 Truth Trees", "Lecture slides: AI_logic.pdf (B Durgahee 2025, 'Week 6', inference half)", "Lecture slides: AI_logic_II_m.pdf (B Durgahee 2025, 'Week 7: First Order Logic', inference half)"]
+sources: ["Orion: Logic Ch03 Inference Rules", "Orion: Logic Ch04 Truth Trees", "Lecture slides: AI_logic.pdf (B Durgahee 2025, 'Week 6', inference half)", "Lecture slides: AI_logic_II_m.pdf (B Durgahee 2025, 'Week 7: First Order Logic', inference half)", "Image: Rules of inference table (Calcworkshop, user-supplied screenshot)", "Image: AIMA Figure 7.11 standard logical equivalences (CNF laws; detail in week 7)"]
 readings: ["AIMA Ch 8.1-8.3", "AIMA Ch 9.1, 9.2, 9.4, 9.5"]
 last_reviewed: 2026-12-12
 ---
@@ -144,6 +144,25 @@ chaining as an algorithm, and conflict resolution.
 - **Lecture proof**: from ¬S∧C, ¬S→¬W, ¬W→A, A→E, derive E: Simp. 1, then M.P. three times.
 - 20 practice proofs.
 
+**Image: Rules of inference table (Calcworkshop).** Columns: Rule (premises, a line, then ∴
+conclusion), Tautology, Name.
+
+| Rule | Tautology (as printed) | Name |
+|---|---|---|
+| p→q, p ∴ q | ((p→q)∧p) ⇒ q | Modus Ponens (Law of Detachment) |
+| p→q, ¬q ∴ ¬p | ((p→q)∧¬q) ⇒ **¬q** [printing error: should be ¬p] | Modus Tollens |
+| p→q, q→r ∴ p→r | ((p→q)∧(q→r)) ⇒ (p→r) | Hypothetical Syllogism (Transitivity) |
+| p∨q, ¬p ∴ q | ((p∨q)∧¬p) ⇒ q | Disjunctive Syllogism |
+| p ∴ p∨q | p ⇒ p∨q | Addition |
+| p∧q ∴ p | (p∧q) ⇒ p | Simplification |
+| p, q ∴ p∧q | (p)∧(q) ⇒ (p∧q) | Conjunction |
+| p∨q, ¬p∨r ∴ q∨r | ((p∨q)∧(¬p∨r)) ⇒ (q∨r) | Resolution |
+
+- The table pairs each rule with the tautology that justifies it: a rule is sound exactly
+  when (premises) ⇒ conclusion is a tautology.
+- The Resolution row is the propositional resolution rule the lecture uses for refutation
+  proofs.
+
 **Logic Ch04, truth trees (Beth, Hintikka 1955; α/β from Smullyan):**
 - **α rules stack**: ¬¬P, P∧Q, ¬(P∨Q), ¬(P→Q).
 - **β rules split**: P∨Q, ¬(P∧Q), P→Q, P↔Q, ¬(P↔Q).
@@ -197,6 +216,15 @@ truth tables:
 | Q17-Q19 | unsatisfiable |
 | Q20 | satisfiable, with P = T, Q = F or P = F, Q = T |
 
+**Rules of inference image** (section "IMAGE: Rules of inference table"):
+- All 8 rules are tautologies when Modus Tollens is written correctly as
+  ((p→q)∧¬q) ⇒ ¬p.
+- The printed MT line ((p→q)∧¬q) ⇒ ¬q is also a tautology, but only trivially: the
+  conclusion just repeats a premise. It does not justify the inference "∴ ¬p" shown in the
+  Rule column.
+- Contrast: affirming the consequent ((p→q)∧q) ⇒ p and denying the antecedent
+  ((p→q)∧¬p) ⇒ ¬q are **not** tautologies.
+
 ## Errors and inconsistencies in the source
 
 **Lecture slides (do NOT copy):**
@@ -210,6 +238,12 @@ truth tables:
 - **Clause 3's translation**: "Anyone who kills animals is loved by no one" gives
   ¬Loves(m, n)∨¬Animal(z)∨¬Kills(n, z). This is correct, but the variable names differ from
   the usual AIMA version. Keep the slide's names so the step numbers line up.
+
+**Rules of inference image (Calcworkshop):**
+- **Modus Tollens tautology misprinted.** The image reads "((p→q)∧¬q) ⇒ ¬q". It should be
+  **((p→q)∧¬q) ⇒ ¬p**. The image's own Rule column correctly concludes ∴ ¬p.
+- Notation is mixed: → inside formulas and ⇒ for the main "implies". In notes, use one
+  arrow, or explain that ⇒ is the tautological (main) implication.
 
 **Orion pages:**
 
@@ -250,7 +284,8 @@ The lecture slides are the primary source. Follow their order:
 1. model checking;
 2. theorem proving as search;
 3. forward chaining;
-4. inference rules;
+4. inference rules (use the 8-row rule/tautology/name table from the image, with Modus
+   Tollens corrected; add D.N., Bicond. and the fallacies from Orion);
 5. resolution, propositional then Wumpus;
 6. the Und/Gt exercise;
 7. unification;
