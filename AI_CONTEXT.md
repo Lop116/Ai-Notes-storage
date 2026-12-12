@@ -1,0 +1,126 @@
+---
+type: ai-context-index
+module: ICT 2210Y(3) Artificial Intelligence: Principles and Techniques
+institution: University of Mauritius
+academic_year: 2026-2027
+last_reviewed: 2026-12-12
+per_week_file: AI_CONTEXT.md
+verification_script: tools/verify_sources.py
+---
+
+# AI context index
+
+This file and the `AI_CONTEXT.md` file in each week folder are written for an AI assistant,
+not for reading as study notes. They record what source material has been received, what
+was independently checked, what is wrong or missing in it, and how to generate notes later.
+Read this file first, then the week file for the week you are working on.
+
+## How to use these files when generating notes
+
+1. Read the week's `README.md` for the syllabus: lecture title, readings, learning outcomes.
+2. Read the week's `AI_CONTEXT.md` for the coverage status, verified numbers, known source
+   errors and gaps.
+3. Read any new material the user sends. Update the week's `AI_CONTEXT.md` (sources list,
+   coverage, findings) before or while writing notes.
+4. Never copy a number from a source into notes without checking it. Extend
+   `tools/verify_sources.py` and run it with `python3 -I tools/verify_sources.py`.
+5. Do not copy the known errors listed in the week files.
+6. Write notes into the week's `README.md` sections. The `## Lecture notes` heading is the
+   main body.
+
+## Week file schema
+
+Each week's `AI_CONTEXT.md` has YAML front matter with these fields:
+`week`, `semester`, `topic`, `coverage` (`covered` | `partial` | `missing`), `sources`
+(a list of the received sources that map to the week) and `last_reviewed`.
+The body has these sections, in this order:
+
+- **Status**: one paragraph.
+- **Syllabus requirements vs coverage**: the catalogue learning outcomes, each marked
+  `[covered]`, `[partial]` or `[missing]`.
+- **Source material received**: what the source contains for this week.
+- **Verified facts**: numbers recomputed independently. These are safe to reuse.
+- **Errors and inconsistencies in the source**: things not to copy.
+- **Gaps to fill**: what still needs a source or needs writing from scratch.
+- **Exam conventions and pitfalls**: rules the source teaches that markers expect.
+- **Guidance for note generation**: week-specific instructions.
+
+## Sources received so far
+
+All sources were pasted by the user on 2026-12-12. They come from a study site whose page
+header reads "Vault / Socials / Articles / Orion". There are two series. The pages say their
+figures were computed by solvers. Every headline number below was recomputed
+independently, and all of them matched.
+
+| Source | Maps to week(s) | Status |
+|---|---|---|
+| Module catalogue PDF (ICT2210Y 2026-2027) | all | read; summarised in `README.md` and the week READMEs |
+| Orion "Artificial Intelligence Ch01: K-Means Clustering" | 14, 15 | read, verified |
+| Orion "Artificial Intelligence Ch02: Decision Trees" (ID3 + C4.5) | 11, 13 | read, verified |
+| Orion "Artificial Intelligence Ch03: Minimax" (+ alpha-beta) | 5 | read, verified |
+| Orion "Artificial Intelligence Ch04: Bayesian Networks" | 10 | read, verified; independence explanations are faulty |
+| Orion "Logic Ch01: What Formal Logic Is" | 7 (also 1, background) | read |
+| Orion "Logic Ch02: English to Formal" | 7 | read, verified |
+| Orion "Logic Ch03: Inference Rules" | 8 | read, verified |
+| Orion "Logic Ch04: Truth Trees" | 8 | read, verified |
+
+The Orion pages say they also host interactive tools: a "proof tool" for forward
+natural-deduction search and a "truth tree tool". They also mention six-colour figure
+conventions and a step-through control ("‹ ⏸ › transport"). None of that carries over to
+static notes, so ignore it.
+
+## Coverage matrix
+
+| Wk | Topic | Coverage | Source |
+|---|---|---|---|
+| 1 | AI intro, problem characteristics | missing (Logic Ch01 has some AI history) | – |
+| 2 | Problem formulation and representation | missing | – |
+| 3 | Uninformed search | missing | – |
+| 4 | Heuristic search (A*, Beam, greedy) | missing | – |
+| 5 | Adversarial search, pruning | **covered** | AI Ch03 |
+| 6 | Dynamic programming, edit distance | missing | – |
+| 7 | Propositional and predicate logic | **partial** (propositional only) | Logic Ch01, Ch02 |
+| 8 | Resolution, theorem proving, rule-based expert systems | **partial** (natural deduction and truth trees; no CNF or resolution) | Logic Ch03, Ch04 |
+| 9 | Knowledge representation, semantic networks | missing | – |
+| 10 | Conditional independence, Bayesian networks | **covered** (no certainty factors or utility) | AI Ch04 |
+| 11 | Regression and decision trees | **partial** (decision trees only) | AI Ch02 |
+| 12 | KNN, random forest, SVM | missing | – |
+| 13 | Overfitting and pruning | **partial** (pruning only mentioned) | AI Ch02 |
+| 14 | Clustering | **covered** (K-means only) | AI Ch01 |
+| 15 | Clustering | **covered** (shares Ch01 with week 14) | AI Ch01 |
+| 16 | RL: MDPs, value and policy iteration | missing | – |
+| 17 | Model evaluation, performance metrics | missing | – |
+| 18 | Multilayer perceptrons | missing | – |
+| 19 | CNN and RNN | missing | – |
+| 20 | Societal impacts of AI | missing | – |
+
+## Conventions used throughout the sources (keep them consistent in notes)
+
+- **Ties**: K-means gives a tied point to the lower-numbered cluster. Minimax takes the
+  leftmost best child. ID3 and C4.5 take the attribute that appears first in the table.
+  Always state the tie rule in an answer.
+- **Rounding**: show 2 to 4 decimal places but carry exact values forward. The lecture's
+  Gain(S, Outlook) = 0.2464 comes from early rounding; the exact value is 0.2467.
+- **Answers are marked on working**, not on the final number. Every source stresses showing
+  the intermediate tables or values and naming the rule at each step.
+- **Notation**: ¬ ∧ ∨ → ↔ with capital-letter atoms. Probabilities are written P(A|B, ¬E),
+  with each condition written out in full.
+
+## Catalogue issues already found (repeat them where relevant)
+
+- The exam is listed as "May/June 2026" but the module runs in 2026-27, so it is probably
+  2027. The user should confirm this.
+- The catalogue lists AIMA as the 4th edition but labels it "AIMA3E". Chapter numbers in the
+  module map may follow the 3rd edition. Check before citing chapters.
+- No readings are given for weeks 11-20.
+- The "Future of Life" website link duplicates the Google ML Crash Course URL.
+
+## Assessment (from the catalogue)
+
+| Component | Weight | When |
+|---|---|---|
+| Written exam: 3 hrs, 2 sections, 4 compulsory questions, no MCQ, pass mark 40 | 60% | May/June |
+| Assignment 1: solve an AI problem | 10% | due week 10 |
+| Class test, semester 1 | 10% | after week 8 (covers weeks 1-8) |
+| Class test, semester 2 | 10% | after week 15 (covers weeks 11-15) |
+| Assignment 2: AI tools on a real-life problem | 10% | due week 20 |

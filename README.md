@@ -6,6 +6,12 @@ Each week: 2 hours of lectures + 1 hour of lab/tutorial.
 Notes are organised with one folder per week. Each folder has a `README.md` with the week's
 readings, learning outcomes from the module catalogue, and sections to fill in.
 
+## For AI assistants
+
+Start with [`AI_CONTEXT.md`](AI_CONTEXT.md). It indexes the sources received so far, what has
+been verified, known errors and gaps. Each week folder also has its own `AI_CONTEXT.md`, and
+the numbers are rechecked by [`tools/verify_sources.py`](tools/verify_sources.py).
+
 ## Weekly notes
 
 ### Semester 1: Search, logic and probabilistic reasoning
