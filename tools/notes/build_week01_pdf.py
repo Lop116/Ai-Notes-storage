@@ -39,7 +39,7 @@ TICK, CROSS, STAR, BOX, IMPL = sym("✓"), sym("✗"), sym("★"), sym("☐"), s
 # ---------------------------------------------------------------- palette (light fills print well, dark text stays legible in greyscale)
 NAVY = HexColor("#1F3A5F"); TEAL = HexColor("#1B7F79"); AMBER = HexColor("#B7791F")
 RED = HexColor("#B03A2E"); PURPLE = HexColor("#6B46C1"); ORANGE = HexColor("#C05621")
-GREY = HexColor("#5A6270"); LIGHT = HexColor("#EEF3F8"); RULE = HexColor("#C9D3DF")
+GREY = HexColor("#5A6270"); PINK = HexColor("#B83280"); LIGHT = HexColor("#EEF3F8"); RULE = HexColor("#C9D3DF")
 EASY = HexColor("#E2F3DF"); HARD = HexColor("#FDE3CF"); DEBATE = HexColor("#FFF3B8")
 KIND = {
     "def":    (NAVY,   HexColor("#EAF1FB"), "DEFINITION"),
@@ -47,6 +47,7 @@ KIND = {
     "tip":    (AMBER,  HexColor("#FFF5DD"), "TIP"),
     "warn":   (ORANGE, HexColor("#FDEBDD"), "WATCH OUT: ERROR IN THE SLIDES"),
     "beyond": (PURPLE, HexColor("#F2EDFB"), "BEYOND THE SLIDES"),
+    "deeper": (PINK, HexColor("#FCE8F3"), "GO DEEPER: THE LOGIC BEHIND IT"),
     "exam":   (TEAL,   HexColor("#E6F4F2"), "EXAM FOCUS"),
 }
 
@@ -234,6 +235,29 @@ def dsoaked_strip():
         d.add(String(x + tw / 2, 5.5, b, fontName="Body-B", fontSize=7.1 if len(b) > 15 else 7.6, fillColor=colors.black, textAnchor="middle"))
     return d
 
+
+def agent_types():
+    d = Drawing(W, 120)
+    gap = 6; bw = (W - 4 * gap) / 5
+    items = [("1. Simple reflex", "IF-THEN rules on the", "current percept only", "e.g. a thermostat", HexColor("#EAF1FB"), NAVY,
+              "fully observable"),
+             ("2. Model-based", "+ an internal state:", "tracks what it can't see", "e.g. blind-spot tracking", HexColor("#E2F3DF"), HexColor("#3C8D3A"),
+              "partially observable"),
+             ("3. Goal-based", "+ goals: searches", "and plans ahead", "e.g. a route planner", HexColor("#FFF5DD"), AMBER,
+              "sequential tasks"),
+             ("4. Utility-based", "+ a utility score:", "weighs trade-offs, risk", "e.g. taxi: fast vs safe", HexColor("#FDEBDD"), ORANGE,
+              "stochastic tasks"),
+             ("5. Learning agent", "+ critic and learner:", "improves with experience", "e.g. an adaptive spam filter", HexColor("#FCE8F3"), PINK,
+              "unknown worlds")]
+    for i, (a, b, c_, e, fill, col, best) in enumerate(items):
+        x = i * (bw + gap)
+        rbox(d, x, 40, bw, 74, fill, col, [a, b, c_, e], size=7.5)
+        d.add(String(x + bw / 2, 27, "best for: " + best, fontName="Body-I", fontSize=7, fillColor=col, textAnchor="middle"))
+    arrow(d, 4, 12, W - 4, 12, GREY, w=1.6)
+    d.add(String(W / 2, 1, "each type adds one ability to the one before it: more capable, but more knowledge and computation needed",
+                 fontName="Body-I", fontSize=7.4, fillColor=GREY, textAnchor="middle"))
+    return d
+
 # ---------------------------------------------------------------- page decoration
 def on_page(c, doc):
     c.saveState()
@@ -268,7 +292,7 @@ class Cover(Flowable):
         c.drawString(24, 60, "Artificial Intelligence")
         c.setFont("Body", 11); c.setFillColor(GREY)
         c.drawString(24, 36, "AI problems, applications and problem characteristics (D-SOAKED)")
-        c.setFont("Body-I", 9); c.drawString(24, 16, "Revision notes  ·  based on B Durgahee's Week 1 lecture, class notes, AIMA 4th ed. and Berkeley CS188")
+        c.setFont("Body-I", 9); c.drawString(24, 16, "Revision notes, 2nd edition  ·  lecture + class notes + AIMA 4th ed., Berkeley CS188 and research papers (pink boxes)")
 S += [Cover(), Spacer(1, 12)]
 
 S.append(P("What you must be able to do (catalogue learning outcomes)", H2))
@@ -280,15 +304,16 @@ S += bullets([f"{BOX} <b>Determine the characteristics of a specific problem</b>
 
 S.append(P("How these notes are colour-coded", H2))
 legend = []
-for k in ["def", "lect", "exam", "tip", "warn", "beyond"]:
+for k in ["def", "lect", "exam", "tip", "warn", "beyond", "deeper"]:
     accent, fill, label = KIND[k]
     meaning = {"def": "a definition to learn word for word", "lect": "what the lecturer stressed in class",
                "exam": "how it is asked and marked", "tip": "a memory aid or shortcut",
-               "warn": "a mistake in the slides: do not copy it", "beyond": "extra material from AIMA, Berkeley, Harvard or Stanford"}[k]
+               "warn": "a mistake in the slides: do not copy it", "beyond": "extra material from AIMA, Berkeley, Harvard or Stanford",
+               "deeper": "outside knowledge that explains <b>why</b>: the reasoning that links the topics together"}[k]
     legend.append([Paragraph(f'<font name="Body-B" color="{accent.hexval()}">{label}</font>', CELL), Paragraph(meaning, CELL)])
 lt = Table(legend, colWidths=[62 * mm, W - 62 * mm])
-lt.setStyle(TableStyle([("BACKGROUND", (0, i), (0, i), KIND[k][1]) for i, k in enumerate(["def", "lect", "exam", "tip", "warn", "beyond"])]
-                       + [("LINEBEFORE", (0, i), (0, i), 4, KIND[k][0]) for i, k in enumerate(["def", "lect", "exam", "tip", "warn", "beyond"])]
+lt.setStyle(TableStyle([("BACKGROUND", (0, i), (0, i), KIND[k][1]) for i, k in enumerate(["def", "lect", "exam", "tip", "warn", "beyond", "deeper"])]
+                       + [("LINEBEFORE", (0, i), (0, i), 4, KIND[k][0]) for i, k in enumerate(["def", "lect", "exam", "tip", "warn", "beyond", "deeper"])]
                        + [("GRID", (1, 0), (1, -1), 0.4, RULE), ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
                           ("TOPPADDING", (0, 0), (-1, -1), 4), ("BOTTOMPADDING", (0, 0), (-1, -1), 4)]))
 S += [lt, Spacer(1, 10)]
@@ -296,8 +321,8 @@ S += [lt, Spacer(1, 10)]
 S.append(P("Contents", H2))
 toc = [["1", "What is AI? Four approaches, the Turing test, optimal vs human-like"], ["2", "Intelligence vs consciousness"],
        ["3", "A short history of AI"], ["4", "Symbolic vs non-symbolic AI"], ["5", "Where AI is used, and why it is hard"],
-       ["6", "Intelligent systems and agents (perception, cognition, action; data- vs model-driven; PEAS)"],
-       ["7", "D-SOAKED: the features of AI problems"], ["8", "Classified examples"],
+       ["6", "Intelligent systems and agents (perception, cognition, action; data- vs model-driven; PEAS; the five agent types)"],
+       ["7", "D-SOAKED: the features of AI problems, and what each one means for the algorithm"], ["8", "Classified examples"],
        ["9", "Challenges of intelligent systems; the state of AI in 2025"], ["10", "Exam technique and a model answer"],
        ["11", "Revision questions (cover the answer column)"], ["12", "Practice grid, with answers"], ["13", "One-page summary"]]
 tt = Table([[Paragraph(f'<font name="Body-B" color="{NAVY.hexval()}">{a}</font>', CELL), Paragraph(b, CELL)] for a, b in toc],
@@ -354,6 +379,24 @@ S.append(box("def", "Rational agent (AIMA)", [
 S.append(box("tip", "Remember the grid as \"T-A × H-R\"", "<b>T</b>hink or <b>A</b>ct, crossed with <b>H</b>uman or <b>R</b>ational. "
              "The Turing test sits in <b>Act-Human</b>, and the rational agent sits in <b>Act-Rational</b>."))
 
+
+S.append(box("deeper", "Why AI researchers chose \"acting rationally\"", [
+    "AIMA gives three reasons, and they explain why this module is built the way it is:",
+    table([["Reason", "What it means"],
+           ["Rationality is precisely defined", "\"Maximise the performance measure\" is mathematics, so we can design algorithms and <b>prove</b> they are correct or optimal (A* in week 4, minimax in week 5). \"Behave like a human\" has no precise definition."],
+           ["It is more general than \"laws of thought\"", "Correct logical inference is one way to act rationally, but not the only one. Pulling your hand off a hot stove is rational, yet it is a reflex, not a deduction."],
+           ["Humans are not the gold standard", "People make predictable errors (biases, fatigue). Copying them copies the errors. Aircraft engineers do not try to build machines that fly exactly like pigeons; they study aerodynamics."]],
+          [42 * mm, W - 42 * mm - 18], head_color=PINK, zebra=False),
+    Spacer(1, 4),
+    "<b>What rationality depends on</b> (AIMA 2.2): (1) the <b>performance measure</b> that defines success; (2) the agent's <b>prior knowledge</b> of the environment; "
+    "(3) the <b>actions</b> it can perform; (4) its <b>percept sequence</b> so far. These four line up with PEAS, which is why PEAS comes before classifying a problem."]))
+S.append(box("deeper", "Has the Turing test been passed?", [
+    "In a 2025 study at UC San Diego (Jones &amp; Bergen, arXiv 2503.23674, a preprint), people chatted with a human and an AI at the same time and had to pick the human. "
+    "<b>GPT-4.5, told to adopt a human persona, was picked as the human 73% of the time</b>, more often than the real humans. Without the persona it scored 36%. "
+    "The 1966 chatbot ELIZA scored 23%.",
+    "<b>The logic for your exam:</b> passing the test shows <i>human-like behaviour</i>, not understanding and not optimal reasoning. "
+    "The same models still fail logic and planning tasks (section 9). This is exactly the difference between the \"acting humanly\" and \"acting rationally\" cells of Figure 1."]))
+
 # ================================================================ 2. INTELLIGENCE VS CONSCIOUSNESS
 S += section(2, "Intelligence vs consciousness", "lecture slide 4  ·  your notes p. 1")
 S.append(P("The slide's claim: \"if something can emulate or imitate a human, then it is intelligent\". "
@@ -376,6 +419,15 @@ S.append(box("beyond", "Weak vs strong AI; narrow vs general AI", bullets([
 S.append(box("tip", "One-line exam answer", "Intelligence is about <b>what a system can do</b> (solve, learn, decide). "
              "Consciousness is about <b>whether it experiences anything</b>. A system can be intelligent without being conscious."))
 
+
+S.append(box("deeper", "The Chinese Room, step by step (John Searle, 1980)", bullets([
+    "<b>Setup:</b> a person who speaks no Chinese sits in a room with a huge rulebook. Chinese questions come in through a slot.",
+    "<b>Process:</b> the rulebook says, in English, \"when you see these symbols, write those symbols\". The person follows it exactly.",
+    "<b>Result:</b> the answers that come out are perfect Chinese, so from outside the room seems to understand Chinese.",
+    "<b>Searle's point:</b> the person only manipulated symbols by their shape (<b>syntax</b>) and never knew what they meant (<b>semantics</b>). "
+    "A computer running a program is in the same position, so passing the Turing test would not prove understanding. This is the argument against <b>strong AI</b>.",
+    "<b>The main reply</b> (the \"systems reply\"): the person does not understand, but the <i>whole system</i> (person + rulebook + room) might. The debate is still open, and today it is asked about LLMs."])))
+
 # ================================================================ 3. HISTORY
 S += section(3, "A short history of AI", "not on the slides  ·  AIMA 1.3")
 hist = [["Year", "Event", "Why it matters"],
@@ -396,6 +448,18 @@ era = {1: "#EAF1FB", 2: "#EAF1FB", 3: "#EAF1FB", 4: "#E9E9EC", 5: "#EAF1FB", 6: 
 S.append(table(hist, [17 * mm, 80 * mm, W - 97 * mm], zebra=False,
                extra=[("BACKGROUND", (0, i), (0, i), HexColor(c)) for i, c in era.items()]))
 S.append(P("Shading: blue = mainly symbolic AI, grey = AI winters, green = learning-based AI, purple = LLMs.", CAP))
+
+
+S.append(box("deeper", "Why AI keeps swinging between symbols and learning", [
+    "<b>The symbolic bet.</b> Newell and Simon's <b>physical symbol system hypothesis</b> (1976) states that a physical symbol system "
+    "\"has the necessary and sufficient means for general intelligent action\". Their companion <b>heuristic search hypothesis</b> says such a system "
+    "solves problems <b>by search</b>. These two ideas are the foundation of weeks 2-9: problem formulation, search, logic and knowledge representation.",
+    "<b>Why the winters came.</b> Symbolic systems hit two walls. (1) <b>Combinatorial explosion</b>: the number of states grows exponentially, so search that "
+    "works on toy problems fails on real ones (weeks 3-5 show the same growth as b<super>d</super>). (2) The <b>knowledge acquisition bottleneck</b>: experts cannot write down "
+    "all their knowledge as rules, and rule bases became brittle and costly to maintain.",
+    "<b>Why learning came back after 2012.</b> Three ingredients arrived together: <b>big data</b> (the Internet, labelled sets such as ImageNet), "
+    "<b>compute</b> (GPUs), and <b>better algorithms</b> (deep neural networks trained with backpropagation).",
+    "<b>Today:</b> the two traditions are combined (AlphaGo, self-driving cars, LLMs that call search tools or calculators)."]))
 
 # ================================================================ 4. SYMBOLIC VS NON-SYMBOLIC
 S += section(4, "Symbolic vs non-symbolic AI", "lecture slides 5-7  ·  your notes pp. 2-3")
@@ -421,6 +485,24 @@ S.append(box("tip", "Most real systems are hybrids", "The slide notes that the b
              "\"<b>symbolic except for board evaluation</b>\": symbolic tree search (week 5) decides the moves, and a neural network scores the positions. "
              "Self-driving cars likewise use learned perception with rule-based planning. Hybrids like these are now called <i>neuro-symbolic</i> AI."))
 
+
+S.append(box("deeper", "Moravec's paradox: why chess was solved before walking", [
+    "Hans Moravec (<i>Mind Children</i>, 1988) observed that it is comparatively easy to make computers perform at adult level on intelligence tests or checkers, "
+    "but very hard to give them the perception and mobility of a one-year-old. "
+    "<b>Explanation:</b> perception and movement were tuned by millions of years of evolution and run unconsciously, so they feel easy to us. "
+    "Abstract reasoning is evolutionarily recent, so it feels hard to us but is cheap for a machine.",
+    "<b>The logic:</b> this is why <b>formal problems</b> such as chess (discrete, fully observable, known rules) fell to <b>symbolic search</b> in 1997, while "
+    "<b>perceptual problems</b> such as speech, images and walking robots (BigDog) needed <b>learning from data</b>. Problems with no \"dictionary definition\" "
+    "cannot be written as rules."]))
+S.append(box("deeper", "Which approach should you choose? A decision table", table([
+    ["Question about the problem", "If YES, lean towards", "Why"],
+    ["Can an expert write the rules down completely?", "Symbolic", "The rules exist, so encode them; the result is explainable"],
+    ["Is there a large, varied, labelled dataset?", "Non-symbolic (data-driven)", "Learning needs examples; more variety, better generalisation"],
+    ["Is the input raw perception (pixels, audio, sensor signals)?", "Non-symbolic", "No dictionary definition exists (Moravec's paradox)"],
+    ["Must each decision be explained (medicine, law, credit)?", "Symbolic, or a hybrid", "A traceable rule chain can be audited; a neural network is hard to debug"],
+    ["Is it safety-critical with little room for error?", "Hybrid, plus human oversight", "Learned parts are only as good as their testing"],
+], [62 * mm, 36 * mm, W - 98 * mm - 18], head_color=PINK, zebra=False)))
+
 # ================================================================ 5. APPLICATIONS
 S += section(5, "Where AI is used, and why it is hard", "lecture slides 8-12, 27-28")
 S.append(table([
@@ -443,6 +525,26 @@ S.append(table([
     ["<b>Chatbots</b>: open-domain Q&amp;A, virtual assistants", "<b>Proliferation of content</b>: one author published 97 books in 9 months with ChatGPT, Claude and Midjourney"],
     ["Content generation: text, code, images", "<b>Privacy loss and copyright</b> issues; <b>bias</b> and inclusivity"],
 ], [W / 2, W / 2], head_color=PURPLE))
+
+
+S.append(box("deeper", "Why LLMs are fluent but unreliable at reasoning", bullets([
+    "An LLM is trained to <b>predict the next word (token)</b> from huge amounts of text. It learns statistical patterns of language: it is <b>non-symbolic</b> and <b>data-driven</b>.",
+    "Nothing in that training forces it to <b>check</b> an answer, <b>search</b> through alternatives or <b>backtrack</b> from a mistake, which are exactly the things "
+    "search and logic do (weeks 2-8). So it can write a convincing proof that is wrong, or lose at tic-tac-toe.",
+    "<b>Hallucination</b>: a fluent, confident answer that is false. It happens because \"sounds likely\" is not the same as \"is true\".",
+    "Current fixes are <b>hybrids</b>: let the model call tools (a calculator, a search engine, a code interpreter) or reason step by step before answering."])))
+S.append(box("deeper", "How the law treats AI risk: the EU AI Act", [
+    "The EU's AI Act (Regulation (EU) 2024/1689) <b>entered into force on 1 August 2024</b>, and its rules phase in from February 2025 to August 2027. "
+    "It classifies AI by <b>risk</b>, which gives you a ready-made structure for any \"risks of AI\" question:",
+    table([["Risk tier", "Rule", "Examples"],
+           ["Unacceptable", "Banned (from 2 February 2025)", "Social scoring by governments; manipulative systems"],
+           ["High", "Strict duties: risk management, human oversight, logging, accuracy", "Medical devices, critical infrastructure, hiring, remote biometric identification"],
+           ["Limited", "Transparency: people must be told", "Chatbots must say they are AI; deepfakes must be labelled"],
+           ["Minimal", "No extra rules", "Spam filters, AI in video games, recommender systems"]],
+          [26 * mm, 62 * mm, W - 88 * mm - 18], head_color=PINK, zebra=False),
+    Spacer(1, 3),
+    "This matches the lecturer's warnings: AI \"cannot be fully trusted in the medical sector\" (high risk), deepfakes are harmful (labelling duty), and "
+    "face recognition of suspects is risky (biometric identification)."]))
 
 # ================================================================ 6. INTELLIGENT SYSTEMS
 S += section(6, "Intelligent systems and agents", "lecture slides 13-17  ·  AIMA 2.1, 2.3")
@@ -477,6 +579,23 @@ S.append(box("beyond", "PEAS: describing a task environment (AIMA 2.3)", [
            ["A", "Steering, accelerator, brake, indicators, horn, display", "Rotors/motors, payload release, lights"],
            ["S", "Cameras, lidar, GPS, speedometer, engine sensors, touchscreen", "Camera, GPS, altimeter, IMU, battery sensor, obstacle sensors"]],
           [10 * mm, (W - 28 * mm) / 2, (W - 28 * mm) / 2], head_color=PURPLE)]))
+
+
+S.append(P("The five agent types (AIMA 2.4)", H2))
+S.append(P("The slides describe <i>what</i> an agent does (perceive, think, act). AIMA also classifies agents by <i>how</i> they decide. "
+           "Week 2's \"planning agent\" is the goal-based type.", BODY))
+S.append(KeepTogether([agent_types(), P("Figure 6. The five agent types, from simplest to most capable.", CAP)]))
+S.append(box("deeper", "Matching the agent type to the environment", [
+    "The environment decides the <i>minimum</i> agent type that can work, and this is where D-SOAKED and agent design meet:",
+    table([["If the environment is...", "...a simple reflex agent fails because...", "...so use"],
+           ["Partially observable", "it reacts only to what it sees now, so it forgets the car that just went into the blind spot", "Model-based (keeps an internal state)"],
+           ["Sequential, with a goal", "it cannot look ahead: the right move now depends on where you want to be later", "Goal-based (search and planning, weeks 2-5)"],
+           ["Stochastic, with trade-offs", "a goal is only reached or not; it cannot weigh 90% fast and risky against 99% slow and safe", "Utility-based (expected utility, weeks 5, 10, 16)"],
+           ["Unknown", "its rules or model are wrong and nothing corrects them", "Learning agent (semester 2)"]],
+          [32 * mm, 80 * mm, W - 112 * mm - 18], head_color=PINK, zebra=False),
+    Spacer(1, 3),
+    "<b>Agent function vs agent program:</b> the agent <i>function</i> is the abstract mapping from percept sequences to actions; the agent <i>program</i> is "
+    "the code that implements it on a real machine (the <b>architecture</b>). Agent = architecture + program."]))
 
 # ================================================================ 7. D-SOAKED
 S += section(7, "D-SOAKED: the features of AI problems", "lecture slides 19-21  ·  AIMA 2.3.2")
@@ -526,6 +645,23 @@ S.append(box("warn", "Do not copy these from the slides", bullets([
     "<b>sequential</b> environment, and every move affects later moves, so <b>chess is sequential</b>.",
     "\"Only few possible moves for a <i>coin</i>\" should read \"for a <i>piece</i>\". \"10 players in each team\": a football team has 11 (10 outfield players plus the goalkeeper).",
     "Your handwritten notes say continuous variables \"can take any <i>phrase</i>\". It should be \"any <b>value</b> (in a range)\"."])))
+
+
+S.append(box("deeper", "Why classify at all? Each feature changes the algorithm you need", [
+    "This is the logic that connects week 1 to the rest of the module. The lecturer's class notes say the course is about taking a problem, "
+    "putting it in a form AI can use, and choosing the method <b>from its characteristics</b>. The table shows how:",
+    table([["Hard pole", "What goes wrong with a simple method", "What you need instead", "Where in this module"],
+           ["Stochastic", "A fixed plan breaks when an action does not do what you expected", "Plans with branches for each outcome; probabilities and expected values", "Expectimax (wk 5), Bayes nets (wk 10), MDPs (wk 16)"],
+           ["Dynamic", "The world changes while you are still thinking", "Fast or \"anytime\" decisions; depth limits with an evaluation function; replanning", "Depth-limited minimax (wk 5)"],
+           ["Partially observable", "You cannot act on the true state because you cannot see it", "A belief state or internal model; reasoning under uncertainty", "Logic agents (wk 7-8), Bayes nets (wk 10)"],
+           ["Multi-agent", "Other agents react to you; competitive ones work against you", "Assume the opponent plays its best reply", "Minimax, alpha-beta (wk 5)"],
+           ["Unknown", "You have no rules or transition model to plan with", "Learn the model or the policy from experience; explore vs exploit", "Machine learning (wk 11-15), RL (wk 16)"],
+           ["Sequential", "A greedy choice now can ruin later options", "Look ahead: search or planning over sequences of actions", "Search (wk 2-4), games (wk 5)"],
+           ["Continuous", "There are infinitely many states, so you cannot list them in a graph", "Discretise (grids), or use functions such as regression and neural networks", "Distance measures (wk 6), regression (wk 11), MLPs (wk 18)"]],
+          [24 * mm, 50 * mm, 56 * mm, W - 130 * mm - 18], head_color=PINK, zebra=False),
+    Spacer(1, 3),
+    "<b>Easy poles</b>: deterministic + fully observable + known + discrete is exactly the setting of <b>classical search</b> (weeks 2-4). "
+    "<b>Episodic</b> tasks, where each item is judged independently, are the setting of <b>classifiers</b> (naive Bayes, kNN, decision trees in semester 2)."]))
 
 # ================================================================ 8. CLASSIFIED EXAMPLES
 S += section(8, "Classified examples", "lecture slides 22-24  ·  class notebook  ·  AIMA Fig. 2.6")
@@ -577,6 +713,15 @@ S.append(box("lect", "The lecturer's three worked categories, word for word", bu
     "<b>IBM Watson</b>: \"fully observable, single agent, stochastic, episodic, static, discrete, unknown\".",
     "<b>Boston Dynamics BigDog</b>: \"partially observable, single agent, stochastic, sequential, dynamic, continuous, unknown\"."])))
 
+
+S.append(box("deeper", "The same problem can change class: it depends on your model", table([
+    ["Problem", "Modelled as...", "...becomes"],
+    ["Chess", "with a clock", "<b>Semi-dynamic</b>: thinking costs time on the clock"],
+    ["Elevator", "passenger calls arrive at random", "<b>Stochastic</b> (the class model ignored random calls, so it was deterministic)"],
+    ["Image recognition", "tracking objects across a video instead of labelling one photo", "<b>Sequential</b>: what was seen in earlier frames matters"],
+    ["Vacuum robot", "a 2-square textbook world vs a real house", "<b>Discrete, fully observable</b> vs <b>continuous, partially observable</b>"],
+], [28 * mm, 62 * mm, W - 90 * mm - 18], head_color=PINK, zebra=False)))
+
 # ================================================================ 9. CHALLENGES + STATE OF AI
 S += section(9, "Challenges of intelligent systems; AI in 2025", "lecture slides 29-37")
 S.append(table([
@@ -592,6 +737,14 @@ S.append(box("beyond", "The state of AI in 2025 (Stanford AI Index 2025, as summ
     "Public acceptance is highest in China (83%), Indonesia (80%) and Thailand (77%), where most people see AI as more beneficial than harmful.",
     "Standardised responsible-AI (RAI) evaluations are emerging. LLMs still <b>fail to solve logic and planning tasks reliably</b>, even when provably correct solutions exist. "
     "This is a limitation in high-stakes settings and a reason the symbolic methods of weeks 2-9 still matter."])))
+
+
+S.append(box("deeper", "\"Good enough, in time\": bounded rationality", [
+    "The third challenge (time-consuming computation) has a name. Herbert Simon (Nobel Prize in Economics, 1978) argued that real decision-makers have limited time "
+    "and information, so they <b>satisfice</b>: they pick an option that is good enough instead of searching for the perfect one.",
+    "AI applies the same idea: <b>anytime algorithms</b> that can be stopped at any moment with the best answer so far; <b>depth-limited search</b> with an "
+    "evaluation function (week 5); and the class-note contrast between <b>complete planning</b> (plan everything, then act) and <b>greedy planning with replanning</b> "
+    "(act on a simple plan and replan when the world changes)."]))
 
 # ================================================================ 10. EXAM TECHNIQUE
 S += section(10, "Exam technique and a model answer", "how \"determine the characteristics\" is marked")
@@ -649,6 +802,16 @@ QA = [
     ("List the three challenges of intelligent systems.", "U, D, T", "Uncertainty (noisy sensors and actions), a dynamic world (fast decisions needed), time-consuming computation (the plan may be obsolete before it is found)."),
     ("Give three downsides of LLMs from the slides.", "Reasoning, content, ...", "Limited reasoning (logic, adversarial strategy); proliferation of content; privacy and copyright problems; bias and inclusivity."),
     ("Write a PEAS description for a hospital delivery drone.", "P-E-A-S", "P: on-time, intact delivery, no collisions, battery not run flat. E: campus airspace, buildings, trees, weather, pad. A: rotors, payload release. S: camera, GPS, altimeter, battery and obstacle sensors."),
+    ("Give three reasons AI focuses on acting rationally rather than humanly.", "Define, general, gold standard", "Rationality is precisely defined, so it can be proved and tested; it is more general than the laws of thought (reflexes can be rational); humans make predictable errors."),
+    ("A 2025 study found GPT-4.5 was judged human 73% of the time. Does it understand language?", "Behaviour vs understanding", "Not necessarily. It shows human-like behaviour (acting humanly). Searle's Chinese Room argues that symbol manipulation (syntax) is not understanding (semantics)."),
+    ("State the physical symbol system hypothesis. Which weeks build on it?", "Newell &amp; Simon, 1976", "A physical symbol system has the necessary and sufficient means for general intelligent action. Weeks 2-9 (search, logic, KR) build on it."),
+    ("What is Moravec's paradox? Use it to explain why chess was solved before walking.", "Easy for us, hard for machines", "High-level reasoning needs little computation; perception and motor skills need a lot. Chess is formal and suits search; walking needs learned perception and control."),
+    ("Name the five agent types in order.", "Reflex ... learning", "Simple reflex, model-based reflex, goal-based, utility-based, learning agent."),
+    ("Which agent type does a partially observable environment need at minimum, and why?", "Memory", "Model-based: it keeps an internal state about the parts of the world it cannot currently see."),
+    ("An environment is stochastic and multi-agent. Which techniques from this module apply?", "Week 5", "Multi-agent and competitive: minimax / alpha-beta. Stochastic: expectimax (chance nodes); later Bayes nets and MDPs."),
+    ("Why do LLMs hallucinate?", "Next-token prediction", "They are trained to produce likely text, not to check truth, search alternatives or backtrack, so fluent and confident answers can be false."),
+    ("Under the EU AI Act, which risk tier is an AI medical diagnosis system in, and what does that require?", "Four tiers", "High risk: risk management, human oversight, logging and accuracy requirements."),
+    ("What is bounded rationality, and how does AI apply it?", "Simon: satisfice", "Deciding well enough within limited time and information. AI uses anytime algorithms, depth-limited search with evaluation functions, and replanning."),
 ]
 qa_rows = [[Paragraph("", HEAD), Paragraph("Question", HEAD), Paragraph("Hint", HEAD), Paragraph("Answer (cover this)", HEAD)]]
 for i, (q, t, a) in enumerate(QA, 1):
@@ -734,7 +897,10 @@ R = [P("<b>D-SOAKED</b>  (easy side | hard side)", H3)] + bullets([
     "An opponent makes a game multi-agent, <b>not</b> stochastic.",
     "Known ≠ fully observable.",
     "Episodic is about whether moves depend on earlier moves, not whether matches are separate."], s=SMALL) + \
-    [P("<b>Challenges</b>", H3)] + bullets(["Uncertainty, a dynamic world, time-consuming computation."], s=SMALL)
+    [P("<b>Challenges</b>", H3)] + bullets(["Uncertainty, a dynamic world, time-consuming computation. Answer: bounded rationality (good enough, in time)."], s=SMALL) + \
+    [P('<font color="#B83280"><b>The logic map</b></font>', H3)] + bullets([
+    "Stochastic: expectimax, Bayes nets, MDPs. Multi-agent: minimax. Unknown: learning. Partially observable: belief state or model.",
+    "Agent types: reflex, model-based, goal-based, utility-based, learning."], s=SMALL)
 sum_t = Table([[L, R]], colWidths=[W / 2 - 3, W / 2 - 3])
 sum_t.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("BACKGROUND", (0, 0), (0, 0), HexColor("#F3F6FA")),
                            ("BACKGROUND", (1, 0), (1, 0), HexColor("#EEF6F4")), ("LEFTPADDING", (0, 0), (-1, -1), 8),
@@ -744,7 +910,9 @@ S += [sum_t, Spacer(1, 10), dsoaked_strip(), Spacer(1, 10)]
 S.append(P("<b>Further reading.</b> Russell &amp; Norvig, <i>Artificial Intelligence: A Modern Approach</i>, 4th ed., Ch. 1 and Ch. 2 "
            "(sections 2.1-2.3) · UC Berkeley CS188 <i>Introduction to AI</i>, lectures 1-2 (ai.berkeley.edu) · Harvard CS50's "
            "<i>Introduction to AI with Python</i> (cs50.harvard.edu/ai) · Stanford HAI, <i>AI Index Report 2025</i> · "
-           "A. M. Turing, \"Computing Machinery and Intelligence\", <i>Mind</i>, 1950.", TINY))
+           "A. M. Turing, \"Computing Machinery and Intelligence\", <i>Mind</i>, 1950 · J. Searle, \"Minds, Brains, and Programs\", <i>Behavioral and Brain Sciences</i>, 1980 · "
+           "A. Newell &amp; H. Simon, \"Computer Science as Empirical Inquiry: Symbols and Search\", <i>CACM</i> 19(3), 1976 · H. Moravec, <i>Mind Children</i>, 1988 · "
+           "C. Jones &amp; B. Bergen, \"Large Language Models Pass the Turing Test\", arXiv:2503.23674, 2025 · Regulation (EU) 2024/1689 (the AI Act).", TINY))
 
 doc.build(S)
 print("wrote", OUT)

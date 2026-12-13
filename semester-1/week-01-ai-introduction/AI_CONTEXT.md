@@ -16,6 +16,19 @@ last_reviewed: 2026-12-12
 `tools/notes/build_week01_pdf.py`. It follows the guidance below. Beyond the slides, it adds
 the AIMA four approaches, the Turing test, rational agents, PEAS, a short history and the
 AIMA environment subtleties. Starred cells mark debatable classifications.
+**2nd edition (2026-12-13):** added pink "Go deeper" boxes with outside material:
+- why AIMA prefers rationality;
+- the 2025 Turing-test study (Jones & Bergen, arXiv 2503.23674: GPT-4.5 with a persona was
+  judged human 73% of the time; a preprint);
+- the Chinese Room;
+- the physical symbol system hypothesis and why AI winters happened;
+- Moravec's paradox and a decision table for choosing symbolic vs non-symbolic;
+- why LLMs hallucinate;
+- the EU AI Act risk tiers (in force 1 Aug 2024);
+- the five AIMA agent types, with a diagram;
+- a table mapping each D-SOAKED feature to the technique and week of this module;
+- modelling choices that change a problem's class, and bounded rationality;
+- 10 extra revision questions (18 pp in total).
 
 Covered by the lecturer's Week 1 deck; the numbering matches the catalogue. The deck covers:
 
