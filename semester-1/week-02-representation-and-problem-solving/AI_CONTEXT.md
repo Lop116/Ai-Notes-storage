@@ -5,12 +5,28 @@ topic: AI Problem formulation and representation
 coverage: partial
 sources: ["Lecture slides: AI_Search_I.pdf, slides 1-14 (B Durgahee 2026, 'Week 2 & 3: AI Problem Formulation and Informed Search', 36 pp)", "Tutorial: Tutorial1.pdf ('TUTORIAL 1: Search Problem Formulation, SEARCH STRATEGIES', 4 pp), Q1-Q3", "Tutorial: Tutorial_1a.pdf ('AI Search', 1 p; Q2 jugs 12/8/3)", "Class notebook: Artificial_Intelligence__260922_100935.pdf (291 pp: the lecturer's decks for weeks 1-6 with the user's handwritten class annotations, Tutorial 1, Tutorial 1a and a minimax tutorial), pp. 47-83", "Past paper: AI_test1_25.26.pdf (class test, semester 1, 3 Oct 2025, 1 hour, 40 marks), Q1(a)"]
 readings: ["AIMA Ch 2", "IAI Ch 1"]
-last_reviewed: 2026-12-12
+last_reviewed: 2026-12-13
 ---
 
 # Week 2: AI context
 
 ## Status
+
+**Notes generated (2026-12-13):** `Week02_Problem_Formulation_Revision.pdf` (13 pages), built by
+`tools/notes/build_week02_pdf.py` with the shared helpers in `tools/notes/notelib.py`. It uses
+the class answers (elevator 21, hopscotch 200, jugs 5 L) and flags the slips listed below.
+It fills the N-queens gap (incremental vs complete-state, 2,057 states, 92 solutions) and adds
+practice problems: Tower of Hanoi, farmer-wolf-goat-cabbage and the vacuum world. It also has
+pink "Go deeper" boxes on:
+- what the formulation assumes about the environment;
+- atomic, factored and structured states;
+- abstraction;
+- inversion parity (9!/2);
+- state-space explosion;
+- why the cost function defines "best" (450 vs 418);
+- path problems vs final-state problems.
+
+Every number is checked in the "WEEK 2 NOTES" section of `tools/verify_sources.py`.
 
 The first half of the lecturer's "Week 2 & 3" deck covers this week. The second half
 (search algorithms) is recorded in week 3. This half has:

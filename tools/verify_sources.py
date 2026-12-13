@@ -1155,3 +1155,99 @@ TP, FP = 45, 90 - 45; TN = 395; FN = 410 - 395
 assert TP + FN == 60 and TN + FP == 440 and TP + FP + TN + FN == 500
 print(f"  Q4b TP={TP} FP={FP} TN={TN} FN={FN} | precision {TP / (TP + FP)} recall {TP / (TP + FN)}",
       f"| accuracy {(TP + TN) / 500} F1 {2 * TP / (2 * TP + FP + FN):.3f} specificity {TN / (TN + FP):.4f}")
+
+# ======================================================================
+# WEEK 2 REVISION NOTES (tools/notes/build_week02_pdf.py): extra numbers
+# ======================================================================
+print("\n=== WEEK 2 NOTES: state-space sizes and practice problems ===")
+from math import factorial, comb, perm
+g8 = "1238_4765"
+dist = {g8: 0}; q = deque([g8])
+while q:
+    s_ = q.popleft()
+    for _, t in puzzle_moves(s_, 3):
+        if t not in dist: dist[t] = dist[s_] + 1; q.append(t)
+print("  8-puzzle reachable from goal:", len(dist), "= 9!/2?", len(dist) == factorial(9) // 2,
+      "| max optimal solution length", max(dist.values()), "| mean", round(sum(dist.values()) / len(dist), 2),
+      "| lecture start 2831647_5 is", dist["2831647_5"], "moves from goal")
+print("  average branching factor of the blank (4 centre, 3 edge x4, 2 corner x4):", F(4 + 3 * 4 + 2 * 4, 9), "=", round((4 + 12 + 8) / 9, 2))
+print("  15-puzzle 16!/2 =", factorial(16) // 2, "| 24-puzzle 25!/2 =", f"{factorial(25) // 2:.3e}",
+      "| Rubik's cube 8!*3^7*12!*2^11/2 =", factorial(8) * 3 ** 7 * factorial(12) * 2 ** 11 // 2)
+def nq_partial(n):   # non-attacking placements in the first k columns, k = 0..n
+    counts = [0] * (n + 1)
+    def rec(rows):
+        counts[len(rows)] += 1
+        if len(rows) == n: return
+        c_ = len(rows)
+        for r in range(n):
+            if all(r != rr and abs(r - rr) != c_ - cc for cc, rr in enumerate(rows)): rec(rows + [r])
+    rec([]); return counts
+cnt = nq_partial(8)
+print("  8-queens: naive incremental sequences 64*63*...*57 =", perm(64, 8), "| any 8 squares C(64,8) =", comb(64, 8),
+      "| one per column 8^8 =", 8 ** 8, "| improved incremental states", sum(cnt), cnt, "| solutions", cnt[8])
+sol = [1, 5, 8, 6, 3, 7, 2, 4]   # row of the queen in columns a..h (1 = bottom)
+print("  notes' example board", sol, "is a solution?",
+      all(sol[i] != sol[j] and abs(sol[i] - sol[j]) != j - i for i in range(8) for j in range(i + 1, 8)))
+# 3 L / 5 L jugs: least water (Dijkstra) and fewest actions (BFS); reachable states
+def jug35(s_):
+    x, y = s_; out = [("fill3", (3, y), 3 - x), ("fill5", (x, 5), 5 - y), ("empty3", (0, y), 0), ("empty5", (x, 0), 0)]
+    t = min(x, 5 - y); out.append(("pour3->5", (x - t, y + t), 0))
+    t = min(y, 3 - x); out.append(("pour5->3", (x + t, y - t), 0))
+    return [o for o in out if o[1] != s_]
+best_ = {(0, 0): 0}; pq = [(0, (0, 0), [])]; res = None
+while pq:
+    c_, s_, pth = heapq.heappop(pq)
+    if s_ in [(2, 0), (0, 2)]: res = (c_, pth); break
+    for nm, t, w in jug35(s_):
+        if c_ + w < best_.get(t, 99): best_[t] = c_ + w; heapq.heappush(pq, (c_ + w, t, pth + [(nm, t)]))
+seen_ = {(0, 0)}; q = deque([((0, 0), [])]); fewest = None
+while q:
+    s_, pth = q.popleft()
+    if s_ in [(2, 0), (0, 2)]: fewest = pth; break
+    for nm, t, _ in jug35(s_):
+        if t not in seen_: seen_.add(t); q.append((t, pth + [(nm, t)]))
+reach = {(0, 0)}; q = deque([(0, 0)])
+while q:
+    s_ = q.popleft()
+    for _, t, _ in jug35(s_):
+        if t not in reach: reach.add(t); q.append(t)
+print("  3/5 jugs: least water", res, "| fewest actions", len(fewest), fewest, "| reachable states", len(reach), "of 24")
+# the 'fill the 3 L jug first' route, for comparison of water drawn
+route = [("fill3", (3, 0)), ("pour3->5", (0, 3)), ("fill3", (3, 3)), ("pour3->5", (1, 5)), ("empty5", (1, 0)), ("pour3->5", (0, 1)),
+         ("fill3", (3, 1)), ("pour3->5", (0, 4)), ("fill3", (3, 4)), ("pour3->5", (2, 5)), ("empty5", (2, 0))]
+s_ = (0, 0); water = 0
+for nm, t in route:
+    m = {a: (b, w) for a, b, w in jug35(s_)}; assert m[nm][0] == t, (nm, s_, t); water += m[nm][1]; s_ = t
+print("  3/5 jugs, 'always fill the 3 L jug' route:", len(route), "actions, water drawn", water)
+# Tower of Hanoi, 3 discs: states = peg of each disc
+han = {(0, 0, 0): 0}; q = deque([(0, 0, 0)])
+while q:
+    s_ = q.popleft()
+    for frm in range(3):
+        for to in range(3):
+            if frm == to: continue
+            top = [d for d in range(3) if s_[d] == frm]
+            if not top: continue
+            d = min(top)
+            if any(s_[e] == to and e < d for e in range(3)): continue
+            t = tuple(to if i == d else p_ for i, p_ in enumerate(s_))
+            if t not in han: han[t] = han[s_] + 1; q.append(t)
+print("  Tower of Hanoi (3 discs): states", len(han), "| moves to (2,2,2):", han[(2, 2, 2)])
+# farmer, wolf, goat, cabbage: state = side (0 left, 1 right) of (F, W, G, C)
+def safe(s_):
+    f_, w_, g_, c_ = s_
+    return not (w_ == g_ != f_) and not (g_ == c_ != f_)
+legal = [s_ for s_ in _prod([0, 1], repeat=4) if safe(s_)]
+fd = {(0, 0, 0, 0): 0}; q = deque([(0, 0, 0, 0)])
+while q:
+    s_ = q.popleft()
+    for item in (None, 1, 2, 3):
+        if item is not None and s_[item] != s_[0]: continue
+        t = list(s_); t[0] = 1 - t[0]
+        if item is not None: t[item] = 1 - t[item]
+        t = tuple(t)
+        if safe(t) and t not in fd: fd[t] = fd[s_] + 1; q.append(t)
+print("  farmer-wolf-goat-cabbage: legal states", len(legal), "of 16 | reachable", len(fd), "| crossings to (1,1,1,1):", fd[(1, 1, 1, 1)])
+inv = lambda s_: sum(1 for i in range(8) for j in range(i + 1, 8) if s_[i] > s_[j])
+print("  8-puzzle inversion parity: lecture start", inv("28316475"), "| goal", inv("12384765"), "| same parity, so solvable",
+      "| vacuum world (2 squares): 2 positions x 2^2 dirt =", 2 * 2 ** 2, "states")
