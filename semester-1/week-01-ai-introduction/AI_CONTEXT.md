@@ -12,6 +12,11 @@ last_reviewed: 2026-12-12
 
 ## Status
 
+**Notes generated (2026-12-13):** `Week01_AI_Introduction_Revision.pdf`, built by
+`tools/notes/build_week01_pdf.py`. It follows the guidance below. Beyond the slides, it adds
+the AIMA four approaches, the Turing test, rational agents, PEAS, a short history and the
+AIMA environment subtleties. Starred cells mark debatable classifications.
+
 Covered by the lecturer's Week 1 deck; the numbering matches the catalogue. The deck covers:
 
 - definitions of AI;
