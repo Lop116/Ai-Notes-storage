@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 1 practice quiz</title>
+<meta name="claude:search" content="An interactive multiple-choice revision quiz on an introductory artificial intelligence lecture: definitions of AI, the Turing test, symbolic and non-symbolic AI, agents and PEAS, and the D-SOAKED environment properties. Pick an answer to see at once whether it is right, with an explanation, then see a score by topic at the end. Like a flashcard or self-test app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e6f4f9);--card:light-dark(#ffffff,#0c3242);--line:light-dark(#b8d9e5,#1d4b5e);--soft:light-dark(#4a6673,#9fc2cf);--pink:#ff2e7e;--ok:light-dark(#0f7a4a,#4fd39a);--okbg:light-dark(#e3f6ec,#0f3b2c);--bad:light-dark(#c2185b,#ff7aa8);--badbg:light-dark(#fde7ef,#3d1328)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:860px;margin:0 auto}
+h1,h2{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}
+header p{margin:8px 0 0;color:var(--soft)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:16px 0 4px}
+.chips button{flex:none}
+button{font:inherit;color:inherit;cursor:pointer;border-radius:999px;border:1.5px solid var(--line);background:var(--card);min-height:44px;padding:0 16px}
+button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main .wrap{background:var(--card);border-radius:20px;padding:clamp(18px,4vw,36px);box-shadow:0 1px 0 var(--line)}
+.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--soft);font-size:14px}
+.meta b{color:var(--ink)}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin:14px 0 22px}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.dots i.ok{background:var(--ok)}.dots i.bad{background:var(--bad)}.dots i.now{outline:2px solid var(--pink);outline-offset:2px}
+h2{font-size:clamp(22px,3.2vw,30px);line-height:1.2;font-weight:500}
+ol{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+ol button{width:100%;text-align:left;border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;line-height:1.4}
+ol button span{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:14px;border:1.5px solid var(--line)}
+ol button:hover:not(:disabled){border-color:var(--ink)}
+ol button:disabled{cursor:default}
+ol button.ok{background:var(--okbg);border-color:var(--ok)}
+ol button.ok span{background:var(--ok);border-color:var(--ok);color:var(--card)}
+ol button.bad{background:var(--badbg);border-color:var(--bad)}
+ol button.bad span{background:var(--bad);border-color:var(--bad);color:var(--card)}
+ol button.dim{opacity:.55}
+.fb{margin-top:18px;padding:14px 16px;border-radius:14px;border-left:5px solid var(--ok);background:var(--okbg)}
+.fb.bad{border-color:var(--bad);background:var(--badbg)}
+.fb p{margin:4px 0 0}
+.fb small{display:block;margin-top:8px;color:var(--soft);font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;justify-content:flex-end}
+.go{background:var(--pink);border-color:var(--pink);color:#fff;font-weight:600}
+.big{font-family:"Space Grotesk",Inter,sans-serif;font-size:clamp(56px,10vw,88px);line-height:1;color:var(--pink)}
+.bars{display:grid;gap:10px;margin-top:22px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14px}
+.bar div{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar div i{display:block;height:100%;background:var(--ok)}
+.bar b{text-align:right}
+.hint{color:var(--soft);font-size:13px;margin-top:16px}
+@media(prefers-reduced-motion:no-preference){ol button{transition:background .15s,border-color .15s}}
+@media(max-width:520px){.bar{grid-template-columns:minmax(0,1fr) 3em}.bar div{grid-column:1/-1;grid-row:2}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Week 1 practice quiz</h1>
+<p>ICT 2210Y · Introduction to AI · pick an answer to see at once whether it is right, and why</p>
+<div class="chips" id="chips" role="group" aria-label="Topic"></div>
+</div></header>
+<main class="band" style="padding-top:0"><div class="wrap" id="card"><h2>Loading the questions…</h2></div></main>
+<script>
+{
+const T={all:"All topics",ai:"What is AI",sym:"Symbolic vs non-symbolic",ag:"Agents and PEAS",ds:"D-SOAKED",hist:"History and applications",deep:"Go deeper"};
+// o[0] is always the correct option; options are shuffled when shown.
+const Q=[
+{t:"ai",q:"Which of these is John McCarthy's definition of AI?",o:["\"The science and engineering of making intelligent machines, especially intelligent computer programs\"","\"Anything we don't know how to make a computer do yet\"","\"The study of making machines behave as if they had human intelligence\"","\"A computer-based system that can represent, reason about and interpret data\""],e:"McCarthy coined the term \"artificial intelligence\" in 1955. The other three also appear in the lecture, but they are not his.",s:"Lecture"},
+{t:"ai",q:"\"AI is anything we don't know how to make a computer do yet.\" What does this imply?",o:["Once a problem is solved, people stop calling it AI","AI can never be achieved by computers","Only unsolved problems are worth studying","AI must imitate human consciousness"],e:"This is the \"AI effect\": chess engines and route planners were once AI, and are now seen as ordinary software.",s:"Lecture"},
+{t:"ai",q:"The Turing test measures which of the four AIMA approaches to AI?",o:["Acting humanly","Thinking humanly","Thinking rationally","Acting rationally"],e:"The judge sees only behaviour (text replies), not the thought process, and the standard is a human. So it is acting humanly.",s:"AIMA 1.1"},
+{t:"ai",q:"Which approach to AI does the AIMA textbook adopt?",o:["Acting rationally: the rational-agent approach","Thinking humanly: cognitive modelling","Acting humanly: passing the Turing test","Thinking rationally: the laws of thought"],e:"Acting rationally is more general than \"laws of thought\" (correct inference is only one way to act well). It is also easier to define precisely than copying humans.",s:"AIMA 1.1"},
+{t:"ai",q:"What does a rational agent do?",o:["Picks the action expected to maximise its performance measure, given its percepts and knowledge","Always picks the action with the best actual outcome","Copies what a human expert would do","Thinks in exactly the way the human brain does"],e:"Rational is not all-knowing: the agent maximises the expected outcome with the information it has. A bad outcome from bad luck is still rational.",s:"AIMA 2.2"},
+{t:"ai",q:"Which of these describes consciousness rather than intelligence?",o:["Subjective awareness of one's own experience","Reasoning and problem solving","Learning and adapting","Making decisions"],e:"The lecture separates the two: intelligence is about what a system can do; consciousness is about experience and self-awareness. A system can be intelligent with no consciousness.",s:"Lecture, your notes"},
+{t:"sym",q:"\"IF temperature > 38 THEN fever = True\" is an example of:",o:["Symbolic AI","Non-symbolic AI","A neural network","Reinforcement learning"],e:"The knowledge is an explicit rule that a person wrote and can read. That is symbolic AI.",s:"Your notes"},
+{t:"sym",q:"According to the lecture, which is a weakness of non-symbolic AI?",o:["It is hard to debug, and its quality can only be guaranteed by testing","It needs a complete understanding of the problem domain","All its rules must be written by hand","It cannot learn from examples"],e:"The skills are implicit in learned weights, so you cannot read off why it decided something. The other options describe symbolic AI, or are false.",s:"Lecture"},
+{t:"sym",q:"What is the main limitation of symbolic AI?",o:["You must understand the problem well enough to write the rules","It cannot be debugged","It needs huge labelled datasets","Its decisions cannot be explained"],e:"Symbolic AI is understandable and debuggable, but it struggles when the domain is poorly understood: how do you write rules for \"what a dog looks like\"?",s:"Lecture"},
+{t:"sym",q:"\"Teach, teach, teach, then deploy\" describes which kind of AI?",o:["Non-symbolic AI","Symbolic AI","Expert systems","Search-based planning"],e:"Non-symbolic systems learn skills from many examples before they are used, with no need for a full understanding of the domain.",s:"Lecture"},
+{t:"sym",q:"A robot navigates with a map and a set of movement rules. This is:",o:["A model-driven system","A data-driven system","Non-symbolic AI","Unsupervised learning"],e:"Model-driven = an explicit representation and rules (here a map). A data-driven system would learn how to move from many examples.",s:"Lecture, your notes"},
+{t:"sym",q:"A spam filter learns from thousands of emails labelled \"spam\" or \"not spam\". This is:",o:["Data-driven","Model-driven","Symbolic AI","Rule-based"],e:"Nobody writes the rules; the patterns come from a large, varied set of labelled examples.",s:"Your notes"},
+{t:"ag",q:"What is the correct order of the intelligent-agent loop?",o:["Perception → cognition → action","Cognition → perception → action","Action → perception → cognition","Perception → action → cognition"],e:"Sensors perceive, cognition decides (reasons, plans, learns), actuators act. The environment then changes and the loop starts again.",s:"Lecture"},
+{t:"ag",q:"For an automated taxi, which of these is an actuator?",o:["Steering wheel","GPS","Cameras","Speedometer"],e:"Actuators change the world: steering, accelerator, brake, horn, display. GPS, cameras and the speedometer are sensors.",s:"AIMA 2.3 (PEAS)"},
+{t:"ag",q:"In PEAS, what does the P stand for?",o:["Performance measure","Percepts","Plan","Programs"],e:"PEAS = Performance measure, Environment, Actuators, Sensors. For the taxi, P is safe, fast, legal and comfortable, with maximum profit.",s:"AIMA 2.3"},
+{t:"ag",q:"Which type of agent keeps an internal state to track the parts of the world it cannot currently see?",o:["Model-based reflex agent","Simple reflex agent","Table-driven agent","Random agent"],e:"It uses a model of how the world changes to update its internal state, which handles partial observability.",s:"AIMA 2.4"},
+{t:"ag",q:"A simple reflex agent works well only when the environment is:",o:["Fully observable","Multi-agent","Continuous","Stochastic"],e:"It acts on the current percept only. If that percept does not reveal the whole state, it can loop or fail.",s:"AIMA 2.4"},
+{t:"ag",q:"A taxi can reach the airport by several routes and picks the fastest, safest and cheapest one. What type of agent is it?",o:["Utility-based agent","Goal-based agent","Simple reflex agent","Model-based reflex agent"],e:"A goal only says \"arrived or not\". A utility function scores how good each way of getting there is, so the agent can trade off speed, safety and cost.",s:"AIMA 2.4"},
+{t:"ds",q:"In D-SOAKED, what does the K stand for?",o:["Known vs unknown","Knowledge-based vs learned","Kinematic vs static","Key states vs non-key states"],e:"Known: the agent knows the rules (the results of its actions). D-S-O-A-K-E-D = Deterministic, Static, Observable, Agents, Known, Episodic, Discrete.",s:"Lecture"},
+{t:"ds",q:"One slide classifies chess as \"episodic\". What is the correct classification?",o:["Sequential, because each move affects the choices available later","Episodic, because each game is separate from the next","Episodic, because the agent sees the whole board","Sequential, because the opponent is unpredictable"],e:"This is an error in the slides: the lecturer's own D-SOAKED table uses chess as the example of a sequential environment. What matters is whether one decision affects later ones.",s:"Slide error"},
+{t:"ds",q:"Which task is episodic?",o:["Sorting mail: each letter is handled on its own","Playing chess","Driving a taxi","Playing football"],e:"In an episodic task each decision is independent: how you sort this letter does not change the next one. The lecture's other example is an image classifier labelling one photo at a time.",s:"Lecture"},
+{t:"ds",q:"A pedestrian is hidden behind a truck. This makes driving:",o:["Partially observable","Stochastic","Unknown","Episodic"],e:"The sensors cannot see the whole relevant state at once. That is partial observability (the \"O\" in D-SOAKED).",s:"Your notes"},
+{t:"ds",q:"Why is a self-driving car in the rain stochastic?",o:["The same action does not always lead to the same next state (it may skid)","It has many sensors","Other cars are present","The world keeps changing while it decides"],e:"Stochastic = the outcome of an action is uncertain. \"The world changes while it decides\" is dynamic, and \"other cars\" is multi-agent: different properties.",s:"Lecture"},
+{t:"ds",q:"An environment is dynamic when:",o:["It can change while the agent is deliberating","The agent has to move","There are random outcomes","There is more than one agent"],e:"The lecture's pair is an empty house (static) vs a roller coaster (dynamic). Chess without a clock is static; traffic is dynamic.",s:"Lecture"},
+{t:"ds",q:"Why is driving continuous?",o:["Speed, position and steering angle take values in a range, not from a fixed list","The trip never ends","Cars move all the time","There are many drivers"],e:"Discrete vs continuous is about the states, percepts and actions: chess has a finite set of positions and moves; driving has real-valued quantities.",s:"Lecture"},
+{t:"ds",q:"In solitaire you know all the rules, but some cards are face down. Classify it.",o:["Known and partially observable","Unknown and fully observable","Unknown and partially observable","Known and fully observable"],e:"Known/unknown is about the rules (what actions do); observable is about what you can see now. The two are independent, which is a favourite trick question.",s:"AIMA 2.3.2"},
+{t:"ds",q:"Which set of properties makes an environment hardest for an agent?",o:["Partially observable, stochastic, sequential, dynamic, continuous, multi-agent, unknown","Fully observable, deterministic, episodic, static, discrete, single agent, known","Fully observable, stochastic, episodic, static, discrete, single agent, known","Partially observable, deterministic, episodic, static, discrete, single agent, known"],e:"Each \"hard side\" property adds difficulty. Taxi driving sits on almost all of them, which is why it is AIMA's running example.",s:"AIMA 2.3"},
+{t:"ds",q:"Which of these is a multi-agent environment?",o:["Football","Solving a maze","Route planning for one delivery robot","Sorting mail"],e:"Football has teammates (cooperative) and opponents (competitive). The lecture pairs maze (single agent) with football (multi-agent).",s:"Lecture"},
+{t:"hist",q:"In which year did IBM's Deep Blue beat world chess champion Garry Kasparov?",o:["1997","1989","2007","2016"],e:"1997. In 2007 checkers was solved, and in 2016 AlphaGo beat Lee Sedol at Go.",s:"Lecture"},
+{t:"hist",q:"What happened to checkers in 2007?",o:["It was solved: perfect play by both sides gives a draw","A program first beat a human champion","It was shown that it can never be solved","A neural network learned it from self-play alone"],e:"Schaeffer's Chinook team published the proof in Science in 2007, using endgame databases of up to 10 pieces.",s:"Lecture"},
+{t:"hist",q:"Why is image classification (for example \"is this a dog?\") hard to do with hand-written rules?",o:["There is no precise \"dictionary definition\" of what a dog looks like","Computers cannot store images","Dogs are too rare in photos","The rules would be too short"],e:"That is why it is done with supervised neural networks trained on many labelled images, at the cost of needing lots of data.",s:"Lecture"},
+{t:"hist",q:"How did game-playing systems such as AlphaGo combine techniques?",o:["Tree search plus a neural network to evaluate board positions","Only hand-written rules","Only a lookup table of all positions","Only random moves"],e:"Valuing a Go board is too hard to write by hand, so a learned evaluation guides the search. Symbolic and non-symbolic AI work together here.",s:"Lecture"},
+{t:"hist",q:"The lecture lists \"time-consuming computation\" as a challenge for intelligent systems. Why?",o:["The plan may be out of date by the time it is found","Computers are too expensive","Programs never finish","Data cannot be stored"],e:"In a dynamic world, slow deliberation is itself a risk. The other challenges listed are uncertainty (sensor noise, execution limits) and a dynamic world.",s:"Lecture"},
+{t:"deep",q:"What does Searle's Chinese Room argument claim?",o:["Manipulating symbols by rules can produce correct behaviour without any understanding","Computers can never pass the Turing test","Chinese is too hard for computers","Neural networks understand language better than rules do"],e:"The person in the room follows rules and gives perfect Chinese answers without understanding a word. So passing a behavioural test may not prove understanding.",s:"Go deeper"},
+{t:"deep",q:"Moravec's paradox says that:",o:["High-level reasoning is easy for computers, while basic perception and movement are hard","Computers will always be slower than brains","Robots are easier to build than chess programs","Learning is impossible without consciousness"],e:"Chess was beaten in 1997, but folding laundry or walking on rough ground is still hard. Evolution spent millions of years tuning our sensorimotor skills.",s:"Go deeper"},
+{t:"deep",q:"Why do large language models sometimes \"hallucinate\" false facts?",o:["They are trained to produce plausible next words, not to check facts","They copy text from the internet live","They are deliberately programmed to lie","They have too little training data in every case"],e:"Fluent and plausible is not the same as true. This links to the lecture's note that LLMs have limited reasoning.",s:"Go deeper"},
+{t:"deep",q:"What does Herbert Simon's idea of bounded rationality mean?",o:["Real agents, with limited time and computation, settle for good-enough decisions","Agents must always find the perfect action","Rationality only applies to humans","Agents can only act in bounded (finite) worlds"],e:"Perfect rationality is often too expensive to compute. Simon called settling for good enough \"satisficing\". This is why AI uses heuristics (week 4).",s:"Go deeper"},
+{t:"deep",q:"How does the EU AI Act mainly regulate AI?",o:["By the risk level of each use: unacceptable, high, limited or minimal","By banning all neural networks","By the size of the company that builds it","By the programming language used"],e:"Social scoring is banned (unacceptable risk); medical and hiring systems are high-risk with strict duties; chatbots must disclose that they are AI.",s:"Go deeper"},
+{t:"deep",q:"Newell and Simon's physical symbol system hypothesis claims that:",o:["A physical symbol system has the necessary and sufficient means for general intelligent action","Only biological brains can be intelligent","Symbols are useless for AI","Intelligence needs a physical body"],e:"It is the founding bet of symbolic AI (1976). Its limits, for example perception, helped motivate non-symbolic approaches.",s:"Go deeper"}
+];
+Q.forEach((x,i)=>x.id=i);
+const L="ABCD";
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[c]);
+let S;
+function round(topic,ids){
+  ids=ids||Q.filter(x=>topic==="all"||x.t===topic).map(x=>x.id);
+  S={topic,ids:shuf(ids),i:0,picks:{},perm:{}};
+  S.ids.forEach(id=>S.perm[id]=shuf([0,1,2,3]));
+  draw();
+}
+const card=document.getElementById("card"),chips=document.getElementById("chips");
+function drawChips(){
+  chips.innerHTML=Object.keys(T).map(k=>{const n=k==="all"?Q.length:Q.filter(x=>x.t===k).length;
+    return `<button id="chip-${k}" data-k="${k}" aria-pressed="${S.topic===k}">${T[k]} · ${n}</button>`}).join("");
+}
+function score(){return S.ids.filter(id=>S.picks[id]===0).length}
+function answered(){return S.ids.filter(id=>id in S.picks).length}
+function draw(){
+  drawChips();
+  if(S.i>=S.ids.length)return drawEnd();
+  const id=S.ids[S.i],x=Q[id],pick=S.picks[id],done=pick!==undefined;
+  const dots=S.ids.map((d,k)=>`<i class="${d in S.picks?(S.picks[d]===0?"ok":"bad"):""}${k===S.i?" now":""}"></i>`).join("");
+  const opts=S.perm[id].map((o,k)=>{
+    let c="";if(done){c=o===0?"ok":(o===pick?"bad":"dim")}
+    return `<li><button id="opt-${k}" data-o="${o}" class="${c}" ${done?"disabled":""}><span>${L[k]}</span>${esc(x.o[o])}</button></li>`}).join("");
+  const right=pick===0;
+  const fb=done?`<div class="fb ${right?"":"bad"}" role="status"><strong>${right?"Correct.":"Not quite. The answer is "+L[S.perm[id].indexOf(0)]+"."}</strong><p>${esc(x.e)}</p><small>${esc(T[x.t])} · ${esc(x.s)}</small></div>`:"";
+  card.innerHTML=`<div class="meta"><span>Question <b>${S.i+1}</b> of ${S.ids.length} · ${esc(T[x.t])}</span><span>Score <b>${score()}</b> / ${answered()}</span></div>
+  <div class="dots" aria-hidden="true">${dots}</div><h2>${esc(x.q)}</h2><ol>${opts}</ol>${fb}
+  <div class="row">${S.i>0?'<button id="prev">Back</button>':""}${done?`<button id="next" class="go">${S.i+1<S.ids.length?"Next question":"See my score"}</button>`:'<button id="skip">Skip</button>'}</div>
+  <p class="hint">Keys: A–D or 1–4 to answer, Enter for the next question.</p>`;
+  if(done)document.getElementById("next").focus();
+}
+function drawEnd(){
+  const n=S.ids.length,sc=score(),miss=S.ids.filter(id=>S.picks[id]!==0);
+  const tops=[...new Set(S.ids.map(id=>Q[id].t))];
+  const bars=tops.map(t=>{const ids=S.ids.filter(id=>Q[id].t===t),r=ids.filter(id=>S.picks[id]===0).length;
+    return `<div class="bar"><span>${esc(T[t])}</span><div><i style="width:${100*r/ids.length}%"></i></div><b>${r}/${ids.length}</b></div>`}).join("");
+  const pct=Math.round(100*sc/n);
+  const msg=pct>=80?"Exam-ready on this topic. Try another topic, or a new shuffled round.":pct>=50?"Good base. Retry the ones you missed, then reread those boxes in the PDF.":"Reread the notes for the topics with short bars, then retry the ones you missed.";
+  card.innerHTML=`<div class="big">${sc}/${n}</div><h2 style="margin-top:10px">${pct}% correct</h2><p>${msg}</p>
+  <div class="bars">${bars}</div>
+  <div class="row">${miss.length?`<button id="retry" class="go">Retry the ${miss.length} I missed</button>`:""}<button id="again">New shuffled round</button></div>`;
+}
+function pickOpt(o){const id=S.ids[S.i];if(id in S.picks)return;S.picks[id]=o;draw()}
+card.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.o!==undefined)pickOpt(+b.dataset.o);
+  else if(b.id==="next"||b.id==="skip"){S.i++;draw()}
+  else if(b.id==="prev"){S.i--;draw()}
+  else if(b.id==="retry")round(S.topic,S.ids.filter(id=>S.picks[id]!==0));
+  else if(b.id==="again")round(S.topic);
+});
+chips.addEventListener("click",e=>{const b=e.target.closest("button");if(b)round(b.dataset.k)});
+document.addEventListener("keydown",e=>{
+  if(e.target.closest&&e.target.closest("#chips"))return;
+  if(!S||S.i>=S.ids.length)return;
+  const k=e.key.toUpperCase();let n=L.indexOf(k);if(n<0&&"1234".includes(k)&&k)n=+k-1;
+  if(n>=0&&n<4){const id=S.ids[S.i];if(!(id in S.picks))pickOpt(S.perm[id][n])}
+  else if(e.key==="Enter"&&S.ids[S.i] in S.picks&&e.target.tagName!=="BUTTON"){e.preventDefault();S.i++;draw()}
+});
+window.claude?.hot?.snapshot?.(()=>S);
+const start=d=>{if(d&&d.ids&&d.perm){S=d;draw()}else round("all")};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
