@@ -16,6 +16,8 @@
 
 ## Lecture notes
 
+Printable revision notes: [Week06_Distances_and_DP_Revision.pdf](Week06_Distances_and_DP_Revision.pdf) (16 pages, A4, with "Go deeper" boxes).
+
 
 ## Key concepts and definitions
 

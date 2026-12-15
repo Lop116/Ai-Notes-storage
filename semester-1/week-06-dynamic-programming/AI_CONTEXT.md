@@ -5,12 +5,27 @@ topic: Distance measures and heuristics, Edit Distance in NLP
 coverage: partial
 sources: ["Lecture slides: AI_Dist_measures.pdf (B Durgahee 2025, titled 'Week 5: Distance Measures', 40 pp)", "Tutorial: Tutorial2.pdf ('TUTORIAL 2: Distance Measures and Dynamic Programming', 2 pp)", "Lab: Lab2_DP.pdf ('Lab2: Distances and Dynamic Programming', 3 pp; header 'CSE3090Y Semester II, Feb 11, 2018, B. Durgahee')", "Class notebook: Artificial_Intelligence__260922_100935.pdf (291 pp: the lecturer's decks for weeks 1-6 with the user's handwritten class annotations, Tutorial 1, Tutorial 1a and a minimax tutorial), pp. 188-228"]
 readings: ["AIMA Ch 22.1, 22.2", "SLP Ch 2.5"]
-last_reviewed: 2026-12-12
+last_reviewed: 2026-12-15
 ---
 
 # Week 6: AI context
 
 ## Status
+
+**Notes generated (2026-12-15):** `Week06_Distances_and_DP_Revision.pdf` (16 pages), built by
+`tools/notes/build_week06_pdf.py`. Every number, DP table, backtrace and alignment is computed by
+the builder and asserted against the verified results below; the three Lab 2 code listings are
+executed during the build. It fills these gaps:
+- Hamming and Sørensen-Dice with examples, and a Hamming walk-through of 2026 exam Q3(b);
+- which measures are metrics, with a proof that 1 − cos θ breaks the triangle inequality;
+- the DP idea (optimal substructure, overlapping subproblems), with call counts for the lab's
+  plain recursion (67,570,078 for 11 × 11 letters vs 144 table cells);
+- both blank lecture exercises worked in full (abcdef/bdaefc = 4; STALL → TABLE = 4 with
+  substitution cost 2, 3 with cost 1, with tables and backtraces);
+- DP outside NLP: grid path finding and Bellman-Ford sweeps as a preview of value iteration;
+- 26 revision questions and practice problems with answers.
+
+The new numbers are checked in `tools/verify_sources.py`, section "WEEK 6 NOTES".
 
 The lecturer's own slides cover this week. They are titled "Week 5", because the
 lecturer labels the topics of catalogue weeks 6-9 one week earlier (see the root

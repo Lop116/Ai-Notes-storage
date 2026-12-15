@@ -1463,3 +1463,36 @@ L_ = F(1,2)*min(3,7) + F(1,2)*min(5,9); R_ = F(4,5)*min(6,8) + F(1,5)*min(0,10)
 print("  practice P4 expectiminimax: Left", L_, "Right", R_, "-> MAX picks", "Right" if R_ > L_ else "Left",
       "| treating chance as MIN: Left", min(3,5), "Right", min(6,0))
 print("  practice P5: gamble 1/4 x + 3/4*4 > 6 when x >", (6 - F(3,4)*4) / F(1,4))
+
+print("\n=== WEEK 6 NOTES: metric checks, DP call counts, path-finding DP, practice ===")
+from functools import lru_cache as _lru
+def w6_cos(a, b): return sum(x*y for x, y in zip(a, b)) / sqrt(sum(x*x for x in a)) / sqrt(sum(x*x for x in b))
+_a, _b, _c = (1, 0), (1, 1), (0, 1)
+print("  1 - cos triangle check: d(a,c) =", round(1 - w6_cos(_a, _c), 4), "| d(a,b) + d(b,c) =", round(2 - w6_cos(_a, _b) - w6_cos(_b, _c), 4),
+      "-> M4 fails | angles:", round(degrees(acos(w6_cos(_a, _c)))), "=", round(degrees(acos(w6_cos(_a, _b)))), "+", round(degrees(acos(w6_cos(_b, _c)))))
+print("  Dice(A,B) tutorial sets =", Fr(2 * len(A & B), len(A) + len(B)), "| Hamming karolin/kathrin =", sum(x != y for x, y in zip("karolin", "kathrin")))
+@_lru(None)
+def _calls(i, j): return 1 if i == 0 or j == 0 else 1 + _calls(i-1, j-1) + _calls(i-1, j) + _calls(i, j-1)
+print("  plain-recursion calls for n x n letters (lab's edDistRecursive):", [(n, _calls(n, n), (n + 1) ** 2) for n in (2, 4, 6, 8, 10, 11, 12)])
+_BG = {"S": [("A", 1), ("B", 4)], "A": [("B", 2), ("G", 6)], "B": [("G", 1)], "G": []}
+_V = {s: (0 if s == "G" else float("inf")) for s in _BG}; _hist = [dict(_V)]
+while True:
+    _N = {s: (0 if s == "G" else min((c + _V[t] for t, c in _BG[s]), default=float("inf"))) for s in _BG}
+    if _N == _V: break
+    _V = _N; _hist.append(dict(_V))
+print("  Bellman-Ford / value-iteration sweeps (S, A, B, G):", [tuple(h[s] for s in "SABG") for h in _hist])
+def _grid(G):
+    n = len(G); M = [[0] * n for _ in range(n)]
+    for i in range(n):
+        for j in range(n):
+            prev = [M[i-1][j]] * (i > 0) + [M[i][j-1]] * (j > 0)
+            M[i][j] = G[i][j] + (min(prev) if prev else 0)
+    return M
+print("  grid DP (lecture-style example):", _grid([[1, 3, 1, 2], [1, 5, 1, 3], [4, 2, 1, 1], [2, 1, 4, 1]]), "| practice P6:", _grid([[2, 1, 3], [4, 1, 1], [1, 5, 2]]))
+_p, _q = (1, -2, 3), (4, 2, -1); print("  practice P1 L1, L2, Linf:", lp(_p, _q))
+_sh = lambda w: {w[i:i+2] for i in range(len(w) - 1)}
+print("  practice P2 night/nacht bigrams: Jaccard", Fr(len(_sh("night") & _sh("nacht")), len(_sh("night") | _sh("nacht"))),
+      "Dice", Fr(2 * len(_sh("night") & _sh("nacht")), 8), "| P3 cos((3,4),(4,3)) =", w6_cos((3, 4), (4, 3)))
+print("  practice P4 kitten->sitting sub1", edit("kitten", "sitting", 1)[-1][-1], "sub2", edit("kitten", "sitting", 2)[-1][-1],
+      "| P5 SUNDAY->SATURDAY indel", edit("SUNDAY", "SATURDAY", allow_sub=False)[-1][-1], "LCS", lcs("SUNDAY", "SATURDAY"),
+      "lev1", edit("SUNDAY", "SATURDAY", 1)[-1][-1])
