@@ -27,6 +27,8 @@ pdfmetrics.registerFont(TTFont("Body-I", LIB + "LiberationSans-Italic.ttf"))
 pdfmetrics.registerFont(TTFont("Body-BI", LIB + "LiberationSans-BoldItalic.ttf"))
 pdfmetrics.registerFont(TTFont("Sym", DJV + "DejaVuSans.ttf"))
 pdfmetrics.registerFont(TTFont("Sym-B", DJV + "DejaVuSans-Bold.ttf"))
+pdfmetrics.registerFont(TTFont("Mono", LIB + "LiberationMono-Regular.ttf"))
+pdfmetrics.registerFont(TTFont("Mono-B", LIB + "LiberationMono-Bold.ttf"))
 addMapping("Body", 0, 0, "Body"); addMapping("Body", 1, 0, "Body-B")
 addMapping("Body", 0, 1, "Body-I"); addMapping("Body", 1, 1, "Body-BI")
 
@@ -66,6 +68,8 @@ CELLB = st("cellb", fontName="Body-B", fontSize=8.6, leading=11, spaceAfter=0)
 CELLC = st("cellc", fontSize=8.2, leading=10, spaceAfter=0, alignment=TA_CENTER)
 HEAD = st("head", fontName="Body-B", fontSize=8.6, leading=11, textColor=colors.white, spaceAfter=0)
 CAP = st("cap", fontName="Body-I", fontSize=8, leading=10, textColor=GREY, alignment=TA_CENTER, spaceBefore=2, spaceAfter=8)
+
+CODE = st("code", fontName="Mono", fontSize=7.9, leading=9.8, spaceAfter=0)
 
 def P(t, s=BODY): return Paragraph(t, s)
 def bullets(items, s=BUL):
@@ -227,3 +231,51 @@ def summary_table(L, R):
 
 def inner_w(): return W - 18   # usable width of a table placed inside a box()
 
+
+
+# ---------------------------------------------------------------- code listings and graphs
+def code_block(src):
+    """A grey, monospaced listing. Leading spaces are kept; text is XML-escaped here."""
+    from reportlab.platypus import XPreformatted
+    esc = src.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    t = Table([[XPreformatted(esc, CODE)]], colWidths=[W])
+    t.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), HexColor("#F4F6F8")), ("BOX", (0, 0), (-1, -1), 0.6, RULE),
+                           ("LEFTPADDING", (0, 0), (-1, -1), 8), ("TOPPADDING", (0, 0), (-1, -1), 6), ("BOTTOMPADDING", (0, 0), (-1, -1), 6)]))
+    return t
+
+def graph(width, height, pos, edges, directed=True, path=None, start=None, goals=(), r=10, x0=0, y0=0, sx=1.0, sy=1.0,
+          path_col=None, d=None, label_size=7.4, node_fill=None):
+    """Draw a node-link graph. pos: {name: (x, y)}; edges: [(u, v, cost or None)].
+    Opposite arcs (u->v and v->u) are drawn side by side. path: list of nodes to highlight."""
+    import math
+    d = d or Drawing(width, height)
+    path_col = path_col or HexColor("#3C8D3A")
+    P_ = lambda n: (x0 + pos[n][0] * sx, y0 + pos[n][1] * sy)
+    on_path = set(zip(path, path[1:])) if path else set()
+    pairs = {(u, v) for u, v, _ in edges}
+    for u, v, w in edges:
+        (x1, y1), (x2, y2) = P_(u), P_(v)
+        L = math.hypot(x2 - x1, y2 - y1) or 1; ux, uy = (x2 - x1) / L, (y2 - y1) / L
+        off = 3.2 if (v, u) in pairs else 0
+        nx_, ny_ = -uy * off, ux * off
+        a = (x1 + ux * r + nx_, y1 + uy * r + ny_); b = (x2 - ux * (r + 1) + nx_, y2 - uy * (r + 1) + ny_)
+        hot = (u, v) in on_path or (not directed and (v, u) in on_path)
+        col = path_col if hot else HexColor("#7D8896"); wd = 2.4 if hot else 1
+        if directed: arrow(d, a[0], a[1], b[0], b[1], col, w=wd, head=5.5)
+        else: d.add(Line(a[0], a[1], b[0], b[1], strokeColor=col, strokeWidth=wd))
+        if w is not None:
+            mx, my = (a[0] + b[0]) / 2 + nx_ * 2.4, (a[1] + b[1]) / 2 + ny_ * 2.4
+            px, py = -uy, ux
+            if off == 0: mx, my = mx + px * 6, my + py * 6
+            d.add(Rect(mx - 6.5, my - 4.6, 13, 9.2, fillColor=colors.white, strokeColor=None))
+            d.add(String(mx, my - 2.6, str(w), fontName="Body-B" if hot else "Body", fontSize=label_size,
+                         fillColor=path_col if hot else GREY, textAnchor="middle"))
+    for n in pos:
+        x, y = P_(n)
+        if node_fill and n in node_fill: fill = node_fill[n]
+        elif n == start: fill = HexColor("#FFF5DD")
+        elif n in goals: fill = HexColor("#E2F3DF")
+        else: fill = HexColor("#EAF1FB")
+        d.add(Circle(x, y, r, fillColor=fill, strokeColor=NAVY, strokeWidth=1.1))
+        d.add(String(x, y - 3.4, n, fontName="Body-B", fontSize=9 if len(n) < 3 else 6.6, textAnchor="middle"))
+    return d

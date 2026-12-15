@@ -1251,3 +1251,54 @@ print("  farmer-wolf-goat-cabbage: legal states", len(legal), "of 16 | reachable
 inv = lambda s_: sum(1 for i in range(8) for j in range(i + 1, 8) if s_[i] > s_[j])
 print("  8-puzzle inversion parity: lecture start", inv("28316475"), "| goal", inv("12384765"), "| same parity, so solvable",
       "| vacuum world (2 squares): 2 positions x 2^2 dirt =", 2 * 2 ** 2, "states")
+
+# ======================================================================
+print("\n=== WEEK 3 NOTES: uninformed-search facts and the practice graph ===")
+# ======================================================================
+# exponential growth (AIMA-style table): b = 10, 1 million nodes per second, 1 KB per node
+for d_ in (2, 4, 6, 8, 10, 12, 14, 16):
+    n_ = sum(10 ** i for i in range(d_ + 1)); sec = n_ / 1e6
+    print(f"  b=10 depth {d_:2d}: nodes {n_:.3g} | time {sec:.3g} s = {sec/3600:.3g} h = {sec/86400:.3g} days = {sec/3.156e7:.3g} years | memory {n_*1e3:.3g} bytes")
+b_, d_ = 10, 5
+n_ids = sum((d_ - i + 1) * b_ ** i for i in range(1, d_ + 1)); n_bfs = sum(b_ ** i for i in range(1, d_ + 1))
+print("  IDS vs BFS nodes generated (b=10, d=5):", n_ids, "vs", n_bfs, "| ratio", round(n_ids / n_bfs, 3))
+print("  bidirectional (b=10, d=6): 2 x b^(d/2) =", 2 * 10 ** 3, "vs b^d =", 10 ** 6)
+# the class UCS example: goal test on generation returns the wrong answer
+cls = {"S": [("A", 1), ("B", 5), ("C", 15)], "A": [("G", 10)], "B": [("G", 5)], "C": [("G", 5)], "G": []}
+print("  class UCS example, goal test on pop:", ucs(cls, "S", "G")[:2], "| goal test on generation would stop at S-A-G cost", 1 + 10)
+# the notes' Python search function must agree with gs() on every lecture graph
+def nsearch(graph, start, goal, kind):
+    frontier = [(0, start, [start])]; explored = []
+    while frontier:
+        if kind == "bfs": entry = frontier.pop(0)
+        elif kind == "dfs": entry = frontier.pop()
+        else: entry = min(frontier); frontier.remove(entry)
+        g_, node, path = entry
+        if node == goal: return path, g_
+        explored.append(node)
+        kids = graph[node] if kind != "dfs" else graph[node][::-1]
+        for child, cost in kids:
+            if child in explored: continue
+            old = [e for e in frontier if e[1] == child]
+            if old:
+                if kind != "ucs" or old[0][0] <= g_ + cost: continue
+                frontier.remove(old[0])
+            frontier.append((g_ + cost, child, path + [child]))
+for nm, gr, s_, t_ in [("Tutorial 1a", T1a, "A", "L"), ("Q4.10", T1, "S", "G"), ("class test", TST, "A", "G"), ("UCS exercise", ucs_ex, "S", "G")]:
+    gr = {k: v for k, v in gr.items()}; [gr.setdefault(c, []) for v in list(gr.values()) for c, _ in v]
+    res = {k: nsearch(gr, s_, t_, k) for k in ("bfs", "dfs", "ucs")}
+    ref = {k: gs(gr, s_, t_, k) for k in ("bfs", "dfs", "ucs")}
+    ok = all(res[k][0] == ref[k][1] and res[k][1] == ref[k][2] for k in res)
+    print(f"  notes' search() on {nm}: " + " | ".join(f"{k.upper()} {'-'.join(res[k][0])} ({res[k][1]})" for k in res), "| matches gs():", ok)
+# practice graph for the notes
+PG = {"S": [("A", 1), ("B", 4)], "A": [("B", 2), ("C", 5)], "B": [("C", 1), ("D", 6)], "C": [("D", 2), ("G", 7)], "D": [("G", 1)], "G": []}
+for k in ("bfs", "dfs", "ucs"):
+    o, p, c = gs(PG, "S", "G", k); print(f"  practice graph {k.upper()}: expanded {' '.join(o)} | path {'-'.join(p)} cost {c}")
+PGu = {n: [c for c, _ in v] for n, v in PG.items()}
+def dls_g(n, lim, out):
+    out.append(n)
+    if n == "G": return True
+    return lim > 0 and any(dls_g(c, lim - 1, out) for c in PGu[n])
+for lim in range(5):
+    out = []; f_ = dls_g("S", lim, out); print(f"  practice graph IDS limit {lim}: {' '.join(out)}{'  <- goal' if f_ else ''}")
+    if f_: break

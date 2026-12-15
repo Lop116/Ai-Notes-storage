@@ -5,12 +5,34 @@ topic: Search problem formulation, Uninformed Search
 coverage: covered
 sources: ["Lecture slides: AI_Search_I.pdf, slides 15-36 (B Durgahee 2026, 'Week 2 & 3')", "Tutorial: Tutorial1.pdf ('TUTORIAL 1: Search Problem Formulation, SEARCH STRATEGIES', 4 pp), Q4.1, Q4.4-6, Q4.9, Q4.10 (DFS, BFS, UCS)", "Tutorial: Tutorial_1a.pdf ('AI Search', 1 p; Q1 graph BFS/UCS/DFS)", "Class notebook: Artificial_Intelligence__260922_100935.pdf (291 pp: the lecturer's decks for weeks 1-6 with the user's handwritten class annotations, Tutorial 1, Tutorial 1a and a minimax tutorial), pp. 84-114, 183-185", "Past paper: AI_test1_25.26.pdf (class test, semester 1, 3 Oct 2025, 1 hour, 40 marks), Q1(b)(i)"]
 readings: ["AIMA Ch 3.1-3.3", "IAI Ch 1"]
-last_reviewed: 2026-12-12
+last_reviewed: 2026-12-15
 ---
 
 # Week 3: AI context
 
 ## Status
+
+**Notes generated (2026-12-15):** `Week03_Uninformed_Search_Revision.pdf` (18 pages), built by
+`tools/notes/build_week03_pdf.py`. Every trace table (frontier and explored set at each pop) is
+produced by the builder's own search code and asserted against the verified results below. It
+fills these gaps:
+- depth-limited search;
+- bidirectional search, with the Tutorial 1 Q4.9 answers;
+- the full comparison table (AIMA Fig. 3.15);
+- "when does BFS beat DFS";
+- the 3-puzzle BFS tree;
+- a Python implementation (the same code that made the traces).
+
+It also adds a practice graph with answers: BFS and DFS give S-A-C-G (13); UCS gives
+S-A-B-C-D-G (7). Its pink "Go deeper" boxes cover:
+- why graph search remembers states;
+- exponential growth (b = 10);
+- when to test for the goal;
+- why IDS is cheap (123,450 vs 111,110);
+- why UCS must test on pop (the class example: 11 vs 10);
+- UCS as Dijkstra's algorithm, and why it needs non-negative costs.
+
+The new numbers are checked in the "WEEK 3 NOTES" section of `tools/verify_sources.py`.
 
 Covered by the second half of the lecturer's "Week 2 & 3" deck:
 
