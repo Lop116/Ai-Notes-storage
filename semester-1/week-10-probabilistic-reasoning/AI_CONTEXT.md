@@ -5,12 +5,14 @@ topic: Probabilistic Representation and Reasoning (Conditional Independence, Bay
 coverage: covered
 sources: ["Orion: Artificial Intelligence Ch04 Bayesian Networks", "Lecture slides: AI_Bayesian_Nets.pdf (B Durgahee 2025, 'Week 10: AI - Probabilistic Models', 33 pp)", "Tutorial: Tutorial7.pdf ('Tutorial 7: Bayesian Network', 1 p, the student network)", "Past paper: AI_25-26.pdf (final exam, 20 May 2026, 3 hours, 100 marks), Q2(c)"]
 readings: ["AIMA Ch 13.1-13.5"]
-last_reviewed: 2026-12-12
+last_reviewed: 2026-12-15
 ---
 
 # Week 10: AI context
 
 ## Status
+
+**Notes generated (2026-12-15):** `Week10_Bayesian_Networks_Revision.pdf` (14 pages), built by `tools/notes/build_week10_pdf.py`. Every probability is computed by exact enumeration and asserted; every independence verdict is decided by a d-separation checker (moralised ancestral graph) and confirmed numerically. Follows the lecture order (review, Bayes, alarm, chain/fork/collider, d-separation, chain rule, icy road, enumeration) and answers the slides' open items: P(b | j, ¬m) = 0.00513, the LA sprinkler exercise, and the fully connected network for P(D)P(C|D)P(B|CD)P(A|BCD). Worked Tutorial 7 (student network, with independence questions) and final exam 2026 Q2(c). Gaps filled: Bayes' rule with base rates (screening test 15.4%, natural-frequency tree), explaining away in numbers (P(b|a) 0.3736 vs P(b|a,e) 0.0033), certainty factor theory (MB, MD, combination, chaining, Heckerman's criticism), expected utility and value of information (umbrella: 77 vs 70, forecast worth 8.4), variable elimination and sampling. Source errors flagged: .765 rounding, the enumeration-slide numerator, the garbled common-effect and causal-chain lines, "Homes", the 0.00062 rounding, and the Orion "why" column corrections. 28 revision questions, 7 practice problems. Checks: `tools/verify_sources.py` section "WEEK 10 NOTES".
 
 Covered thoroughly. The source works the lecture's burglar-alarm network, a full past-paper
 question (the student network) and 15 practice questions. **Every probability was

@@ -1667,3 +1667,41 @@ def _diag(extra):
     c = [frozenset(k for k, v in zip("BSL", ok) if not v) for ok in _p9((True, False), repeat=3) if not all(ok) and extra(ok)]
     return sorted("".join(sorted(x)) for x in c if not any(o < x for o in c))
 print("  torch off, minimal diagnoses:", _diag(lambda ok: True), "| battery OK:", _diag(lambda ok: ok[0]))
+
+print("\n=== WEEK 10 NOTES (Bayes' rule, Bayes nets, d-separation, CFs, utility) ===")
+_pp = 0.01 * 0.9 + 0.99 * 0.05
+print("  screening test P(+) =", round(_pp, 4), "P(d|+) =", round(0.009 / _pp, 5), "| P1 (2%, 95%, 10%):", round(0.019 / (0.019 + 0.098), 5))
+print("  alarm P(b|a) =", round(net_query(alarm, {"B": T}, {"A": T}), 4), "P(b|a,e) =", round(net_query(alarm, {"B": T}, {"A": T, "E": T}), 4),
+      "| P2 P(a|b) =", round(net_query(alarm, {"A": T}, {"B": T}), 5), "P(j|b) =", round(net_query(alarm, {"J": T}, {"B": T}), 5))
+def _ind10(nodes, x, y, zs):
+    for zv in product([T, Fa], repeat=len(zs)):
+        ev = dict(zip(zs, zv)); b = net_query(nodes, {x: T}, ev)
+        for yv in (T, Fa):
+            e2 = dict(ev); e2[y] = yv
+            if abs(net_query(nodes, {x: T}, e2) - b) > 1e-9: return "dep"
+    return "indep"
+_dia = [("A", [], lambda: .4), ("B", ["A"], lambda a: .7 if a else .2), ("D", ["A"], lambda a: .6 if a else .3),
+        ("C", ["B", "D"], lambda b, d: {(T, T): .9, (T, Fa): .5, (Fa, T): .4, (Fa, Fa): .1}[(b, d)])]
+print("  diamond numeric: B,D", _ind10(_dia, "B", "D", []), "| B,D|A", _ind10(_dia, "B", "D", ["A"]), "| B,D|A,C", _ind10(_dia, "B", "D", ["A", "C"]),
+      "| A,C|B", _ind10(_dia, "A", "C", ["B"]), "| A,C|B,D", _ind10(_dia, "A", "C", ["B", "D"]))
+print("  student numeric: I,H", _ind10(stu, "I", "H", []), "| I,H|E", _ind10(stu, "I", "H", ["E"]), "| G,U|I", _ind10(stu, "G", "U", ["I"]),
+      "| G,U|I,E", _ind10(stu, "G", "U", ["I", "E"]), "| P(g,u) =", round(net_query(stu, {"G": T, "U": T}), 4))
+print("  Orion Q7 car L,G numeric:", _ind10(car, "L", "G", []))
+_flu = [("I", [], lambda: .75), ("C", ["I"], lambda i: .2 if i else .5), ("F", ["I"], lambda i: .7 if i else .25),
+        ("A", ["C", "F"], lambda c, f: {(T, T): .3, (T, Fa): .25, (Fa, T): .1, (Fa, Fa): .35}[(c, f)])]
+print("  exam 2026 Q2(c):", [round(net_query(_flu, q, e), 3) for q, e in [({"C": T}, {}), ({"I": T}, {"C": T}), ({"F": T}, {"C": T}), ({"I": Fa}, {"C": T})]],
+      "| F,C|I", _ind10(_flu, "F", "C", ["I"]))
+print("  icy P(H) =", round(net_query(icy, {"H": T}), 4), "| slide's rounded .95*.8+.05*.1 =", round(.95 * .8 + .05 * .1, 4))
+_rng = __import__("random").Random(10); _acc = _hit = 0
+for _ in range(20000):
+    _i = _rng.random() < .7; _w = _rng.random() < (.8 if _i else .1)
+    if _w: _acc += 1; _hit += _i
+print("  rejection sampling P(I|W) (20000 samples, seed 10):", round(_hit / _acc, 3))
+_cfc10 = lambda a, b: a + b * (1 - a) if a >= 0 and b >= 0 else (a + b * (1 + a) if a < 0 and b < 0 else (a + b) / (1 - min(abs(a), abs(b))))
+print("  CF: MB(0.2->0.6) =", round(0.4 / 0.8, 4), "MD(0.2->0.05) =", round(0.15 / 0.2, 4), "| chain 0.42, 0.71 ->", round(_cfc10(_cfc10(0.42, 0.5), -0.4), 4),
+      "| both negative", round(_cfc10(-0.3, -0.5), 4), "| P6:", round(0.9 * 0.5, 4), round(_cfc10(0.45, 0.48), 4), round(_cfc10(_cfc10(0.45, 0.48), -0.5), 4))
+_U = {("t", 1): 70, ("t", 0): 80, ("l", 1): 0, ("l", 0): 100}; _eu = lambda a, p: p * _U[(a, 1)] + (1 - p) * _U[(a, 0)]
+_pf = 0.3 * 0.8 + 0.7 * 0.1; _prf, _prn = 0.24 / _pf, 0.06 / (1 - _pf)
+_info = _pf * max(_eu("t", _prf), _eu("l", _prf)) + (1 - _pf) * max(_eu("t", _prn), _eu("l", _prn))
+print("  umbrella EU take/leave:", round(_eu("t", .3), 4), round(_eu("l", .3), 4), "| P(rain|fc) =", round(_prf, 4), "P(rain|no fc) =", round(_prn, 4),
+      "| EU with forecast", round(_info, 4), "VPI", round(_info - 77, 4), "| P7 EU invest", 0.4 * 100 + 0.6 * -40, "tie p", round(50 / 140, 4))

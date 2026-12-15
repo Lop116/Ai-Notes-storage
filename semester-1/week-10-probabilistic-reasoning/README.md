@@ -18,6 +18,7 @@
 
 ## Lecture notes
 
+Printable revision notes: [Week10_Bayesian_Networks_Revision.pdf](Week10_Bayesian_Networks_Revision.pdf) (14 pages, A4, with "Go deeper" boxes).
 
 ## Key concepts and definitions
 
