@@ -18,6 +18,8 @@
 
 ## Lecture notes
 
+Printable revision notes: [Week05_Adversarial_Search_Revision.pdf](Week05_Adversarial_Search_Revision.pdf) (21 pages, A4, with "Go deeper" boxes).
+
 
 ## Key concepts and definitions
 

@@ -5,12 +5,27 @@ topic: Adversarial Search, Pruning (minimax, alpha-beta)
 coverage: covered
 sources: ["Orion: Artificial Intelligence Ch03 Minimax", "Lecture slides: AI_Search_III.pdf (B Durgahee 2025, 'Week 4 & 5: AI Search: Adversarial Search', 45 pp)", "Lab: LabMiniMax-TicTacToe.pdf (UoM DICT 'Labsheet 5: Tic Tac Toe - Minimax and Alpha-beta pruning', 5 pp)", "Tutorial: Tutorial1.pdf ('TUTORIAL 1: Search Problem Formulation, SEARCH STRATEGIES', 4 pp), Q4.7-8", "Tutorial: Tutorial3.pdf ('TUTORIAL 3: Expectimax', 2 pp, dice game)", "Tutorial: minimax tutorial (in the class notebook, pp. 186-187; two questions, untitled)", "Class notebook: Artificial_Intelligence__260922_100935.pdf (291 pp: the lecturer's decks for weeks 1-6 with the user's handwritten class annotations, Tutorial 1, Tutorial 1a and a minimax tutorial), pp. 138-182", "Handwritten notes: Ai_261010_213442.pdf (10 pp, the user's own week-1 summary plus one alpha-beta tree), p. 9 alpha-beta tree", "Past paper: AI_test1_25.26.pdf (class test, semester 1, 3 Oct 2025, 1 hour, 40 marks), Q1(c)", "Past paper: AI_25-26.pdf (final exam, 20 May 2026, 3 hours, 100 marks), Q1(b)"]
 readings: ["AIMA Ch 5.1-5.3"]
-last_reviewed: 2026-12-12
+last_reviewed: 2026-12-15
 ---
 
 # Week 5: AI context
 
 ## Status
+
+**Notes generated (2026-12-15):** `Week05_Adversarial_Search_Revision.pdf` (21 pages), built by
+`tools/notes/build_week05_pdf.py`. Every tree figure (minimax values, alpha-beta bounds, [α, β]
+labels, pruned branches) is drawn from the builder's own game-tree code and asserted against the
+verified results below. It fills these gaps:
+- a worked cut-off example: tic-tac-toe "open lines" Eval (centre 4, corner 3, edge 2; at 2 plies
+  the centre is best with value 1), horizon effect, quiescence, iterative deepening;
+- Connect-4 facts (solved 1988, about 4.5 × 10^12 positions, 69 windows of four);
+- the best case of alpha-beta (b^⌈d/2⌉ + b^⌊d/2⌋ − 1) with a table, and why it is about b^(d/2);
+- why Eval must be a positive linear transformation with chance nodes (√ example flips 5 vs 4);
+- [α, β] tables for the lecture tree, tutorial Q1 and the 2026 exam tree;
+- the handwritten tree as a "spot the missed prune" exercise;
+- 28 revision questions and practice trees with answers.
+
+The new numbers are checked in `tools/verify_sources.py`, section "WEEK 5 NOTES".
 
 Covered well. Orion AI Ch03 has 10 practice questions and a 20-question self-test. The
 lecturer's deck (AI_Search_III, "Week 4 & 5") adds:

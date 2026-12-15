@@ -1411,3 +1411,55 @@ for _ in range(1000):
     if attacks(b) == 0: ok += 1; steps_ok.append(st_)
     else: steps_stuck.append(st_)
 print(f"  8-queens steepest-descent hill climbing, 1000 random starts: solved {ok/10:.1f}% | mean steps when solved {sum(steps_ok)/len(steps_ok):.1f}, when stuck {sum(steps_stuck)/len(steps_stuck):.1f}")
+
+print("\n=== WEEK 5 NOTES: cut-off evaluation, ordering, chance, practice trees ===")
+def w5_mm(t, mx):
+    if not isinstance(t, list): return t
+    v = [w5_mm(c, not mx) for c in t]; return max(v) if mx else min(v)
+def w5_ab(t, mx, a=float("-inf"), b=float("inf"), rd=None):
+    if not isinstance(t, list): rd.append(t); return t
+    v = float("-inf") if mx else float("inf")
+    for c in t:
+        x = w5_ab(c, not mx, a, b, rd)
+        if mx:
+            v = max(v, x)
+            if v >= b: break
+            a = max(a, v)
+        else:
+            v = min(v, x)
+            if v <= a: break
+            b = min(b, v)
+    return v
+def w5_order(t, mx, best):
+    if not isinstance(t, list): return t
+    kids = [w5_order(c, not mx, best) for c in t]
+    kids.sort(key=lambda c: w5_mm(c, not mx), reverse=(mx == best)); return kids
+W5L = [(0,1,2),(3,4,5),(6,7,8),(0,3,6),(1,4,7),(2,5,8),(0,4,8),(2,4,6)]
+def w5_eval(b): return sum(all(b[i] != "O" for i in L) for L in W5L) - sum(all(b[i] != "X" for i in L) for L in W5L)
+w5_put = lambda b, i, p: b[:i] + p + b[i+1:]
+E0 = "." * 9
+print("  open-lines Eval after X's first move (centre, corner, edge):", [w5_eval(w5_put(E0, i, "X")) for i in (4, 0, 1)])
+two = {i: min(w5_eval(w5_put(w5_put(E0, i, "X"), j, "O")) for j in range(9) if j != i) for i in range(9)}
+print("  2-ply backed-up values by X's first move (0..8):", [two[i] for i in range(9)], "-> best: centre", two[4])
+print("  position XO./OX./... Eval =", w5_eval("XO.OX...."), "| X wins next move at square 8:",
+      all(("XO.OX...X")[i] == "X" for i in (0, 4, 8)))
+import math as _m
+print("  best-case alpha-beta leaves b^ceil(d/2)+b^floor(d/2)-1 vs b^d:",
+      [(b_, d_, b_**d_, b_**_m.ceil(d_/2) + b_**(d_//2) - 1) for b_, d_ in [(2,4),(3,4),(10,4),(35,4),(35,6)]])
+print("  chess tree 35^100 ~ 10^%.0f" % (100 * _m.log10(35)))
+print("  expectimax scale: A=(0,10 @1/2) vs B=4:", 0.5*0+0.5*10, 4, "| sqrt:", round(0.5*_m.sqrt(10), 2), _m.sqrt(4))
+print("  backgammon rolls: 6 doubles @1/36 + 15 others @1/18 =", F(6,36) + 15*F(1,18))
+win4 = 6*4 + 7*3 + 2*(3*4)
+print("  Connect-4 windows of 4 (rows 24 + columns 21 + diagonals 24):", win4)
+def w5_games(b, p):
+    w = next((b[L[0]] for L in W5L if b[L[0]] != "." and b[L[0]] == b[L[1]] == b[L[2]]), None)
+    if w or "." not in b: return 1
+    return sum(w5_games(w5_put(b, i, p), "O" if p == "X" else "X") for i in range(9) if b[i] == ".")
+print("  tic-tac-toe complete games:", w5_games(E0, "X"))
+pr1 = [[[5,2,7],[3,9]],[[6,1],[8,4,2]],[[2,3],[9,7]]]
+for nm, t in [("as given", pr1), ("best order", w5_order(pr1, True, True)), ("worst order", w5_order(pr1, True, False))]:
+    rd = []; print(f"  practice P1-P3 ({nm}): minimax", w5_mm(t, True), "| alpha-beta", w5_ab(t, True, rd=rd), "| leaves read", len(rd), "of 14")
+L_ = F(1,2)*min(3,7) + F(1,2)*min(5,9); R_ = F(4,5)*min(6,8) + F(1,5)*min(0,10)
+print("  practice P4 expectiminimax: Left", L_, "Right", R_, "-> MAX picks", "Right" if R_ > L_ else "Left",
+      "| treating chance as MIN: Left", min(3,5), "Right", min(6,0))
+print("  practice P5: gamble 1/4 x + 3/4*4 > 6 when x >", (6 - F(3,4)*4) / F(1,4))
