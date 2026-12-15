@@ -5,12 +5,28 @@ topic: Propositional logic and Predicate logic
 coverage: covered
 sources: ["Handout: Essential_Translation_FOL.pdf (4 pp, 'Translation Practice and cues')", "Orion: Logic Ch01 What Formal Logic Is", "Orion: Logic Ch02 English to Formal", "Lecture slides: AI_logic.pdf (B Durgahee 2025, 'Week 6: Propositional Logic and Logic Agents', 63 pp)", "Lecture slides: AI_logic_II_m.pdf (B Durgahee 2025, 'Week 7: First Order Logic', 30 pp)", "Image: AIMA Figure 7.11 'Standard logical equivalences' (user-supplied screenshot)", "Tutorial: Tutorial4.pdf ('Tutorial 4: Propositional Logic', 3 pp), Q1-Q4", "Tutorial: Tutorial5.pdf ('Tutorial 5: First Order Logic (FOL)', 2 pp), translations", "Lab: Lab6_propLogic.pdf (KB construction in Python; inference in week 8)", "Past paper: AI_test1_25.26.pdf (class test, semester 1, 3 Oct 2025, 1 hour, 40 marks), Q2(i)"]
 readings: ["AIMA Ch 7.1-7.5"]
-last_reviewed: 2026-12-12
+last_reviewed: 2026-12-15
 ---
 
 # Week 7: AI context
 
 ## Status
+
+**Notes generated (2026-12-15):** `Week07_Logic_Representation_Revision.pdf` (18 pages), built by
+`tools/notes/build_week07_pdf.py`. The builder has a truth-table engine and a finite-domain FOL
+model checker; every table, model count, verdict and countermodel is computed and asserted, and
+the Python TT-ENTAILS listing is executed during the build. It fills these gaps:
+- TELL / ASK, entailment ⊨ vs derivation ⊢, soundness and completeness;
+- the Wumpus enumeration as a truth table (3 of 8 models; 3 of 128 with AIMA's full R1-R5);
+- Orion's translation table with each usual wrong answer and the row that exposes it;
+- Fig 7.11 plus Orion's extra laws, four false "laws" with countermodels, Tutorial 4 Q2-Q4;
+- CNF steps with the lecture's and AIMA's examples;
+- the five lecture FOL exercises answered, each slip refuted by a small model;
+- quantifier order and duality checked on all 512 relations over 3 objects;
+- the handout's numerical / only / all-but formulas, the class test Q2(i) and Tutorial 5
+  translations, and propositionalisation;
+- 27 revision questions and 7 practice problems with answers.
+New numbers are checked in tools/verify_sources.py, section "WEEK 7 NOTES".
 
 Covered. The Orion pages give propositional translation, connectives and equivalence laws,
 with 20 practice questions. The lecturer's slides add the rest:

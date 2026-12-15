@@ -14,6 +14,7 @@
 
 ## Lecture notes
 
+Printable revision notes: [Week07_Logic_Representation_Revision.pdf](Week07_Logic_Representation_Revision.pdf) (18 pages, A4, with "Go deeper" boxes).
 
 ## Key concepts and definitions
 

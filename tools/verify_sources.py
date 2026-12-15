@@ -1496,3 +1496,64 @@ print("  practice P2 night/nacht bigrams: Jaccard", Fr(len(_sh("night") & _sh("n
 print("  practice P4 kitten->sitting sub1", edit("kitten", "sitting", 1)[-1][-1], "sub2", edit("kitten", "sitting", 2)[-1][-1],
       "| P5 SUNDAY->SATURDAY indel", edit("SUNDAY", "SATURDAY", allow_sub=False)[-1][-1], "LCS", lcs("SUNDAY", "SATURDAY"),
       "lev1", edit("SUNDAY", "SATURDAY", 1)[-1][-1])
+
+print("\n=== WEEK 7 NOTES (propositional and first-order representation) ===")
+from itertools import product as _prod, combinations as _comb
+def _envs(at): return [dict(zip(at, v)) for v in _prod((True, False), repeat=len(at))]
+def _imp(a, b): return (not a) or b
+def _nmod(f, at): return sum(1 for e in _envs(at) if f(e))
+def _eqv(f, g, at): return all(f(e) == g(e) for e in _envs(at))
+def _diff(f, g, at): return next((e for e in _envs(at) if f(e) != g(e)), None)
+_W7 = ["B11", "B21", "P11", "P12", "P21", "P22", "P31"]
+_full = lambda e: (not e["P11"]) and e["B11"] == (e["P12"] or e["P21"]) and e["B21"] == (e["P11"] or e["P22"] or e["P31"]) and not e["B11"] and e["B21"]
+print("  (p and q) or r models:", _nmod(lambda e: (e["p"] and e["q"]) or e["r"], "pqr"), "of 8 | full AIMA Wumpus KB (R1-R5) models:", _nmod(_full, _W7), "of", 2 ** 7,
+      "| entails not P12:", all(not e["P12"] for e in _envs(_W7) if _full(e)), "| entails not P22:", all(not e["P22"] for e in _envs(_W7) if _full(e)))
+print("  B11 <=> (P12 or P21) CNF equivalent:", _eqv(lambda e: e["B"] == (e["P"] or e["Q"]),
+      lambda e: ((not e["B"]) or e["P"] or e["Q"]) and ((not e["P"]) or e["B"]) and ((not e["Q"]) or e["B"]), "BPQ"))
+print("  Orion slips (first differing row): only-if vs converse", _diff(lambda e: _imp(e["P"], e["Q"]), lambda e: _imp(e["Q"], e["P"]), "PQ"),
+      "| unless vs Q=>notP", _diff(lambda e: e["P"] or e["Q"], lambda e: _imp(e["Q"], not e["P"]), "PQ"),
+      "| neither vs notP or notQ", _diff(lambda e: not e["P"] and not e["Q"], lambda e: not e["P"] or not e["Q"], "PQ"))
+_p2 = [lambda e: _imp(_imp(e["P"], e["Q"]) and _imp(e["Q"], e["R"]), _imp(e["P"], e["R"])), lambda e: _imp(e["P"] or e["Q"], e["P"]),
+       lambda e: (e["P"] or e["Q"]) and not e["P"] and not e["Q"]]
+print("  practice P1 (A or B) and not C over ABCD:", _nmod(lambda e: (e["A"] or e["B"]) and not e["C"], "ABCD"),
+      "| P2 model counts over PQR (8 = valid, 0 = unsat):", [_nmod(f, "PQR") for f in _p2],
+      "| P3 CNF ok:", _eqv(lambda e: _imp(e["P"] or e["Q"], e["R"]), lambda e: ((not e["P"]) or e["R"]) and ((not e["Q"]) or e["R"]), "PQR"),
+      "slip row:", _diff(lambda e: _imp(e["P"] or e["Q"], e["R"]), lambda e: (not e["P"]) or (not e["Q"]) or e["R"], "PQR"))
+_kb4 = lambda e: (e["P12"] or e["P21"]) and not (e["P22"] or e["P31"])
+_W4 = ["P12", "P21", "P22", "P31"]
+print("  practice P4 Wumpus variant models:", _nmod(_kb4, _W4), "-> with not P21:", _nmod(lambda e: _kb4(e) and not e["P21"], _W4),
+      "| entails P12 then:", all(e["P12"] for e in _envs(_W4) if _kb4(e) and not e["P21"]))
+# finite-model FOL checks
+def _A(D, f): return all(f(x) for x in D)
+def _E(D, f): return any(f(x) for x in D)
+_D = ["a", "b", "c"]; _pairs = [(x, y) for x in _D for y in _D]
+_rels = [{p for i, p in enumerate(_pairs) if m >> i & 1} for m in range(512)]
+_ord = [lambda L: _A(_D, lambda x: _E(_D, lambda y: (x, y) in L)), lambda L: _E(_D, lambda y: _A(_D, lambda x: (x, y) in L)),
+        lambda L: _A(_D, lambda x: _E(_D, lambda y: (y, x) in L)), lambda L: _E(_D, lambda y: _A(_D, lambda x: (y, x) in L))]
+_cyc, _star = {("a", "b"), ("b", "c"), ("c", "a")}, {("a", "c"), ("b", "c"), ("c", "c")}
+print("  quantifier orders on cycle / star:", [(f(_cyc), f(_star)) for f in _ord],
+      "| pairwise non-equivalent:", all(any(f(L) != g(L) for L in _rels) for f, g in _comb(_ord, 2)),
+      "| ExistsY-ForallX entails ForallX-ExistsY on all 512:", all(_ord[0](L) for L in _rels if _ord[1](L)))
+_subs = [set(c) for r in range(4) for c in _comb(_D, r)]
+_cnt = _ok = 0; _same = True
+for _wz in _subs:
+    for _gb in _subs:
+        for L in _rels:
+            _cnt += 1
+            r1 = not _E(_D, lambda x: x in _wz and _A(_D, lambda y: _imp(y in _gb, (x, y) in L)))
+            r2 = _A(_D, lambda x: _imp(x in _wz, _E(_D, lambda y: y in _gb and (x, y) not in L)))
+            _ok += r1 == r2
+            if r1 != _A(_D, lambda x: _imp(x in _wz, _A(_D, lambda y: _imp(y in _gb, (x, y) not in L)))): _same = False
+print("  practice P5 two forms agree on", _ok, "of", _cnt, "models | same as 'trusts no goblin':", _same)
+_pr = lambda n: n > 1 and all(n % d for d in range(2, int(n ** 0.5) + 1))
+print("  exercise 4 (Goldbach) holds for every even 4..100:", all(any(_pr(y) and _pr(x - y) for y in range(2, x)) for x in range(4, 101, 2)))
+# the five exercises: right vs slip on the small models used in the notes
+_st, _kn = {"ann"}, {"ann"}; _Dm = ["ann", "rock"]
+print("  ex1 right/slip:", _A(_Dm, lambda x: _imp(x in _st, x in _kn)), _A(_Dm, lambda x: x in _st and x in _kn),
+      "| ex2 right/slip (Ann knows nothing):", _E(_Dm, lambda x: x in _st and False), _E(_Dm, lambda x: _imp(x in _st, False)))
+_Dc = ["ann", "bob", "ai", "db"]; _tk = {("ann", "ai"), ("bob", "db")}
+print("  ex3 right/slip:", _E(_Dc, lambda y: y in ("ai", "db") and _A(_Dc, lambda x: _imp(x in ("ann", "bob"), (x, y) in _tk))),
+      _A(_Dc, lambda x: _imp(x in ("ann", "bob"), _E(_Dc, lambda y: y in ("ai", "db") and (x, y) in _tk))))
+_pk = lambda e: e["SA"] and e["SB"] and _imp(e["SA"], e["PA"]) and _imp(e["SB"], e["PB"]) and _imp(e["PA"] and e["SA"], e["CA"]) and _imp(e["PB"] and e["SB"], e["CB"])
+print("  propositionalised Student/Person/Creative KB: models", _nmod(_pk, ["SA", "SB", "PA", "PB", "CA", "CB"]), "of 64 | atoms for 3 unary + 1 binary over 10 constants:",
+      3 * 10 + 10 ** 2)
