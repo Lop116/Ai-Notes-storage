@@ -5,12 +5,30 @@ topic: Resolution and theorem proving, Rule-based Expert Systems
 coverage: partial
 sources: ["Orion: Logic Ch03 Inference Rules", "Orion: Logic Ch04 Truth Trees", "Lecture slides: AI_logic.pdf (B Durgahee 2025, 'Week 6', inference half)", "Lecture slides: AI_logic_II_m.pdf (B Durgahee 2025, 'Week 7: First Order Logic', inference half)", "Image: Rules of inference table (Calcworkshop, user-supplied screenshot)", "Image: AIMA Figure 7.11 standard logical equivalences (CNF laws; detail in week 7)", "Tutorial: Tutorial4.pdf ('Tutorial 4: Propositional Logic', 3 pp), Q3.2, Q5-Q10", "Tutorial: Tutorial5.pdf ('Tutorial 5: First Order Logic (FOL)', 2 pp), resolution", "Lab: Lab6_propLogic.pdf ('Lab6 - Propositional Logic', 3 pp; harry.py, logic.py, model checking, Clue)", "Class notebook: Artificial_Intelligence__260922_100935.pdf (291 pp: the lecturer's decks for weeks 1-6 with the user's handwritten class annotations, Tutorial 1, Tutorial 1a and a minimax tutorial), pp. 229-291 (logic deck; almost no annotations)", "Past paper: AI_test1_25.26.pdf (class test, semester 1, 3 Oct 2025, 1 hour, 40 marks), Q2(ii)", "Past paper: AI_25-26.pdf (final exam, 20 May 2026, 3 hours, 100 marks), Q2(b)"]
 readings: ["AIMA Ch 8.1-8.3", "AIMA Ch 9.1, 9.2, 9.4, 9.5"]
-last_reviewed: 2026-12-12
+last_reviewed: 2026-12-15
 ---
 
 # Week 8: AI context
 
 ## Status
+
+**Notes generated (2026-12-15):** `Week08_Inference_and_Resolution_Revision.pdf` (21 pages), built
+by `tools/notes/build_week08_pdf.py`. The builder replays every proof: a natural-deduction
+checker (each derived line must be entailed by the lines it cites), propositional and
+first-order resolution with unification (occurs check), forward and backward chaining, a
+production-system interpreter and certainty-factor arithmetic. The Clue listing is executed
+during the build. It fills these gaps:
+- backward chaining on the lecture's rules 1-7, with the loop on P that rule 4 causes, and a
+  forward vs backward comparison;
+- rule-based expert systems: architecture, the recognise-act cycle, conflict-resolution
+  strategies, a worked rule base (specificity picks R5, then R7 gives "tiger"), MYCIN and
+  certainty factors;
+- the Curiosity homework (translation and CNF of all six sentences) and the Und/Gt exercise;
+- generalised modus ponens named, plus AIMA unification examples and the occurs check;
+- Skolemisation shown to preserve satisfiability (all 64 models of a 2-object domain);
+- truth trees, conditional proof, the corrected Modus Tollens row;
+- 30 revision questions and 7 practice problems with answers.
+New numbers are checked in tools/verify_sources.py, section "WEEK 8 NOTES".
 
 Mostly covered now. The lecturer's slides supply what the Orion pages lacked:
 

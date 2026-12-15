@@ -1557,3 +1557,64 @@ print("  ex3 right/slip:", _E(_Dc, lambda y: y in ("ai", "db") and _A(_Dc, lambd
 _pk = lambda e: e["SA"] and e["SB"] and _imp(e["SA"], e["PA"]) and _imp(e["SB"], e["PB"]) and _imp(e["PA"] and e["SA"], e["CA"]) and _imp(e["PB"] and e["SB"], e["CB"])
 print("  propositionalised Student/Person/Creative KB: models", _nmod(_pk, ["SA", "SB", "PA", "PB", "CA", "CB"]), "of 64 | atoms for 3 unary + 1 binary over 10 constants:",
       3 * 10 + 10 ** 2)
+
+print("\n=== WEEK 8 NOTES (inference, chaining, unification, expert systems) ===")
+from itertools import product as _p8
+def _bc8(rules, facts, goal):
+    tried, proved = [], set()
+    def bc(g, stack):
+        if g in facts or g in proved: return True
+        if g in stack: tried.append(("loop", g)); return False
+        for n, body, head in rules:
+            if head == g:
+                tried.append((n, g))
+                if all(bc(b, stack | {g}) for b in body): proved.add(g); return True
+        return False
+    return bc(goal, frozenset()), tried
+_R8 = [(1, ["P"], "Q"), (2, ["L", "M"], "P"), (3, ["B", "L"], "M"), (4, ["A", "P"], "L"), (5, ["A", "B"], "L")]
+print("  backward chaining lecture rules:", _bc8(_R8, {"A", "B"}, "Q"))
+_R8b = [(1, ["A", "B"], "C"), (2, ["C"], "D"), (3, ["D", "E"], "F"), (4, ["B"], "E"), (5, ["G"], "F")]
+print("  practice P4 forward chaining:", forward_chain([(b, h) for _, b, h in _R8b], ["A", "B"], "F"), "| backward:", _bc8(_R8b, {"A", "B"}, "F"))
+def _occ(v, t, s):
+    while isinstance(t, str) and t in s: t = s[t]
+    return t == v or (isinstance(t, tuple) and any(_occ(v, a, s) for a in t[1:]))
+def _u8(a, b, s):
+    if s is None: return None
+    while isinstance(a, str) and a in s: a = s[a]
+    while isinstance(b, str) and b in s: b = s[b]
+    isv = lambda t: isinstance(t, str) and t.islower() and len(t) <= 2
+    if a == b: return s
+    if isv(a): return None if _occ(a, b, s) else {**s, a: b}
+    if isv(b): return None if _occ(b, a, s) else {**s, b: a}
+    if isinstance(a, tuple) and isinstance(b, tuple) and len(a) == len(b) and a[0] == b[0]:
+        for x, y in zip(a[1:], b[1:]): s = _u8(x, y, s)
+        return s
+    return None
+print("  unify Knows(John,x)/Knows(y,Mother(y)):", _u8(("Knows", "John", "x"), ("Knows", "y", ("Mother", "y")), {}),
+      "| Knows(John,x)/Knows(x,Elizabeth):", _u8(("Knows", "John", "x"), ("Knows", "x", "Elizabeth"), {}),
+      "| P(x,F(x))/P(y,y) occurs check:", _u8(("P", "x", ("F", "x")), ("P", "y", "y"), {}))
+print("  practice P5:", [_u8(a, b, {}) for a, b in [(("P", "x", ("F", "y")), ("P", "A", ("F", "B"))), (("P", "x", "x"), ("P", "A", "B")),
+      (("Q", "x", ("F", "x")), ("Q", "y", "y")), (("Loves", "x", ("G", "x")), ("Loves", ("H", "y"), "z"))]])
+_ok8 = _n8 = 0
+for _an in _p8((True, False), repeat=2):
+    for _lv in _p8((True, False), repeat=4):
+        _L = dict(zip([(x, y) for x in (0, 1) for y in (0, 1)], _lv)); _n8 += 1
+        _phi = all((not all((not _an[y]) or _L[(x, y)] for y in (0, 1))) or any(_L[(y, x)] for y in (0, 1)) for x in (0, 1))
+        _psi = any(all((_an[f[x]] or _L[(g[x], x)]) and ((not _L[(x, f[x])]) or _L[(g[x], x)]) for x in (0, 1))
+                   for f in _p8((0, 1), repeat=2) for g in _p8((0, 1), repeat=2))
+        _ok8 += _phi == _psi
+print("  Skolemised 'loves all animals' CNF equisatisfiable on", _ok8, "of", _n8, "models (2-object domain)")
+_zoo = [("R1", ["hair"], "mammal"), ("R2", ["gives milk"], "mammal"), ("R3", ["feathers"], "bird"), ("R4", ["mammal", "eats meat"], "carnivore"),
+        ("R5", ["mammal", "pointed teeth", "claws"], "carnivore"), ("R6", ["carnivore", "tawny", "dark spots"], "cheetah"),
+        ("R7", ["carnivore", "tawny", "black stripes"], "tiger"), ("R8", ["mammal", "hoofs"], "ungulate")]
+_wm = ["hair", "gives milk", "eats meat", "pointed teeth", "claws", "tawny", "black stripes"]; _fired = []
+while True:
+    _cs = [r for r in _zoo if r[0] not in _fired and r[2] not in _wm and all(c in _wm for c in r[1])]
+    if not _cs: break
+    _r = max(_cs, key=lambda r: (len(r[1]), -_zoo.index(r))); _fired.append(_r[0]); _wm.append(_r[2])
+print("  production system (specificity, then order) fires:", _fired, "-> concludes", _wm[-1])
+_cfc = lambda a, b: a + b * (1 - a) if a >= 0 and b >= 0 else (a + b) / (1 - min(abs(a), abs(b)))
+print("  certainty factors: 0.7*min(0.8,0.6) =", round(0.7 * min(0.8, 0.6), 4), "combined with 0.5 ->", round(_cfc(0.42, 0.5), 4),
+      "| P7:", round(_cfc(0.6, 0.5), 4), round(0.9 * min(0.7, 0.4), 4), round(_cfc(0.6, -0.4), 4))
+print("  practice P1 (p or q)=>r, not r, s=>p |= not s:", entails("imp(p or q, r) and (not r) and imp(s, p)", "not s", ["p", "q", "r", "s"]),
+      "| P3 {P=>Q, Q=>R, P or S, not S} |= R:", entails("imp(P,Q) and imp(Q,R) and (P or S) and not S", "R", ["P", "Q", "R", "S"]))

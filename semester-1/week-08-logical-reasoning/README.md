@@ -18,6 +18,7 @@
 
 ## Lecture notes
 
+Printable revision notes: [Week08_Inference_and_Resolution_Revision.pdf](Week08_Inference_and_Resolution_Revision.pdf) (21 pages, A4, with "Go deeper" boxes).
 
 ## Key concepts and definitions
 
