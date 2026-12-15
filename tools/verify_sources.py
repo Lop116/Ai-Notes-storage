@@ -1618,3 +1618,52 @@ print("  certainty factors: 0.7*min(0.8,0.6) =", round(0.7 * min(0.8, 0.6), 4), 
       "| P7:", round(_cfc(0.6, 0.5), 4), round(0.9 * min(0.7, 0.4), 4), round(_cfc(0.6, -0.4), 4))
 print("  practice P1 (p or q)=>r, not r, s=>p |= not s:", entails("imp(p or q, r) and (not r) and imp(s, p)", "not s", ["p", "q", "r", "s"]),
       "| P3 {P=>Q, Q=>R, P or S, not S} |= R:", entails("imp(P,Q) and imp(Q,R) and (P or S) and not S", "R", ["P", "Q", "R", "S"]))
+
+print("\n=== WEEK 9 NOTES (knowledge representation: nets, frames, defaults, CBR, diagnosis) ===")
+import math as _m9
+from itertools import product as _p9
+_UP9 = {"is_a", "ako", "instance", "isa", "subclass"}
+def _look9(net, n, rel):
+    level, seen = [n], {n}
+    while level:
+        found = [o for m in level for s, r, o in net if s == m and r == rel]
+        if found: return sorted(set(found))
+        nxt = [o for m in level for s, r, o in net if s == m and r in _UP9 and o not in seen]
+        seen.update(nxt); level = nxt
+    return []
+_ves = [("Aorta", "isa", "Artery"), ("Artery", "isa", "BloodVessel"), ("Vein", "isa", "BloodVessel"), ("BloodVessel", "form", "tubular"),
+        ("Artery", "wall", "muscular"), ("Artery", "diameter", "0.4"), ("Aorta", "diameter", "2.5"), ("Vein", "wall", "fibrous")]
+print("  Tutorial 6(a) aorta: diameter", _look9(_ves, "Aorta", "diameter"), "wall", _look9(_ves, "Aorta", "wall"), "form", _look9(_ves, "Aorta", "form"))
+_car = [("VW", "isa", "Car"), ("Golf", "isa", "VW"), ("TDi", "isa", "Golf"), ("C637SRK", "instance", "TDi"), ("Car", "fuel", "petrol or diesel"),
+        ("VW", "made_in", "Germany"), ("Golf", "sunroof", "yes"), ("TDi", "fuel", "diesel"), ("TDi", "cylinders", "4"), ("TDi", "capacity", "1.8"),
+        ("C637SRK", "sunroof", "no")]
+print("  Tutorial 6(b) C637SRK: sunroof", _look9(_car, "C637SRK", "sunroof"), "fuel", _look9(_car, "C637SRK", "fuel"),
+      "made_in", _look9(_car, "C637SRK", "made_in"), "| CalculateSize =",
+      float(_look9(_car, "C637SRK", "capacity")[0]) / float(_look9(_car, "C637SRK", "cylinders")[0]), "L")
+_ex = [("Insect", "ako", "LivingBeing"), ("Insect", "ako", "Invertebrate"), ("FlyingInsect", "ako", "Insect"), ("Apterygote", "ako", "Insect"),
+       ("Silverfish", "is_a", "Apterygote"), ("Dragonfly", "is_a", "FlyingInsect"), ("FlyingInsect", "has", "Wings"), ("Apterygote", "has_wings", "no")]
+print("  exam 2026 Q2(a): Silverfish has_wings", _look9(_ex, "Silverfish", "has_wings"), "has", _look9(_ex, "Silverfish", "has"),
+      "| Dragonfly has", _look9(_ex, "Dragonfly", "has"))
+print("  Nixon diamond pacifist values at equal depth:",
+      _look9([("Nixon", "is_a", "Quaker"), ("Nixon", "is_a", "Republican"), ("Quaker", "pac", "yes"), ("Republican", "pac", "no")], "Nixon", "pac"))
+_imp = lambda a, b: (not a) or b
+_n9 = _a9 = 0; _ok9 = True
+for _A, _O, _d4, _d25, _ab, _mu in _p9((True, False), repeat=6):
+    if not _O: continue
+    _base = _imp(_O, _A) and _imp(_O, _d25) and not (_d4 and _d25) and _imp(_A, _mu)
+    _n9 += _base and _imp(_A, _d4)
+    if _base and _imp(_A and not _ab, _d4) and _imp(_O, _ab):
+        _a9 += 1; _ok9 &= _d25 and _mu and not _d4
+print("  aorta default in logic: naive models", _n9, "| with Ab:", _a9, "models, all D25 & muscular:", _ok9)
+_U = {"ana", "ben", "cruz", "dual"}; _Am, _Ca, _Me = {"ana", "dual"}, {"ben", "dual"}, {"cruz"}
+print("  NorthAmericans exhaustive:", _Am | _Ca | _Me == _U, "| disjoint:", not (_Am & _Ca or _Am & _Me or _Ca & _Me))
+_cases = [("C1", 12, 8, 0, 45), ("C2", 12, 11, 0, 20), ("C3", 25, 8, 1, 85), ("C4", 20, 17, 0, 50), ("C5", 30, 14, 0, 40)]
+_rush = lambda h: 1 if h in (7, 8, 16, 17) else 0
+def _cbr(q):
+    d, c = min((_m9.sqrt(((c[1] - q[0]) / 10) ** 2 + (_rush(c[2]) - _rush(q[1])) ** 2 + (c[3] - q[2]) ** 2), c) for c in _cases)
+    return c[0], round(d, 3), round(c[4] * q[0] / c[1], 2)
+print("  CBR 15 km 8:00 dry:", _cbr((15, 8, 0)), "| P6 26 km 8:00 rain:", _cbr((26, 8, 1)))
+def _diag(extra):
+    c = [frozenset(k for k, v in zip("BSL", ok) if not v) for ok in _p9((True, False), repeat=3) if not all(ok) and extra(ok)]
+    return sorted("".join(sorted(x)) for x in c if not any(o < x for o in c))
+print("  torch off, minimal diagnoses:", _diag(lambda ok: True), "| battery OK:", _diag(lambda ok: ok[0]))

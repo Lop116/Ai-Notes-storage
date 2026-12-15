@@ -16,6 +16,7 @@
 
 ## Lecture notes
 
+Printable revision notes: [Week09_Knowledge_Representation_Revision.pdf](Week09_Knowledge_Representation_Revision.pdf) (16 pages, A4, with "Go deeper" boxes).
 
 ## Key concepts and definitions
 
