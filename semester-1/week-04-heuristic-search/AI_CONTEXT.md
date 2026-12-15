@@ -5,12 +5,27 @@ topic: Heuristic search (A*, Beam, greedy)
 coverage: partial
 sources: ["Lecture slides: AI_Search_II.pdf (B Durgahee 2026, 'Week 4: AI Search: Informed Search', 20 pp)", "Lecture slides: AI_Dist_measures.pdf (A* recap and grid heuristics; filed under week 6)", "Tutorial: Tutorial1.pdf ('TUTORIAL 1: Search Problem Formulation, SEARCH STRATEGIES', 4 pp), Q1.2, Q4.1-3, Q4.10 (A*, greedy)", "Class notebook: Artificial_Intelligence__260922_100935.pdf (291 pp: the lecturer's decks for weeks 1-6 with the user's handwritten class annotations, Tutorial 1, Tutorial 1a and a minimax tutorial), pp. 115-137", "Past paper: AI_test1_25.26.pdf (class test, semester 1, 3 Oct 2025, 1 hour, 40 marks), Q1(b)(ii)", "Past paper: AI_25-26.pdf (final exam, 20 May 2026, 3 hours, 100 marks), Q1(a)"]
 readings: ["AIMA Ch 3.5-3.6"]
-last_reviewed: 2026-12-12
+last_reviewed: 2026-12-15
 ---
 
 # Week 4: AI context
 
 ## Status
+
+**Notes generated (2026-12-15):** `Week04_Heuristic_Search_Revision.pdf` (18 pages), built by
+`tools/notes/build_week04_pdf.py`. Every trace table (pop, children, frontier and explored set)
+comes from the builder's own greedy/A*/UCS code and is asserted against the verified results.
+It fills these gaps:
+- beam search (k = 1 fails and k = 2 finds A-D-H-G 11 on the class-test graph);
+- consistency, with a table of which lecture heuristics are consistent;
+- the four-line optimality proof;
+- heuristic design by relaxation, dominance, and a nodes-expanded table for the 8-puzzle;
+- Dijkstra and the nearest-neighbour TSP greedy (28 vs the optimal 26);
+- the full Romania A* trace (418);
+- local search (hill climbing on 8-queens solves 15.2%);
+- 26 revision questions and a practice graph with answers.
+
+The numbers are checked in `tools/verify_sources.py`, section "WEEK 4 NOTES".
 
 The lecturer's "Week 4" deck covers this week; the numbering matches the catalogue. It
 covers:

@@ -17,6 +17,8 @@
 
 ## Lecture notes
 
+Printable revision notes: [Week04_Heuristic_Search_Revision.pdf](Week04_Heuristic_Search_Revision.pdf) (18 pages, A4, with "Go deeper" boxes).
+
 
 ## Key concepts and definitions
 

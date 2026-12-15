@@ -1302,3 +1302,112 @@ def dls_g(n, lim, out):
 for lim in range(5):
     out = []; f_ = dls_g("S", lim, out); print(f"  practice graph IDS limit {lim}: {' '.join(out)}{'  <- goal' if f_ else ''}")
     if f_: break
+
+# ======================================================================
+print("\n=== WEEK 4 NOTES: informed-search facts, beam, consistency, Dijkstra, TSP, heuristics ===")
+# ======================================================================
+import itertools, random
+ROM = undirected([("Arad", "Zerind", 75), ("Arad", "Sibiu", 140), ("Arad", "Timisoara", 118), ("Zerind", "Oradea", 71), ("Oradea", "Sibiu", 151),
+                  ("Timisoara", "Lugoj", 111), ("Lugoj", "Mehadia", 70), ("Mehadia", "Drobeta", 75), ("Drobeta", "Craiova", 120),
+                  ("Craiova", "Rimnicu Vilcea", 146), ("Craiova", "Pitesti", 138), ("Sibiu", "Fagaras", 99), ("Sibiu", "Rimnicu Vilcea", 80),
+                  ("Rimnicu Vilcea", "Pitesti", 97), ("Fagaras", "Bucharest", 211), ("Pitesti", "Bucharest", 101), ("Bucharest", "Giurgiu", 90),
+                  ("Bucharest", "Urziceni", 85), ("Urziceni", "Hirsova", 98), ("Hirsova", "Eforie", 86), ("Urziceni", "Vaslui", 142),
+                  ("Vaslui", "Iasi", 92), ("Iasi", "Neamt", 87)])
+SLD = {"Arad": 366, "Bucharest": 0, "Craiova": 160, "Drobeta": 242, "Eforie": 161, "Fagaras": 176, "Giurgiu": 77, "Hirsova": 151,
+       "Iasi": 226, "Lugoj": 244, "Mehadia": 241, "Neamt": 234, "Oradea": 380, "Pitesti": 100, "Rimnicu Vilcea": 193, "Sibiu": 253,
+       "Timisoara": 329, "Urziceni": 80, "Vaslui": 199, "Zerind": 374}
+CLX = undirected([("a","b",100),("a","f",120),("b","c",80),("b","d",90),("b","e",70),("c","i",145),
+                  ("d","h",80),("e","h",80),("f","g",50),("g","i",250),("h","i",60)])
+VX = {"a":300,"b":195,"c":120,"d":123,"e":125,"f":260,"g":235,"h":55,"i":0}
+print("  Romania A*:", best_first(ROM, SLD, "Arad", "Bucharest", "astar"))
+print("  Romania greedy:", best_first(ROM, SLD, "Arad", "Bucharest", "greedy"))
+tcr = true_cost(ROM, "Bucharest"); print("  SLD admissible?", all(SLD[n] <= tcr[n] for n in SLD), "| consistent?", all(SLD[a] <= w + SLD[b] for a in ROM for b, w in ROM[a]))
+def consistent(g, h): return all(h[a] <= w + h[b] for a in g for b, w in g.get(a, []))
+def violations(g, h): return [f"{a}->{b}: h({a})={h[a]} > {w}+{h[b]}" for a in g for b, w in g.get(a, []) if h[a] > w + h[b]]
+print("  consistent? class exercise v:", consistent(CLX, VX), "| A* exercise h:", consistent(ax, hx),
+      "| Q4.10 h:", consistent(T1, T1h), "| class test h:", consistent(TST, {"A": 7, "B": 5, "C": 9, "D": 6, "E": 3, "F": 5, "G": 0, "H": 3, "J": 4}))
+print("    class exercise violations:", violations(CLX, VX), "| Q4.10 violations:", violations(T1, T1h))
+# beam search: keep the k best (lowest h) of all successors at each level; no revisits on the current path set
+def beam(g, h, s, goal, k):
+    level = [(h[s], s, [s])]; seen = {s}; levels = []
+    while level:
+        levels.append([n for _, n, _ in level])
+        for _, n, p in level:
+            if n == goal: return p, levels
+        cand = sorted({(h[c], c, tuple(p + [c])) for _, n, p in level for c, _ in g.get(n, []) if c not in seen})
+        level = [(f_, c, list(p)) for f_, c, p in cand[:k]]; seen |= {c for _, c, _ in level}
+    return None, levels
+HTB = {"A": 7, "B": 5, "C": 9, "D": 6, "E": 3, "F": 5, "G": 0, "H": 3, "J": 4}
+for k_ in (1, 2):
+    p_, lv = beam(TST, HTB, "A", "G", k_); print(f"  beam k={k_} on the class-test graph: levels {lv} | path {p_}",
+                                               "cost", sum(dict(TST[a])[b] for a, b in zip(p_, p_[1:])) if p_ else "-")
+p_, lv = beam(CLX, VX, "a", "i", 2); print("  beam k=2 on the class exercise:", lv, p_, sum(dict(CLX[a])[b] for a, b in zip(p_, p_[1:])))
+# Dijkstra (single-source shortest paths) from a on the class-exercise graph
+dist = {"a": 0}; fin = []; pq = [(0, "a")]; par = {"a": None}
+while pq:
+    d0, n = heapq.heappop(pq)
+    if n in [x for x, _ in fin]: continue
+    fin.append((n, d0))
+    for c, w in CLX[n]:
+        if d0 + w < dist.get(c, 1e18): dist[c] = d0 + w; par[c] = n; heapq.heappush(pq, (d0 + w, c))
+print("  Dijkstra from a (finalisation order):", fin, "| parents", par)
+# nearest-neighbour TSP vs optimal
+TSPD = {("A", "B"): 2, ("A", "C"): 9, ("A", "D"): 10, ("A", "E"): 7, ("B", "C"): 6, ("B", "D"): 4, ("B", "E"): 3, ("C", "D"): 8, ("C", "E"): 5, ("D", "E"): 6}
+td = lambda a, b: TSPD.get((a, b)) or TSPD.get((b, a))
+tour = ["A"]
+while len(tour) < 5: tour.append(min((c for c in "ABCDE" if c not in tour), key=lambda c: (td(tour[-1], c), c)))
+tour.append("A"); tl = sum(td(a, b) for a, b in zip(tour, tour[1:]))
+opt = min((("A",) + p + ("A",) for p in itertools.permutations("BCDE")), key=lambda t: sum(td(a, b) for a, b in zip(t, t[1:])))
+print("  TSP nearest neighbour from A:", "-".join(tour), tl, "| optimal:", "-".join(opt), sum(td(a, b) for a, b in zip(opt, opt[1:])),
+      "| tours checked:", len(list(itertools.permutations("BCDE"))))
+# 8-puzzle heuristics: misplaced (h1) vs Manhattan (h2), dominance, and nodes expanded by depth
+GP = "1238_4765"; gpos = {t: divmod(i, 3) for i, t in enumerate(GP)}
+h1 = lambda s: sum(1 for a, b in zip(s, GP) if a != "_" and a != b)
+h2 = lambda s: sum(abs(divmod(i, 3)[0] - gpos[t][0]) + abs(divmod(i, 3)[1] - gpos[t][1]) for i, t in enumerate(s) if t != "_")
+print("  lecture start 283/164/7_5: h1 =", h1("2831647_5"), "h2 =", h2("2831647_5"), "| true cost 5")
+layer = {GP: 0}; q = deque([GP])
+while q:
+    s_ = q.popleft()
+    for _, t in puzzle_moves(s_, 3):
+        if t not in layer: layer[t] = layer[s_] + 1; q.append(t)
+print("  h1 <= h2 <= h* on all", len(layer), "reachable states:", all(h1(s_) <= h2(s_) <= layer[s_] for s_ in layer))
+def astar8(s, h):
+    fr = [(h(s), 0, s)]; best = {s: 0}; exp = 0
+    while fr:
+        f_, g_, n = heapq.heappop(fr)
+        if g_ > best[n]: continue
+        if n == GP: return exp
+        exp += 1
+        for _, t in puzzle_moves(n, 3):
+            if g_ + 1 < best.get(t, 1e9): best[t] = g_ + 1; heapq.heappush(fr, (g_ + 1 + h(t), g_ + 1, t))
+def bstar(N, d):
+    lo, hi = 1.0, 10.0
+    for _ in range(60):
+        m = (lo + hi) / 2
+        if sum(m ** i for i in range(d + 1)) < N + 1: lo = m
+        else: hi = m
+    return lo
+rng = random.Random(4)
+for dep in (4, 8, 12, 16, 20):
+    pool = sorted(s_ for s_, k in layer.items() if k == dep); smp = rng.sample(pool, min(40, len(pool)))
+    res = {nm: sum(astar8(s_, h) for s_ in smp) / len(smp) for nm, h in (("UCS", lambda s: 0), ("h1", h1), ("h2", h2))}
+    print(f"  depth {dep:2d}: mean nodes expanded UCS {res['UCS']:.0f}, A*h1 {res['h1']:.0f}, A*h2 {res['h2']:.0f}"
+          f" | b*: {bstar(res['UCS'], dep):.2f} {bstar(res['h1'], dep):.2f} {bstar(res['h2'], dep):.2f}")
+# hill climbing (steepest descent on attacking pairs) for 8-queens, one queen per column
+def attacks(b): return sum(1 for i in range(8) for j in range(i + 1, 8) if b[i] == b[j] or abs(b[i] - b[j]) == j - i)
+rng = random.Random(8); ok = 0; steps_ok = []; steps_stuck = []
+for _ in range(1000):
+    b = [rng.randrange(8) for _ in range(8)]; st_ = 0
+    while True:
+        cur = attacks(b)
+        best_v, best_b = cur, None
+        for c in range(8):
+            for r in range(8):
+                if r == b[c]: continue
+                nb = b[:]; nb[c] = r; a_ = attacks(nb)
+                if a_ < best_v: best_v, best_b = a_, nb
+        if best_b is None: break
+        b = best_b; st_ += 1
+    if attacks(b) == 0: ok += 1; steps_ok.append(st_)
+    else: steps_stuck.append(st_)
+print(f"  8-queens steepest-descent hill climbing, 1000 random starts: solved {ok/10:.1f}% | mean steps when solved {sum(steps_ok)/len(steps_ok):.1f}, when stuck {sum(steps_stuck)/len(steps_stuck):.1f}")
