@@ -16,6 +16,8 @@ the numbers are rechecked by [`tools/verify_sources.py`](tools/verify_sources.py
 
 ### Semester 1: Search, logic and probabilistic reasoning
 
+**Printable book:** [Semester1_Weeks01-10_Revision_Book.pdf](semester-1/Semester1_Weeks01-10_Revision_Book.pdf): weeks 1-10 in one 178-page A4 file (89 sheets) laid out for double-sided printing, with week tabs, book page numbers and bookmarks.
+
 | Week | Topic | Notes |
 |---|---|---|
 | 1 | AI Problems: Examples of AI Applications, Problem Characteristics | [notes](semester-1/week-01-ai-introduction/README.md) |

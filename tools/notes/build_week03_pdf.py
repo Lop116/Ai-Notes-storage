@@ -256,7 +256,7 @@ doc = make_doc(OUT, "Week 3  ·  Uninformed search", "Week 3: Uninformed Search 
 S = []
 S += [Cover("ICT 2210Y(3)  ·  SEMESTER 1  ·  WEEK 3", "Uninformed Search", "BFS, DFS, IDS and UCS",
             "How an agent searches a state space with no idea where the goal is",
-            "Revision notes  ·  lecture (Search I, slides 15-36), class notes, Tutorials 1 and 1a, class test 2025, AIMA Ch. 3, Berkeley CS188"),
+            "Revision notes  ·  lecture (Search I, slides 15-36), Tutorials 1 and 1a, class test 2025, AIMA Ch. 3, CS188"),
       Spacer(1, 12)]
 S.append(P("What you must be able to do (catalogue learning outcome)", H2))
 S += bullets([f"{BOX} <b>Select and implement an appropriate uninformed search algorithm</b>: know how BFS, DFS, DLS, IDS and UCS work, "

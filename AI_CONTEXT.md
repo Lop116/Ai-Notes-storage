@@ -3,7 +3,7 @@ type: ai-context-index
 module: ICT 2210Y(3) Artificial Intelligence: Principles and Techniques
 institution: University of Mauritius
 academic_year: 2026-2027
-last_reviewed: 2026-12-12
+last_reviewed: 2026-12-15
 per_week_file: AI_CONTEXT.md
 verification_script: tools/verify_sources.py
 ---
@@ -27,6 +27,16 @@ Read this file first, then the week file for the week you are working on.
 5. Do not copy the known errors listed in the week files.
 6. Write notes into the week's `README.md` sections. The `## Lecture notes` heading is the
    main body.
+
+## Printable notes and the Semester 1 book
+
+Each covered week has a `WeekNN_..._Revision.pdf` built by `tools/notes/build_weekNN_pdf.py` (shared styles in
+`tools/notes/notelib.py`). `tools/notes/build_semester1_book.py` merges weeks 1-10 into
+`semester-1/Semester1_Weeks01-10_Revision_Book.pdf` for duplex A4 printing: cover and contents on pages 1-2, every week
+starting on an odd page (blank filler after odd-length weeks), outer-corner book page numbers, outer-edge week tabs 5.5 mm
+from the paper edge, and bookmarks. After changing any week builder, rebuild that week and then rerun the book builder.
+Print checks used before each release: no content outside the 16 mm side margins, all text in embedded fonts
+(bullets use `bulletFontName="Body"`), low ink coverage (about 7% per page).
 
 ## Week file schema
 

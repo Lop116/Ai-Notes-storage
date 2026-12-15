@@ -295,9 +295,9 @@ def tsp_pic():
             d.add(Circle(x0 + x, y, 8, fillColor=HexColor("#FFF5DD") if k == "A" else HexColor("#EAF1FB"), strokeColor=NAVY))
             d.add(String(x0 + x, y - 3, k, fontName="Body-B", fontSize=8, textAnchor="middle"))
         d.add(String(x0 + 60, 124 - 2, "", fontName="Body", fontSize=1))
-        d.add(String(x0 + 150, 90, title, fontName="Body-B", fontSize=8.4, fillColor=col))
-        d.add(String(x0 + 150, 76, "-".join(t), fontName="Body", fontSize=8.4))
-        d.add(String(x0 + 150, 62, f"length {total}", fontName="Body-B", fontSize=8.4, fillColor=col))
+        d.add(String(x0 + 126, 90, title, fontName="Body-B", fontSize=8.4, fillColor=col))
+        d.add(String(x0 + 126, 76, "-".join(t), fontName="Body", fontSize=8.4))
+        d.add(String(x0 + 126, 62, f"length {total}", fontName="Body-B", fontSize=8.4, fillColor=col))
     tour(0, NN, ORANGE, "Nearest neighbour (greedy)", NN_L)
     tour(W / 2, list(OPT), GREEN, "Optimal tour (all 24 checked)", OPT_L)
     return d

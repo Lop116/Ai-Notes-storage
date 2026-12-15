@@ -332,8 +332,8 @@ def tom_fig():
 def ele_fig():
     nodes = {"Mammal": (110, 120, "class"), "Elephant": (50, 76, "class"), "Rat": (170, 76, "class"), "Clyde": (50, 22, "ind"), "Ben": (170, 22, "ind"),
              "grey": (110, 50, "val"), "fur": (210, 126, "val"),
-             "Ernest": (390, 22, "ind"), "Student": (330, 76, "class"), "Employee": (450, 76, "class"), "Academic": (300, 126, "class"),
-             "Illiterate?": (368, 126, "class"), "Taxpayer": (430, 126, "class"), "Salaried": (490, 126, "class")}
+             "Ernest": (382, 22, "ind"), "Student": (322, 76, "class"), "Employee": (442, 76, "class"), "Academic": (290, 126, "class"),
+             "Illiterate?": (356, 126, "class"), "Taxpayer": (420, 126, "class"), "Salaried": (478, 126, "class")}
     edges = [("Elephant", "Mammal", "ako"), ("Rat", "Mammal", "ako"), ("Clyde", "Elephant", "is_a"), ("Ben", "Rat", "is_a"),
              ("Elephant", "grey", "colour"), ("Rat", "grey", "colour"), ("Mammal", "fur", "has"),
              ("Ernest", "Student", "is_a"), ("Ernest", "Employee", "is_a"), ("Student", "Academic", "ako"), ("Student", "Illiterate?", "ako"),

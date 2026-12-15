@@ -55,7 +55,7 @@ W = A4[0] - 32 * mm   # frame width
 
 # ---------------------------------------------------------------- styles
 def st(name, **kw):
-    base = dict(fontName="Body", fontSize=9.6, leading=13.2, textColor=colors.black, spaceAfter=4)
+    base = dict(fontName="Body", bulletFontName="Body", fontSize=9.6, leading=13.2, textColor=colors.black, spaceAfter=4)
     base.update(kw); return ParagraphStyle(name, **base)
 BODY = st("body")
 SMALL = st("small", fontSize=8.4, leading=11)
