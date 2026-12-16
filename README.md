@@ -17,6 +17,7 @@ the numbers are rechecked by [`tools/verify_sources.py`](tools/verify_sources.py
 ### Semester 1: Search, logic and probabilistic reasoning
 
 **Printable book:** [Semester1_Weeks01-10_Revision_Book.pdf](semester-1/Semester1_Weeks01-10_Revision_Book.pdf): weeks 1-10 in one 178-page A4 file (89 sheets) laid out for double-sided printing, with week tabs, book page numbers and bookmarks.
+For a printer without automatic double-sided printing, use the separate fronts and backs in [semester-1/print](semester-1/print/README.md).
 
 | Week | Topic | Notes |
 |---|---|---|

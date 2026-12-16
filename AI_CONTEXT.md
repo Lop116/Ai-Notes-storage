@@ -34,7 +34,8 @@ Each covered week has a `WeekNN_..._Revision.pdf` built by `tools/notes/build_we
 `tools/notes/notelib.py`). `tools/notes/build_semester1_book.py` merges weeks 1-10 into
 `semester-1/Semester1_Weeks01-10_Revision_Book.pdf` for duplex A4 printing: cover and contents on pages 1-2, every week
 starting on an odd page (blank filler after odd-length weeks), outer-corner book page numbers, outer-edge week tabs 5.5 mm
-from the paper edge, and bookmarks. After changing any week builder, rebuild that week and then rerun the book builder.
+from the paper edge, and bookmarks. After changing any week builder, rebuild that week, then rerun the book builder and
+`tools/notes/build_print_sides.py` (writes `semester-1/print/`: fronts, backs, and backs in reverse order, for manual duplex; page n of each file = sheet n).
 Print checks used before each release: no content outside the 16 mm side margins, all text in embedded fonts
 (bullets use `bulletFontName="Body"`), low ink coverage (about 7% per page).
 
